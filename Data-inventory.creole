@@ -2,7 +2,7 @@ A typical task when dealing with predictor datasets prior to downscaling consist
 
 === Gridded datasets
 
-In the case of gridded datasets, the function {{{dataInventory}}} uses as argument a dataset. In the following example, we get a description of the NcML dataset created in [[|this example]], containing several variables of the NCEP reanalysis in the Iberian Peninsula.
+In the case of gridded datasets, the function {{{dataInventory}}} uses as argument a dataset. In the following example, we get a description of the NcML dataset created in [[this example | https://github.com/SantanderMetGroup/downscaling/wiki/Creating-a-dataset]], containing several variables of the NCEP reanalysis in the Iberian Peninsula.
 
 {{{
 > inv.iberiaNCEP <- dataInventory("datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
