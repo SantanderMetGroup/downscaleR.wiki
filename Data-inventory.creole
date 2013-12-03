@@ -159,3 +159,11 @@ SP000008215  2.9  2.9    0.3
 SP000008280  2.9 12.5    0.3
 SP000008410  7.6 11.2    4.5
 }}}
+
+In this case, the largest percentage of missing data corresponds to the fifth station (station code = SP000008280, as indicated by the row name, for the variable tmin (minimum daily temperature). 
+
+{{{
+> inventory.csv$Stations$stationNames[5]
+[1] "ALBACETE LOS LLANOS"
+}}}
+
