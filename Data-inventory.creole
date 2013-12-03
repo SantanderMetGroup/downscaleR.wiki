@@ -1,0 +1,119 @@
+A typical task when dealing with predictor datasets prior to downscaling consists of the data exploration in order to get some basic preliminary information, needed to ensure the consistency between predictors, the time span of the dataset etc. With the aid of the {{{dataInventory}}} function we can easily retrieve all the necessary information to access and manipulate the variables stored in a dataset. 
+
+=== Gridded datasets
+
+In the case of gridded datasets, the function {{{dataInventory}}} uses as argument a dataset. In the following example, we get a description of the NcML dataset created in [[|this example]], containing several variables of the NCEP reanalysis in the Iberian Peninsula.
+
+{{{
+> inv.iberiaNCEP <- dataInventory("datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+}}}
+
+The inventory consists of a list of four elements, which are the four variables stored in the dataset: 
+{{{
+> names(inv.iberiaNCEP)
+[1] "Q"    "SLPd" "T"    "Z"
+}}}
+
+A more detailed description of the structure of the data inventory is next presented:
+
+{{{
+> str(inv.iberiaNCEP)
+List of 4
+ $ Q   :List of 5
+  ..$ Description: chr "Specific humidity"
+  ..$ DataType   : chr "float"
+  ..$ Units      : chr "kg kg**-1"
+  ..$ TimeStep   :Class 'difftime'  atomic [1:1] 24
+  .. .. ..- attr(*, "tzone")= chr ""
+  .. .. ..- attr(*, "units")= chr "hours"
+  ..$ Dimensions :List of 4
+  .. ..$ level:List of 3
+  .. .. ..$ Type  : chr "Pressure"
+  .. .. ..$ Units : chr "millibar"
+  .. .. ..$ Values: num 850
+  .. ..$ time :List of 3
+  .. .. ..$ Type  : chr "Time"
+  .. .. ..$ Units : chr "days since 1950-01-01 00:00:00"
+  .. .. ..$ Values: POSIXlt[1:16071], format: "1958-01-01" "1958-01-02" "1958-01-03" "1958-01-04" ...
+  .. ..$ lat  :List of 3
+  .. .. ..$ Type  : chr "Lat"
+  .. .. ..$ Units : chr "degrees north"
+  .. .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
+  .. ..$ lon  :List of 3
+  .. .. ..$ Type  : chr "Lon"
+  .. .. ..$ Units : chr "degrees east"
+  .. .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+ $ SLPd:List of 5
+  ..$ Description: chr "Mean Sea Level Pressure; Mean daily value"
+  ..$ DataType   : chr "float"
+  ..$ Units      : chr "Pa"
+  ..$ TimeStep   :Class 'difftime'  atomic [1:1] 24
+  .. .. ..- attr(*, "tzone")= chr ""
+  .. .. ..- attr(*, "units")= chr "hours"
+  ..$ Dimensions :List of 3
+  .. ..$ time:List of 3
+  .. .. ..$ Type  : chr "Time"
+  .. .. ..$ Units : chr "days since 1950-01-01 00:00:00"
+  .. .. ..$ Values: POSIXlt[1:16071], format: "1958-01-01" "1958-01-02" "1958-01-03" "1958-01-04" ...
+  .. ..$ lat :List of 3
+  .. .. ..$ Type  : chr "Lat"
+  .. .. ..$ Units : chr "degrees north"
+  .. .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
+  .. ..$ lon :List of 3
+  .. .. ..$ Type  : chr "Lon"
+  .. .. ..$ Units : chr "degrees east"
+  .. .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+ $ T   :List of 5
+  ..$ Description: chr "Temperature"
+  ..$ DataType   : chr "float"
+  ..$ Units      : chr "K"
+  ..$ TimeStep   :Class 'difftime'  atomic [1:1] 24
+  .. .. ..- attr(*, "tzone")= chr ""
+  .. .. ..- attr(*, "units")= chr "hours"
+  ..$ Dimensions :List of 4
+  .. ..$ level:List of 3
+  .. .. ..$ Type  : chr "Pressure"
+  .. .. ..$ Units : chr "millibar"
+  .. .. ..$ Values: num 850
+  .. ..$ time :List of 3
+  .. .. ..$ Type  : chr "Time"
+  .. .. ..$ Units : chr "days since 1950-01-01 00:00:00"
+  .. .. ..$ Values: POSIXlt[1:16071], format: "1958-01-01" "1958-01-02" "1958-01-03" "1958-01-04" ...
+  .. ..$ lat  :List of 3
+  .. .. ..$ Type  : chr "Lat"
+  .. .. ..$ Units : chr "degrees north"
+  .. .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
+  .. ..$ lon  :List of 3
+  .. .. ..$ Type  : chr "Lon"
+  .. .. ..$ Units : chr "degrees east"
+  .. .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+ $ Z   :List of 5
+  ..$ Description: chr "Geopotential"
+  ..$ DataType   : chr "float"
+  ..$ Units      : chr "m**2 s**-2"
+  ..$ TimeStep   :Class 'difftime'  atomic [1:1] 24
+  .. .. ..- attr(*, "tzone")= chr ""
+  .. .. ..- attr(*, "units")= chr "hours"
+  ..$ Dimensions :List of 4
+  .. ..$ level:List of 3
+  .. .. ..$ Type  : chr "Pressure"
+  .. .. ..$ Units : chr "millibar"
+  .. .. ..$ Values: num 850
+  .. ..$ time :List of 3
+  .. .. ..$ Type  : chr "Time"
+  .. .. ..$ Units : chr "days since 1950-01-01 00:00:00"
+  .. .. ..$ Values: POSIXlt[1:16071], format: "1958-01-01" "1958-01-02" "1958-01-03" "1958-01-04" ...
+  .. ..$ lat  :List of 3
+  .. .. ..$ Type  : chr "Lat"
+  .. .. ..$ Units : chr "degrees north"
+  .. .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
+  .. ..$ lon  :List of 3
+  .. .. ..$ Type  : chr "Lon"
+  .. .. ..$ Units : chr "degrees east"
+  .. .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+}}}
+
+=== Observational datasets (.csv format)
+
+In the case of observational (station) datasets stored in the standard text format, the function {{{dataInventory}}} receives as an argument the path to the directory where the files are stored.
+
