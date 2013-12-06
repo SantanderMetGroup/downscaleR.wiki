@@ -1,0 +1,26 @@
+Weather station data are most often stored in the form of text/csv files. 
+In the following, we describe the standard format for observational datasets, which will be stored as a collection of csv files according strictly to the following structure:
+
+=== stations.txt
+
+This file contains the information regarding the weather stations. Note that the data presented here are the minimum that the file should contain. It is also important that both the naming of the columns and their relative order is preserved.
+
+{{{
+ID , NAME, LON, LAT, HEIGHT_meters, OTHER_INFO
+SP000008027 , SAN SEBASTIAN - IGUELDO , -2.039200, 43.307500, 251, GSN
+SP000008181 , BARCELONA/AEROPUERTO , 2.069700, 41.292800, 4, GSN
+SP000008202 , SALAMANCA AEROPUERTO , -5.498100, 40.959200, 790, GSN
+SP000008215 , NAVACERRADA , -4.010300, 40.780600, 1894, GSN
+SP000008280 , ALBACETE LOS LLANOS , -1.863100, 38.951900, 704, GSN
+SP000008410 , CORDOBA AEROPUERTO , -4.845800, 37.844200, 90, GSN
+}}}
+
+=== variables.txt
+This file contains 
+
+{{{
+ID, DESCRIPTION, UNITS, MISSING_CODE, OTHER_INFO
+tmax, maximum daily temperature, 0.1 deg C, NaN, GSN
+tmin, minimum daily temperature, 0.1 deg C, NaN, GSN
+precip, daily accumulated precipitation, 0.1 mm, NaN, GSN
+}}}
