@@ -72,6 +72,6 @@ YYYYMMDD, SP000008027, SP000008181, SP000008202, SP000008215, SP000008280, SP000
 [... continues]
 }}}
 
-Note that a reference observational dataset is included in this repository, corresponding to a subset of the GSN station dataset for the Iberian Peninsula. 
+Note that a reference observational dataset ("GSN Iberia") is included in this repository, corresponding to a subset of the GSN station dataset for the Iberian Peninsula. 
 
 
