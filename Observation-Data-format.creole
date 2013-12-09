@@ -16,7 +16,7 @@ SP000008410 , CORDOBA AEROPUERTO , -4.845800, 37.844200, 90, GSN
 }}}
 
 === variables.txt
-This file contains 
+This file contains the information regarding the variables contained in the dataset, including their ID code, description, units of measure, the code used to identify missing data and other info.
 
 {{{
 ID, DESCRIPTION, UNITS, MISSING_CODE, OTHER_INFO
@@ -24,3 +24,14 @@ tmax, maximum daily temperature, 0.1 deg C, NaN, GSN
 tmin, minimum daily temperature, 0.1 deg C, NaN, GSN
 precip, daily accumulated precipitation, 0.1 mm, NaN, GSN
 }}}
+
+=== Data files
+Variables are stored separately in text files named as indicated by the **CODE** field in the **variables.txt** file. The first column of the file represents the observation date dates, following the format YYYYMMDD. More exceptionally in downscaling applications, time records for subdaily data can be indicated using the format YYYYMMDDHH. The remaining columns (2 to n) correspond to the observed series at each station, following the order of the **stations.txt** file.
+This is an example for the minimum daily temperature data of this dataset:
+
+{{{
+
+}}}
+ 
+
+
