@@ -16,7 +16,7 @@ SP000008410,-4.8458,37.8442,90,CORDOBA AEROPUERTO,8410,Csa
 }}}
 
 === variables.txt
-This file contains the information regarding the variables contained in the dataset, including their ID code, description, units of measure, the code used to identify missing data and other info.
+This file contains the information regarding the variables contained in the dataset, including their identification ({{{variable}}}), description ({{{longname}}}), units of measure ({{{unit}}}), the code used to identify missing data ({{{missing_code}}}) and other info that can be optionally included.
 
 {{{
 variable, longname, unit, missing_code, type, source, url
