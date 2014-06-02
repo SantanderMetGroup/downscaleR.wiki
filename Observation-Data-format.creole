@@ -1,74 +1,61 @@
 Weather station data are most often stored in the form of text/csv files. 
-In the following, we describe the standard format for observational datasets, which will be stored as a collection of csv files according strictly to the following structure:
+In the following, we describe the standard format for observational datasets, which will be stored as a collection of csv files strictly following this structure:
 
 === stations.txt
 
-This file contains the information regarding the weather stations. Note that the data presented here are the minimum that the file should contain. It is also important that both the naming of the columns and their relative order is preserved.
+This file contains the information regarding the weather stations. The first three columns are the minimum information required for defining an station dataset, so these are compulsory. The remaining data (altitude, location, WMO_Id and Koppen.class) are an example of optional metadata than can be additionally included in the dataset. The datasets can have as many metadata as one may want, but the first three columns {{{station_id}}}, {{{longitude}}} and {{{latitude}}} are compulsory, and their names must match exactly the ones shown in this example. 
 
 {{{
-ID , NAME, LON, LAT, HEIGHT_meters, OTHER_INFO
-SP000008027 , SAN SEBASTIAN - IGUELDO , -2.039200, 43.307500, 251, GSN
-SP000008181 , BARCELONA/AEROPUERTO , 2.069700, 41.292800, 4, GSN
-SP000008202 , SALAMANCA AEROPUERTO , -5.498100, 40.959200, 790, GSN
-SP000008215 , NAVACERRADA , -4.010300, 40.780600, 1894, GSN
-SP000008280 , ALBACETE LOS LLANOS , -1.863100, 38.951900, 704, GSN
-SP000008410 , CORDOBA AEROPUERTO , -4.845800, 37.844200, 90, GSN
+station_id,longitude,latitude,altitude,location,WMO_Id,Koppen.class
+SP000008027,-2.0392,43.3075,251,SAN SEBASTIAN - IGUELDO,8027,Cfb
+SP000008181,2.0697,41.2928,4,BARCELONA/AEROPUERTO,8181,Csa
+SP000008202,-5.4981,40.9592,790,SALAMANCA AEROPUERTO,8202,BSk
+SP000008215,-4.0103,40.7806,1894,NAVACERRADA,8215,Csb
+SP000008280,-1.8631,38.9519,704,ALBACETE LOS LLANOS,8280,BSk
+SP000008410,-4.8458,37.8442,90,CORDOBA AEROPUERTO,8410,Csa
 }}}
 
 === variables.txt
 This file contains the information regarding the variables contained in the dataset, including their ID code, description, units of measure, the code used to identify missing data and other info.
 
 {{{
-ID, DESCRIPTION, UNITS, MISSING_CODE, OTHER_INFO
-tmax, maximum daily temperature, 0.1 deg C, NaN, GSN
-tmin, minimum daily temperature, 0.1 deg C, NaN, GSN
-precip, daily accumulated precipitation, 0.1 mm, NaN, GSN
+variable, longname, unit, missing_code, type, source, url
+precip, total precip accumulated in 24 hours, 0.1 mm, NaN, observation, Global Station Network, ftp://ftp.ncdc.noaa.gov/pub/data/ghcn/daily/gsn/
+tmin, minimum daily temperature, 0.1 degC, NaN, observation, Global Station Network, ftp://ftp.ncdc.noaa.gov/pub/data/ghcn/daily/gsn/
+tmax, maximum daily temperature, 0.1 degC, NaN, observation, Global Station Network, ftp://ftp.ncdc.noaa.gov/pub/data/ghcn/daily/gsn/
 }}}
 
 === Data files
-Variables are stored separately in text files named as indicated by the **CODE** field in the **variables.txt** file. The first column of the file represents the observation date dates, following the format //YYYYMMDD//. More exceptionally in downscaling applications, time records for subdaily data can be indicated using the format //YYYYMMDDHH//. The remaining columns (2 to n) correspond to the observed series at each station, following the order of the **stations.txt** file.
+Variables are stored separately in text files named as indicated by the **variable** field in the **variables.txt** file. The first column of the file represents the observation date dates, following the format //YYYYMMDD//. More exceptionally in downscaling applications, time records for subdaily data can be indicated using the format //YYYYMMDDHH//. The remaining columns (2 to n) correspond to the observed series at each station, following the order of the **stations.txt** file.
 This is a (truncated) example file for the minimum daily temperature data of this dataset:
 
 {{{
-YYYYMMDD, SP000008027, SP000008181, SP000008202, SP000008215, SP000008280, SP000008410
-19570101,        42.0,        44.0,        -5.0,       -72.0,        -9.0,         NaN
-19570102,        39.0,        17.0,        15.0,       -78.0,       -15.0,         NaN
-19570103,        80.0,        30.0,       -20.0,       -50.0,       -12.0,         NaN
-19570104,        62.0,        42.0,       -25.0,       -36.0,       -40.0,         NaN
-19570105,        99.0,        52.0,       -25.0,        12.0,       -22.0,         NaN
-19570106,        90.0,        50.0,       -30.0,        32.0,       -27.0,         NaN
-19570107,        95.0,        66.0,       -14.0,        54.0,       -25.0,         NaN
-19570108,        81.0,        50.0,       -25.0,        50.0,         3.0,         NaN
-19570109,        73.0,        20.0,       -34.0,        22.0,       -38.0,         NaN
-19570110,        47.0,        16.0,       -40.0,       -14.0,       -26.0,         NaN
-19570111,         6.0,        21.0,       -18.0,       -66.0,       -34.0,         NaN
-19570112,         4.0,        12.0,       -64.0,       -66.0,       -54.0,         NaN
-19570113,        18.0,        13.0,       -60.0,       -72.0,       -50.0,         NaN
-19570114,         4.0,        -6.0,       -70.0,       -94.0,       -46.0,         NaN
-19570115,        11.0,       -10.0,       -32.0,      -112.0,       -66.0,         NaN
-19570116,       -38.0,         0.0,       -85.0,      -120.0,       -56.0,         NaN
-19570117,       -44.0,       -12.0,      -115.0,      -134.0,      -106.0,         NaN
-19570118,       -40.0,       -12.0,       -90.0,      -136.0,      -108.0,         NaN
-19570119,       -26.0,        14.0,       -42.0,      -100.0,        -2.0,         NaN
-19570120,       -12.0,        12.0,       -70.0,       -76.0,         2.0,         NaN
-19570121,         4.0,         2.0,       -76.0,       -72.0,        -8.0,         NaN
-19570122,        39.0,        48.0,       -70.0,       -76.0,       -21.0,         NaN
-19570123,        56.0,        56.0,       -25.0,       -80.0,       -75.0,         NaN
-19570124,        46.0,        12.0,         0.0,       -72.0,        -2.0,         NaN
-19570125,        43.0,        30.0,       -15.0,       -66.0,        -3.0,         NaN
-19570126,        70.0,        50.0,        40.0,       -54.0,        18.0,         NaN
-19570127,        93.0,        35.0,         1.0,       -50.0,        -2.0,         NaN
-19570128,        53.0,        45.0,       -16.0,       -48.0,        -6.0,         NaN
-19570129,        84.0,        46.0,       -40.0,       -20.0,       -50.0,         NaN
-19570130,        70.0,        26.0,       -40.0,       -14.0,       -48.0,         NaN
-19570131,        89.0,        40.0,       -13.0,       -24.0,       -47.0,         NaN
-19570201,       137.0,        52.0,        70.0,         6.0,         NaN,         NaN
-19570202,       133.0,        46.0,        -5.0,         2.0,         NaN,         NaN
-19570203,       107.0,        81.0,        -3.0,       -14.0,         NaN,         NaN
-19570204,       100.0,        46.0,        35.0,       -36.0,         NaN,         NaN
-19570205,       133.0,        45.0,        52.0,       -24.0,         NaN,         NaN
-19570206,        83.0,        70.0,        20.0,       -46.0,         NaN,         NaN
-19570207,        83.0,        46.0,        42.0,       -44.0,         NaN,         NaN
+"YYYYMMDD","SP000008027","SP000008181","SP000008202","SP000008215","SP000008280","SP000008410"
+19790225,NaN,0.6,NaN,NaN,NaN,0.6
+19790226,NaN,5,NaN,NaN,NaN,2
+19790227,NaN,2.2,NaN,NaN,NaN,-1
+19790228,NaN,2,NaN,NaN,NaN,1
+19790301,2.8,5.8,-2,-8.6,-1,2.8
+19790302,4,4.8,-3,-7.4,-4,-2
+19790303,6.6,3.6,-1.8,-4,-5.4,0
+19790304,6.6,6.4,0.3,0.6,1,2
+19790305,6,7.8,6.2,0.8,7,4
+19790306,6,6.8,6.2,0.8,6.2,10
+19790307,5.6,5.4,4.8,-0.6,6,12.4
+19790308,4,7.5,4.5,0,5,10.4
+19790309,6,6.8,1,-1,3.6,9.4
+19790310,9,6.8,1.8,-1,0.6,5
+19790311,9,5.6,3,1.6,3.4,5
+19790312,9,7.8,1,4.6,2.6,6.6
+19790313,8.6,8,2.6,3.8,3.4,7.4
+19790314,4.4,7.2,0.6,-5.8,4.6,10
+19790315,2.6,5.8,-0.8,-7.2,-0.4,5
+19790316,2.4,3,0.2,-7.2,-1,0.6
+19790317,5.6,6.6,0.9,-3.2,3,8
+19790318,5,6.2,0,-5.6,2.6,6
+19790319,5.2,7.4,0.4,-5,3.4,8
+19790320,5.6,6.2,1,-6.2,1.6,5
+19790321,5.6,5,0.6,-6.2,2.4,6.4
 [... continues]
 }}}
 
