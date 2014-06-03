@@ -1,19 +1,19 @@
-= Obtaining a quick overview of the dataset
+# Obtaining a quick overview of the dataset
 
 
-The function [[https://github.com/SantanderMetGroup/downscaleR/blob/master/R/dataInventory.R|dataInventory]] is intended for a quick overview of the data contained in the dataset. In the case of stations data, the main argument to be provided is the path to the directory where the dataset (//stations.txt//, //variables.txt// and associated data) are stored (see [[https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format|this link]] for details on station data format).
+The function [dataInventory](https://github.com/SantanderMetGroup/downscaleR/wiki/blob/master/R/dataInventory.R|dataInventory) is intended for a quick overview of the data contained in the dataset. In the case of stations data, the main argument to be provided is the path to the directory where the dataset (_stations.txt_, _variables.txt_ and associated data) are stored (see [this link](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format) for details on station data format).
 
-For instance, this is a quick overview of the built-in dataset in the {{{downscaleR}}} package using {{{dataInventory}}}:
+For instance, this is a quick overview of the built-in dataset in the `downscaleR` package using `dataInventory`:
 
-{{{
+```rout
 > di <- dataInventory("inst//datasets//observations//GSN_Iberia")
 [2014-06-03 09:36:27] Doing inventory ...
 [2014-06-03 09:36:27] Done.
-}}}
+```
 
-The object loaded contains all the necessary information in order to make a call to the loading function {{{loadObservations}}}, including station codes, geolocation and details on the variable names, units ... \:
+The object loaded contains all the necessary information in order to make a call to the loading function `loadObservations`, including station codes, geolocation and details on the variable names, units ... \:
 
-{{{
+```rout
 > str(di)
 List of 3
  $ Stations     :List of 4
@@ -38,11 +38,11 @@ List of 3
   ..$ unit        : Factor w/ 2 levels "0.1 degC","0.1 mm": 2 1 1
   ..$ missing.code: Factor w/ 1 level "NaN": 1 1 1
  $ Summary.stats: NULL
-}}}
+```
 
 Note that the last element of the inventory, named {{{Summary.stats}}} is NULL. Bt default, the inventory will return the basic information, but setting the argument {{{return.stats}}} to TRUE will return also a table summarizing the characteristics of the data (percentage of missing data, mean, min and max values):
 
-{{{
+```rout
 > di2 <- dataInventory("inst//datasets//observations//GSN_Iberia", return.stats= TRUE)
 [2014-06-03 09:51:18] Doing inventory ...
 [2014-06-03 09:51:19] Done.
@@ -83,16 +83,53 @@ SP000008202 1.0108198  5.791200 18.73546
 SP000008215 1.5650255  3.303088 10.94361
 SP000008280 0.9700607  7.756689 20.23754
 SP000008410 1.5544916 11.311057 24.63882
-}}}
+```
 
 
-= Loading station data
+# Loading station data
 
 The function `loadObservations` is the interface to acces observational datasets. There are several ways in which observations data can be queried. The most common cases are next presented.
 
-== Loading station data from station codes
+## Loading station data from station codes
 
 Given the station codes provided by the inventory, it is possible to retrieve a time series for a selected station or several time series for several stations directly by the identification codes. This will load summer temperature data (JJA) for the period 1981-2000 for two stations: Albacete - Los Llanos and Cordoba - Aeropuerto:
+
+```rout
+> example1 <- loadObservations(source.dir="inst//datasets//observations//GSN_Iberia", var="tmax", stationID = c("SP000008280", "SP000008410"), season = 6:8, years = 1981:2000)
+[2014-06-03 10:13:30] Loading data ...
+[2014-06-03 10:13:30] Retrieving metadata ...
+[2014-06-03 10:13:30] Done.
+> str(example1)
+List of 6
+ $ variable    : chr "tmax"
+ $ station_id  : chr [1:2] "SP000008280" "SP000008410"
+ $ LonLatCoords: num [1:2, 1:2] -1.86 -4.85 38.95 37.84
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:2] "SP000008280" "SP000008410"
+  .. ..$ : chr [1:2] "longitude" "latitude"
+ $ time        :List of 2
+  ..$ Start: POSIXlt[1:1840], format: "1981-06-01" "1981-06-02" "1981-06-03" "1981-06-04" ...
+  ..$ End  : POSIXlt[1:1840], format: "1981-06-02" "1981-06-03" "1981-06-04" "1981-06-05" ...
+ $ metadata    :List of 4
+  ..$ altitude    : int [1:2] 704 90
+  ..$ location    : chr [1:2] "ALBACETE LOS LLANOS" "CORDOBA AEROPUERTO"
+  ..$ WMO_Id      : int [1:2] 8280 8410
+  ..$ Koppen.class: chr [1:2] "BSk" "Csa"
+ $ Data        :'data.frame':	1840 obs. of  2 variables:
+  ..$ SP000008280: num [1:1840] 27.4 26.6 23.2 26.4 30.2 33.6 34.6 35.6 35 32.4 ...
+  ..$ SP000008410: num [1:1840] 26.8 26.8 26.4 31 33.6 35.6 37.4 37 36.6 39.6 ...
+```
+
+This is an example plot of the time series returned. Note that time is defined by lower and upper time bounds, rather than one single verification date:
+
+```rconsole
+> plot(example1$time$Start, example1$Data$SP000008410, ty = 'l', col = "blue")
+> lines(example1$time$Start, example1$Data$SP000008280, ty = 'l', col = "red")
+```
+
+
+
+
 
 
 
