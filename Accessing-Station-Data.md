@@ -235,9 +235,17 @@ List of 6
 
 The same behaviour can be expected with the time definition of the query. For instance, when `season` and/or `years` are left to their default value NULL, all months and/or years within the dataset will be returned.
 
+# Plotting example
 
+The next example plots the time series retrieved in the example 1:
 
-
+```rout
+> plot(example1$time$Start, example1$Data$SP000008410, ty = 'l', col = "blue", xlab = "time", ylab = "T (ºC)")
+> lines(example1$time$Start, example1$Data$SP000008280, ty = 'l', col = "red")
+> legend("bottomright", c("Albacete", "Cordoba"), col = c("red", "blue"), lty = 1)
+> title("Tmax - JJA (1981-2000)")
+```
+![](http://www.meteo.unican.es/work/juaco/GitHubWiki_downscaleR/Accessing-Station-Data/tsObs.png)
 
 
 
