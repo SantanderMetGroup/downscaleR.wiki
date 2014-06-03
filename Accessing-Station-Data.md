@@ -127,10 +127,77 @@ This is an example plot of the time series returned. Note that time is defined b
 > lines(example1$time$Start, example1$Data$SP000008280, ty = 'l', col = "red")
 ```
 
+## Loading station data from geographical coordinates
 
+Alternatively, we can choose a location by its coordinates. From the dataset inventory, we know the geographical coordinates of the Albacete - Los Llanos station (-1.8631E, 38.9519N):
 
+```rout
+> di$Stations$LonLatCoords
+                lon     lat
+SP000008027 -2.0392 43.3075
+SP000008181  2.0697 41.2928
+SP000008202 -5.4981 40.9592
+SP000008215 -4.0103 40.7806
+SP000008280 -1.8631 38.9519
+SP000008410 -4.8458 37.8442
+```
 
+We can introduce these coordinates in the `lonLim` and `latLim` arguments. Note that it is not necessary to specify all the decimals, as the function will take care of finding the closest station to the given coordinate:
 
+```rout
+> example2 <- loadObservations(source.dir="inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = -1.9, latLim = 39, season = 6:8, years = 1981:2000)
+[2014-06-03 10:36:26] Closest station located at 0.0606 spatial units from the specified [lonLim,latLim] coordinate
+[2014-06-03 10:36:26] Loading data ...
+[2014-06-03 10:36:26] Retrieving metadata ...
+[2014-06-03 10:36:26] Done.
+> str(example2)
+List of 6
+ $ variable    : chr "tmax"
+ $ station_id  : chr "SP000008280"
+ $ LonLatCoords: num [1, 1:2] -1.86 38.95
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr "SP000008280"
+  .. ..$ : chr [1:2] "longitude" "latitude"
+ $ time        :List of 2
+  ..$ Start: POSIXlt[1:1840], format: "1981-06-01" "1981-06-02" "1981-06-03" "1981-06-04" ...
+  ..$ End  : POSIXlt[1:1840], format: "1981-06-02" "1981-06-03" "1981-06-04" "1981-06-05" ...
+ $ metadata    :List of 4
+  ..$ altitude    : int 704
+  ..$ location    : chr "ALBACETE LOS LLANOS"
+  ..$ WMO_Id      : int 8280
+  ..$ Koppen.class: chr "BSk"
+ $ Data        :'data.frame':	1840 obs. of  1 variable:
+  ..$ SP000008280: num [1:1840] 27.4 26.6 23.2 26.4 30.2 33.6 34.6 35.6 35 32.4 ...
+```
+### Selection of station data within a given geographical bounding box
+
+A particular case of selection by coordinates is when all data within a given bounding box is desired. In this case, the `lonLim` and `latLim` arguments are filled with a vector of length two, defining the corners of the bounding box. For instance:
+
+```rout
+> example3 <- loadObservations(source.dir="inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = c(-5,5), latLim = c(37,40), season = 6:8, years = 1981:2000)
+[2014-06-03 10:43:59] Loading data ...
+[2014-06-03 10:44:00] Retrieving metadata ...
+[2014-06-03 10:44:00] Done.
+> str(example3)
+List of 6
+ $ variable    : chr "tmax"
+ $ station_id  : chr [1:2] "SP000008280" "SP000008410"
+ $ LonLatCoords: num [1:2, 1:2] -1.86 -4.85 38.95 37.84
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:2] "SP000008280" "SP000008410"
+  .. ..$ : chr [1:2] "longitude" "latitude"
+ $ time        :List of 2
+  ..$ Start: POSIXlt[1:1840], format: "1981-06-01" "1981-06-02" "1981-06-03" "1981-06-04" ...
+  ..$ End  : POSIXlt[1:1840], format: "1981-06-02" "1981-06-03" "1981-06-04" "1981-06-05" ...
+ $ metadata    :List of 4
+  ..$ altitude    : int [1:2] 704 90
+  ..$ location    : chr [1:2] "ALBACETE LOS LLANOS" "CORDOBA AEROPUERTO"
+  ..$ WMO_Id      : int [1:2] 8280 8410
+  ..$ Koppen.class: chr [1:2] "BSk" "Csa"
+ $ Data        :'data.frame':	1840 obs. of  2 variables:
+  ..$ SP000008280: num [1:1840] 27.4 26.6 23.2 26.4 30.2 33.6 34.6 35.6 35 32.4 ...
+  ..$ SP000008410: num [1:1840] 26.8 26.8 26.4 31 33.6 35.6 37.4 37 36.6 39.6 ...
+```
 
 
 
