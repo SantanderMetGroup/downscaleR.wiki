@@ -20,65 +20,76 @@ The inventory returns a list named of length _n_, being _n_ the number of variab
 > names(di)
 [1] "2T"  "SLP" "TP"  "Q"   "T"   "Z"  
 ```
-
-For each variable (e.g., Q), the following information is given:
+For each variable in the dataset (e.g., T), the following information is given:
 
 ```rout
-> str(di$Q)
+> str(di$T)
 List of 4
- $ Description: chr "Specific humidity"
+ $ Description: chr "Temperature"
  $ DataType   : chr "float"
- $ Units      : chr "kg kg**-1"
+ $ Units      : chr "K"
  $ Dimensions :List of 4
-  ..$ time :List of 4
+  ..$ time:List of 4
   .. ..$ Type      : chr "Time"
   .. ..$ TimeStep  : chr "1.0 days"
   .. ..$ Units     : chr "days since 1950-01-01 00:00:00"
   .. ..$ Date_range: chr "1961-01-01T00:00:00Z - 2010-12-31T00:00:00Z"
-  ..$ level:List of 3
+  ..$ lev :List of 3
   .. ..$ Type  : chr "Pressure"
-  .. ..$ Units : chr "millibar"
-  .. ..$ Values: num [1:3] 500 850 1000
-  ..$ lat  :List of 3
+  .. ..$ Units : chr "Pa"
+  .. ..$ Values: num [1:4] 50000 70000 85000 100000
+  ..$ rlat:List of 3
   .. ..$ Type  : chr "Lat"
   .. ..$ Units : chr "degrees north"
   .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
-  ..$ lon  :List of 3
+  ..$ rlon:List of 3
   .. ..$ Type  : chr "Lon"
   .. ..$ Units : chr "degrees east"
   .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
 ```
-So Q is specific humidity, and has three vertical levels (500, 800 and 1000 millibar).
+So T is air temperature, and has three vertical levels (50000, 80000 and 100000 Pascals).
 
 # Loading Gridded data
 
-In the following example we will load specific humidity at 850 mb level for a selected rectangular domain, considering winter (DJF) for the period 1981-2000.
+In the following example we will load temperature at 1000 mb level (100000 Pa) for a selected rectangular domain centred on the Iberian Peninsula, considering winter (DJF) for the period 1981-2000.
 
 ```rout
-> example1.grid <- loadGridDataset(dataset = "inst/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml", var = "hus", lonLim = c(-10,7), latLim=c(36,43), level=850, season=c(12,1,2), years = 1981:2000)
-[2014-06-03 11:43:43] - Done.
+> example1.grid <- loadGridDataset(dataset = "inst/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml", var = "ta", lonLim = c(-12, 5), latLim=c(35,45), level=100000, season=c(6:8), years = 1981:2000)
+[2014-06-05 10:03:57] - Done.
+```
+The function returns the requested data subset and all the necessary information for the identification of the variable and its temporal and spatial definition:
+
+```rout
 > str(example1.grid)
 List of 6
- $ VarName     : chr "Q"
- $ isStandard  : logi TRUE
- $ Level       : num 850
- $ Dates       :List of 2
-  ..$ Start: POSIXct[1:1805], format: "1980-12-01" "1980-12-02" "1980-12-03" "1980-12-04" ...
-  ..$ End  : POSIXct[1:1805], format: "1980-12-02" "1980-12-03" "1980-12-04" "1980-12-05" ...
- $ LonLatCoords:List of 2
-  ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
-  ..$ y: num [1:4] 35 37.5 40 42.5
- $ Data        : num [1:7, 1:4, 1:1805] 0.00075 0.00043 0.0023 0.00244 0.00067 ...
-  ..- attr(*, "dimensions")= chr [1:3] "lon" "lat" "time"
+ $ VarName   : chr "T"
+ $ isStandard: logi TRUE
+ $ Level     : num 1e+05
+ $ Dates     :List of 2
+  ..$ Start: POSIXlt[1:1840], format: "1981-06-01" "1981-06-02" "1981-06-03" "1981-06-04" ...
+  ..$ End  : POSIXlt[1:1840], format: "1981-06-02" "1981-06-03" "1981-06-04" "1981-06-05" ...
+ $ xyCoords  :List of 2
+  ..$ x: num [1:8] -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+  ..$ y: num [1:5] 35 37.5 40 42.5 45
+ $ Data      : num [1:8, 1:5, 1:1840] 15.9 18.2 22.7 27.1 29.9 ...
+  ..- attr(*, "dimensions")= chr [1:3] "rlon" "rlat" "time"
 ```
-The output is a N-dimensional array, where N is the number of dimensions depending on the type of request. In this case, the vertical dimension is dropped as it is of length one (850 mb), so the returned array is 3-dimensional, with the dimension names stored as an attribute named "dimensions":
+
+The element `Data` of the list is a N-dimensional array, where _N_ is the number of dimensions depending on the type of request. In this case, the vertical dimension is dropped as it is of length one (100000 Pa), so the returned array is 3-dimensional, with the dimension names stored as an attribute named "dimensions":
 
 ```rout
 > str(example1.grid$Data)
- num [1:7, 1:4, 1:1805] 0.00075 0.00043 0.0023 0.00244 0.00067 ...
- - attr(*, "dimensions")= chr [1:3] "lon" "lat" "time"
+ num [1:8, 1:5, 1:1840] 15.9 18.2 22.7 27.1 29.9 ...
+ - attr(*, "dimensions")= chr [1:3] "rlon" "rlat" "time"
 > attr(example1.grid$Data, "dimensions")
-[1] "lon"  "lat"  "time"
+[1] "rlon" "rlat" "time"
 ```
 
+Aggregation functions can be applied directly along the selected dimension of the array using `apply`. For instance, in this example we plot the mean T1000 field for the selected period, just applying the `mean` function along the `rlon` and `rlat` dimensions. (Note that this example uses the `image.plot` and `world` functions from package `fields`).
 
+```rout
+> meanField2D <- apply(example1.grid$Data, MARGIN = c(1,2), FUN = mean)
+> image.plot(example1.grid$xyCoords$x, example1.grid$xyCoords$y, meanField2D, asp = 1)
+> world(add = TRUE)
+```
+![](www.meteo.unican.es/work/juaco/GitHubWiki_downscaleR/Accessing-Gridded-Datasets/T1000_IberiaNCEP.png)
