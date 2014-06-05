@@ -51,7 +51,7 @@ So T is air temperature, and has three vertical levels (50000, 80000 and 100000 
 
 # Loading Gridded data
 
-In the following example we will load temperature at 1000 mb level (100000 Pa) for a selected rectangular domain centred on the Iberian Peninsula, considering winter (DJF) for the period 1981-2000.
+In the following example we will load temperature at 1000 mb level (100000 Pa) for a selected rectangular domain centred on the Iberian Peninsula, considering summer (JJA) for the period 1981-2000.
 
 ```rout
 > example1.grid <- loadGridDataset(dataset = "inst/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml", var = "ta", lonLim = c(-12, 5), latLim=c(35,45), level=100000, season=c(6:8), years = 1981:2000)
