@@ -8,5 +8,5 @@
 * Model Data
  * [Accessing and loading model data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
 * Examples
- * Extremely concise example of downscaling
+ * [A simple example of downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Minimal-dowsncaling-example)
 
