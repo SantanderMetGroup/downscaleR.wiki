@@ -4,7 +4,7 @@
 
 * Observation Data
  * [Stations Data Format](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
- * [Accessing and loading Station Data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
+ * [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
 * Model Data
  * [Accessing and loading model data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
 * Examples
