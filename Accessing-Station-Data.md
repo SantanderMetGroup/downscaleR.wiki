@@ -103,7 +103,7 @@ Given the station codes provided by the inventory, it is possible to retrieve a 
 List of 6
  $ variable    : chr "tmax"
  $ station_id  : chr [1:2] "SP000008280" "SP000008410"
- $ LonLatCoords: num [1:2, 1:2] -1.86 -4.85 38.95 37.84
+ $ xyCoords: num [1:2, 1:2] -1.86 -4.85 38.95 37.84
   ..- attr(*, "dimnames")=List of 2
   .. ..$ : chr [1:2] "SP000008280" "SP000008410"
   .. ..$ : chr [1:2] "longitude" "latitude"
@@ -132,7 +132,7 @@ This is an example plot of the time series returned. Note that time is defined b
 Alternatively, we can choose a location by its coordinates. From the dataset inventory, we know the geographical coordinates of the Albacete - Los Llanos station (-1.8631E, 38.9519N):
 
 ```rout
-> di$Stations$LonLatCoords
+> di$Stations$xyCoords
                 lon     lat
 SP000008027 -2.0392 43.3075
 SP000008181  2.0697 41.2928
