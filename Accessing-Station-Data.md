@@ -154,7 +154,7 @@ We can introduce these coordinates in the `lonLim` and `latLim` arguments. Note 
 List of 6
  $ variable    : chr "tmax"
  $ station_id  : chr "SP000008280"
- $ LonLatCoords: num [1, 1:2] -1.86 38.95
+ $ xyCoords: num [1, 1:2] -1.86 38.95
   ..- attr(*, "dimnames")=List of 2
   .. ..$ : chr "SP000008280"
   .. ..$ : chr [1:2] "longitude" "latitude"
@@ -182,7 +182,7 @@ A particular case of selection by coordinates is when all data within a given bo
 List of 6
  $ variable    : chr "tmax"
  $ station_id  : chr [1:2] "SP000008280" "SP000008410"
- $ LonLatCoords: num [1:2, 1:2] -1.86 -4.85 38.95 37.84
+ $xyCoords: num [1:2, 1:2] -1.86 -4.85 38.95 37.84
   ..- attr(*, "dimnames")=List of 2
   .. ..$ : chr [1:2] "SP000008280" "SP000008410"
   .. ..$ : chr [1:2] "longitude" "latitude"
@@ -212,7 +212,7 @@ By default, the arguments defining the spatial domain of the query (`lonLim` and
 List of 6
  $ variable    : chr "tmax"
  $ station_id  : chr [1:6] "SP000008027" "SP000008181" "SP000008202" "SP000008215" ...
- $ LonLatCoords: num [1:6, 1:2] -2.04 2.07 -5.5 -4.01 -1.86 ...
+ $ xyCoords: num [1:6, 1:2] -2.04 2.07 -5.5 -4.01 -1.86 ...
   ..- attr(*, "dimnames")=List of 2
   .. ..$ : chr [1:6] "SP000008027" "SP000008181" "SP000008202" "SP000008215" ...
   .. ..$ : chr [1:2] "longitude" "latitude"
