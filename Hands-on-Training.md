@@ -7,4 +7,5 @@ https://github.com/SantanderMetGroup/downscaleR/blob/master/inst/datasets/observ
 
 **Practice 1B.** As practice 1A but for a region (System4 vs WFDEI) 
 **Tasks to be done:** As in Task 1A, but considering also the re-gridding of predictions (System4 -> 0.75 deg) and observations (WFDEI -> 0.5 deg).
+https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples/continentalSelection
 **Key points:** Validating spatial aggregated predictions or aggregating the valuation at a gridbox level.
