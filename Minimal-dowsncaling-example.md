@@ -21,7 +21,7 @@ Next we inspect the loaded time series
 > plot(pr.obs$Data$SP000008181, pr.ncep$Data, xlab = "Observed", ylab = "Reanalysis")
 ```
 
-![](http://www.meteo.unican.es/work/juaco/GitHubWiki_downscaleR/downscalingExample/prOBSvsNCEP.png)
+![](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/downscalingExample/prOBSvsNCEP.png)
 
 Next the linear model is fit using both data series:
 
@@ -65,4 +65,4 @@ Observed and predicted series are next plotted:
 > legend("topright", c("Observed", "Predicted"), lty = 1, col = c(1,3))
 ```
 
-![](http://www.meteo.unican.es/work/juaco/GitHubWiki_downscaleR/downscalingExample/obsVSpred.png)
+![](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/downscalingExample/obsVSpred.png)
