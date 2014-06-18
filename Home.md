@@ -9,7 +9,7 @@
  * [Accessing and loading model data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
  * [Extension for seasonal forecast (dealing with lead month and members)](http://meteo.unican.es/ecoms-udg/RPackage)
 * [Validation of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Validation) (DOLO?)
-* Basic prostprocess: dealing with bias/drift
+* Basic prostprocess: dealing with bias/drift (Jose)
 * Statistical downscaling methods
  * "bias-correction" and Model Output Statistics (MOS) (Sixto y Juaco) 
  * Perfect prognosis approaches (Juaco)
