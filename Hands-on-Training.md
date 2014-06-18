@@ -6,3 +6,4 @@ Tasks to be done: 1) choosing a target season (e.g. MAM, i.e. 3:5), 2) loading t
 **Key points: How to manage different members.**
 
 **Practice 1B.** As practice 1A but for a region (System4 vs WFDEI) 
+Key points: Validating spatial aggregated predictions or aggregating the valuation at a gridbox level.
