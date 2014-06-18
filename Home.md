@@ -1,3 +1,6 @@
+![](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/home/TracLogoGrupo.png)
+
+
 # What is downscaleR?
 
 `downscaleR` is a R package for empirical-statistical downscaling mainly focused on daily series, together with a framework for data access based on the User Data Gateway (UDG) concept (see e.g. the [ECOMS-UDG](http://meteo.unican.es/ecoms-udg) for state-of-the-art seasonal forecasts). This package has been conceived for seasonal forecasting, most of its functionality can be also applied in the framework of climate change with minor modifications.
