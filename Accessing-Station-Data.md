@@ -245,7 +245,7 @@ The next example plots the time series retrieved in the example 1:
 > legend("bottomright", c("Albacete", "Cordoba"), col = c("red", "blue"), lty = 1)
 > title("Tmax - JJA (1981-2000)")
 ```
-![](http://www.meteo.unican.es/work/juaco/GitHubWiki_downscaleR/Accessing-Station-Data/tsObs.png)
+![](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/Accessing-Station-Data/tsObs.png)
 
 
 
