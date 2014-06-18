@@ -10,4 +10,4 @@
 * Examples
  * [A simple example of downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Minimal-dowsncaling-example)
 
-[prueba](/wiki/pepe/lalfa)
+[prueba](https://github.com/SantanderMetGroup/downscaleR/wiki/home/lalfa)
