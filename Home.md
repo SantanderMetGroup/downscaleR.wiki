@@ -9,6 +9,10 @@
  * [Accessing and loading model data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
  * [Extension for seasonal forecast (dealing with lead month and members)](http://meteo.unican.es/ecoms-udg/RPackage)
 * [Validation of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Validation) (DOLO?)
+* Basic prostprocess: dealing with bias/drift
+* Statistical downscaling methods
+ * "bias-correction" and Model Output Statistics (MOS) (Sixto y Juaco) 
+ * Perfect prognosis approaches (Juaco)
 * Examples 
  * [A simple example of downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Minimal-dowsncaling-example)
  * [Practices for ECOMS hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/Hands-on-Training) (JUACO)
