@@ -92,4 +92,4 @@ Aggregation functions can be applied directly along the selected dimension of th
 > image.plot(example1.grid$xyCoords$x, example1.grid$xyCoords$y, meanField2D, asp = 1)
 > world(add = TRUE)
 ```
-![](http://www.meteo.unican.es/work/juaco/GitHubWiki_downscaleR/Accessing-Gridded-Datasets/T1000_IberiaNCEP.png)
+![](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/Accessing-Gridded-Datasets/T1000_IberiaNCEP.png)
