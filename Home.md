@@ -14,7 +14,7 @@
 * [Validation of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Validation) (DOLO?)
 * Basic prostprocess: dealing with bias/drift (Jose)
 * Statistical downscaling methods
- * "bias-correction" and Model Output Statistics (MOS) (Sixto y Juaco) 
+ * ["bias-correction" and Model Output Statistics (MOS)](https://github.com/SantanderMetGroup/downscaleR/wiki/biasCorrection) (Sixto y Juaco) 
  * Perfect prognosis approaches (Juaco)
 * Examples 
  * [A simple example of downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Minimal-dowsncaling-example)
