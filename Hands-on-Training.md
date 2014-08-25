@@ -13,5 +13,7 @@ https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples/continentalSelectio
 **Practice 2A.** Applying Standard Bias Correction Techniques to Seasonal Forecast.
 
 The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. Then, we will use the observations and forecast loaded in the previous practices in order to use them as input for the bias correction functions.
+
 **Tasks to be done:** 1) loading the data using loadECOMS (https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples/) and loadStations, 2) analyzing the effect of the bias correction techniques in the training period, 3) applying the different techniques to adjust the forecast in an unobserved period, and 4) comparing both corrected and uncorrected forecast with different plots (maps, scatter-plots, etc.).
+
 **Key points: Identify the effect of the different bias correction techniques and point out the main shortcomings and advantages.**
