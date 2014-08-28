@@ -4,7 +4,7 @@
 
 The analog method was introduced in the field of atmospheric science by Lorenz (1969). It is a simple and powerful downscaling technique which assumes that similar (or analog) atmospheric patterns **_X_** over a given region lead to similar local meteorological outcomes **_Ys_** for a particular location or set of locations _s_. In this example, **_Y_** = {_tasmin_} (i.e. minimum -daily- surface temperature); note that boldface is used for vectors. This assumption provides a simple algorithm to downscale the local occurrence of the variables of interest _**Y**_si_ from a given atmospheric pattern **X**_i_ (e.g. from the _i-th_ daily projection of a GCM). The local occurrence is estimated from the historical daily occurrences **Y**_s_**a**_(i)_ in a set of "analog dates" _**a**(i)_ within a calibration period (1991–2000 in this example). Under the _perfect prognosis_ approach, the atmospheric patterns in the calibration period are built using a reanalysis dataset and, hence, the analog dates correspond to those historical days with atmospheric reanalysis patterns closer to **_X_**_i_.
 
-In particular, in this example we will apply the deterministic nearest neighbor method (Zorita _et al._ 1995; Cubasch _et al._ 1996; Gutiérrez _et al._ 2013), by which only the closest analog (in the sense of the Euclidean distance) is considered. Then, _**Y**_si_ = **Y**_s_**a**_(i)_ and, hence, both the spatial and inter-variable (or physical) dependence structure of the observational data is preserved in the downscaled series. However, other approaches are possible, as for instance the random selection of one neighbour from the _k_-nearest -wher _k_ is a user-defined number of closest neighbours to be retained- or the assignation of their mean value (see the function's help for more details).
+In particular, in this example we will apply the deterministic nearest neighbor method (e.g. Cubasch _et al._ 1996; Gutiérrez _et al._ 2013; Bedia _et al._ 2013), by which only the closest analog (in the sense of the Euclidean distance) is considered. Then, _**Y**_si_ = **Y**_s_**a**_(i)_ and, hence, both the spatial and inter-variable (or physical) dependence structure of the observational data is preserved in the downscaled series. However, other approaches are possible, as for instance the random selection of one neighbour from the _k_-nearest -wher _k_ is a user-defined number of closest neighbours to be retained- or the assignation of their mean value (see the function's help for more details).
 
 ## Aim of this demo
 
@@ -76,7 +76,7 @@ The set of predictors (_a.k.a._ atmospheric pattern) **P5** is next loaded for t
 This is the path to the built-in NCEP dataset:
 
 ```rout
-ncep <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+> ncep <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
 ```
 
 `dataInventory` provides a quick overview of the dataset characteristcs. In particular, we are interested in the variables of the atmospheric pattern P5 (mean surface temperature and sea-level pressure) whose standard names are "tas" and "psl" respectively, as indicated in the vocabulary (see `help("vocabulary")` for details). These variables are termed "2T" and "SLP" in the original dataset:
@@ -139,17 +139,16 @@ The analog method is applied to the above datasets. The arguments follow the ord
 
 
 ## References
-1. Benestad RE, Hanssen-Bauer I, Chen D (2008) Empirical-Statistical Downscaling, 1st edn. World
+1. Bedia, J., Herrera, S., Martín, D.S., Koutsias, N., Gutiérrez, J.M. (2013). Robust projections of Fire Weather Index in the Mediterranean using statistical downscaling. Clim. Change 120, 229–247. 
+2. Benestad RE, Hanssen-Bauer I, Chen D (2008) Empirical-Statistical Downscaling, 1st edn. World
 Scientific Publishing, Singapore
-2. Cubasch U, von Storch H, Waszkewitz J, Zorita E (1996) Estimates of climate change in Southern
+3. Cubasch U, von Storch H, Waszkewitz J, Zorita E (1996) Estimates of climate change in Southern
 Europe derived from dynamical climate model output. Clim. Res. 7:129–149
-3. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical down-
+4. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical down-
 scaling techniques for their robust application under climate change conditions. J. Clim. 26, 171–188.
-4. Lorenz E (1969) Atmospheric predictability as revealed by naturally occurring analogues. J. Atmos.
+5. Lorenz E (1969) Atmospheric predictability as revealed by naturally occurring analogues. J. Atmos.
 Sci. 26:636–646
-5. Zorita E, Hughes J, Lettemaier D, Von Storch H (1995) Stochastic characterization of regional
-circulation patterns for climate model diagnosis and estimation of local precipitation. J. Clim.
-8:1023–1042
+
 
 
 
