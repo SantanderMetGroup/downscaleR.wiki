@@ -9,12 +9,12 @@ All the bias correction methods implemented in downscaleR are included in the fu
 ```rout
 # Example 2: Regional-Continental domain selections
 # Loading the observations
-obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
+> obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
 # Loading the control and unobserved periods of the simulation:
-prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
-sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
+> prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
+> sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
 # We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
-obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
+> obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
 Dealing with precipitation, a frequency adaptation is implemented to alleviate the problem that arise when the dry day frequency in the raw model output is larger than in the observations, which would lead to a strong positive bias after the correction when using q-q map ([Wilcke et al. 2013](http://link.springer.com/article/10.1007%2Fs10584-013-0845-x)). More often the model overestimates the light precipitation frequency (drizzling-effect), which is caught by the q-q map automatically.
 Note that the object sim contains a new attribute according with the bias correction method applied. In the case of precipitation also the threshold used to define the wet-days is included as attribute.
