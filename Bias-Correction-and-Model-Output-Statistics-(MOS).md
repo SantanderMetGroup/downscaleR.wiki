@@ -120,6 +120,8 @@ and we compare the observation (black line) with the uncorrected (red line) and 
 > lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
 > lines(prd4$Data[1,,rowMadrid,colMadrid],  col = "blue")
 ```
+![Fig1:timeSeries](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/time_series.png)
+
 Note that, in this case, the delta method has not change the time series because we have used the same object as prd and sim and, then, there is not change (delta) between them.
 
 Plotting in a scatter-plot the ordered time series, which is equivalent to the quantile-quantile plot (qq-plot), we could see clearer the effect of the bias correction techniques.
@@ -137,8 +139,6 @@ Plotting in a scatter-plot the ordered time series, which is equivalent to the q
 > points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd4$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
 ```
 
-![Fig1:predictors](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/predictors_multifield.png)
-
-![Fig2:EOFs_psl](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/eofs_psl.png)
+![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
 
 
