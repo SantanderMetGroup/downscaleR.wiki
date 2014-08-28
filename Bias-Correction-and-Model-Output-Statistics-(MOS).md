@@ -89,36 +89,36 @@ To analyze properly the effect of the different methods we apply them to adjust 
 
 ```rout
 # In the case of the temperature these are the methods available:
-prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
-prd2 <- biasCorrection (obs, prd, prd, method = "delta")# delta
-prd3 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
-prd4 <- isimip(obs, prd, prd)# isimip
+> prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
+> prd2 <- biasCorrection (obs, prd, prd, method = "delta")# delta
+> prd3 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
+> prd4 <- isimip(obs, prd, prd)# isimip
 ```
 
 Now we consider the time series of the neares point to Madrid-Spain (-3.7E 40.4N)
 
 ```rout
-lonMadrid <- 40.4
-latMadrid <- -3.7
-colMadrid <- which((obs$xyCoords$x-lonMadrid)^2 == min((obs$xyCoords$x-lonMadrid)^2, na.rm = TRUE)) 
-rowMadrid <- which((obs$xyCoords$y-latMadrid)^2 == min((obs$xyCoords$y-latMadrid)^2, na.rm = TRUE)) 
+> lonMadrid <- 40.4
+> latMadrid <- -3.7
+> colMadrid <- which((obs$xyCoords$x-lonMadrid)^2 == min((obs$xyCoords$x-lonMadrid)^2, na.rm = TRUE)) 
+> rowMadrid <- which((obs$xyCoords$y-latMadrid)^2 == min((obs$xyCoords$y-latMadrid)^2, na.rm = TRUE)) 
 ```
-And we compare the observation (black line) with the uncorrected (red line) and adjusted (blue line) series. 
+and we compare the observation (black line) with the uncorrected (red line) and adjusted (blue line) series. 
 
 ```rout
-par(mfrow = c(2,2))
-plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-lines(prd1$Data[1,,rowMadrid,colMadrid],  col = "blue")
-plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-lines(prd2$Data[1,,rowMadrid,colMadrid],  col = "blue")
-plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-lines(prd3$Data[1,,rowMadrid,colMadrid],  col = "blue")
-plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-lines(prd4$Data[1,,rowMadrid,colMadrid],  col = "blue")
+> par(mfrow = c(2,2))
+> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+> lines(prd1$Data[1,,rowMadrid,colMadrid],  col = "blue")
+> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+> lines(prd2$Data[1,,rowMadrid,colMadrid],  col = "blue")
+> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+> lines(prd3$Data[1,,rowMadrid,colMadrid],  col = "blue")
+> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+> lines(prd4$Data[1,,rowMadrid,colMadrid],  col = "blue")
 ```
 Note that, in this case, the delta method has not change the time series because we have used the same object as prd and sim and, then, there is not change (delta) between them.
 
@@ -126,15 +126,19 @@ Plotting in a scatter-plot the ordered time series, which is equivalent to the q
  
 ```rout
 #  scatter-plots
-par(mfrow = c(2,2))
-plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
-points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd1$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
-points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd2$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
-points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd3$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
-points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd4$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+> par(mfrow = c(2,2))
+> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd1$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd2$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd3$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd4$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
 ```
+
+![Fig1:predictors](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/predictors_multifield.png)
+
+![Fig2:EOFs_psl](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/eofs_psl.png)
 
 
