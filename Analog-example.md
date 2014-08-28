@@ -100,7 +100,7 @@ As the dictionary is in the same location than the dataset, it is enough with sp
 > plotMeanField(pred)
 ```
 
-![Predictors](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/predictors_multifield.png)
+![Fig1:predictors](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/predictors_multifield.png)
 
 
 ### Loading test data 
@@ -126,7 +126,7 @@ The main spatial modes after the PCA can be visually inspected using the `plotEO
 ```rout
 > plotEOF(pca.pred, "psl")
 ```
-![EOFs_psl](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/eofs_psl.png)
+![Fig2:EOFs_psl](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/eofs_psl.png)
 
 ### Downscaling
 
@@ -135,6 +135,52 @@ The analog method is applied to the above datasets. The arguments follow the ord
 ```rout
 > output <- analogs(obs, pca.pred, test)
 ```
+
+The structure of the output is similar to that of the input observations, but the attributes in the Data element indicate that this is the output of an analog downscaling, and that the test data correspond to NCEP (note that the value of the last attribute depends on the user machine, as dataset is locally stored):
+
+```rout
+> attributes(output$Data)
+$dimensions
+[1] "time"    "station"
+
+$`downscaling:method`
+[1] "analogs"
+
+$`downscaling:simulation_data`
+[1] "/home/user/R/i686-pc-linux-gnu-library/3.1/downscaleR/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml"
+```
+
+### Validation of results
+
+It is not the aim of this demo to show a full validation procedure, but just to show a brief comparison of the downscaled series versus the actual series. To this aim, we load the validation data from the GSN dataset for the test period:
+
+```rout
+> val <- loadStationData(dataset = gsn, var = "tmin", stationID = "SP000008215", season = c(12,1,2), years = 2001:2010, tz = "GMT")
+```      
+
+The following lines make a basic comparison of the observed and downscaled time series for the validation period, generating the next figure:
+
+```rout
+> # The test period is coerced to a POSIXlt class object to define the temporal dimension
+> test.period <- as.POSIXlt(val$Dates$start, tz = "GMT")
+> # Partition the graphic window into two
+> par(mfrow=c(2,1))
+> # Panel a
+> plot(test.period, output$Data, ty = 'l', ylab = "tasmin")
+> lines(test.period, val$Data, col = "red", lty = 2)
+> legend("topleft", c("Observed", "Downscaled"), lty = c(1,2), col = c(1,2))
+> # Panel b
+> plot(val$Data, output$Data, asp = 1, ylab = "Observed", xlab = "Downscaled", col = "blue")
+> lm1 <- lm(val$Data ~ output$Data)
+> abline(reg = lm1, col = "red")
+> r2 <- round(summary(lm1)$adj.r.squared, 2)
+> bias <- round(mean(output$Data - val$Data, na.rm = TRUE), 2)
+> mtext(paste("Rsq =", r2, " / bias = ", bias))
+> # Reset the graphic device
+> par(mfrow=c(1,1))
+```
+
+![Fig3:validation](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/validation.png)
 
 
 
