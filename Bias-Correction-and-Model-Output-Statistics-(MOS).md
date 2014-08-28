@@ -138,7 +138,63 @@ Plotting in a scatter-plot the ordered time series, which is equivalent to the q
 > qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
 > points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd4$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
 ```
-
 ![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
+
+Once we know how the bias correction method work, we could apply them to unknown conditions,
+
+```rout
+# We apply in unknown conditions:
+> sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
+> sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
+> sim2 <- biasCorrection (obs, prd, sim, method = "delta")# delta
+> sim3 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
+> sim4 <- isimip(obs, prd, sim)# isimip
+```
+
+plot the climatologies with the function plotMeanField included in the downscaleR R-package
+
+```rout
+# Maps: Climatologies
+> par(mfrow = c(3,2))
+> plotMeanField(obs, multi.member = FALSE)
+> plotMeanField(sim, multi.member = FALSE)
+> plotMeanField(sim1, multi.member = FALSE)
+> plotMeanField(sim2, multi.member = FALSE)
+> plotMeanField(sim3, multi.member = FALSE)
+> plotMeanField(sim4, multi.member = FALSE)
+```
+![Fig3:climatologies](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_clim.png)
+
+or the change signal (delta) before and after teh bias correction methods were applied
+
+```rout
+# Previous graphs could be done with other R-packages but, in this case, the user should make all the calculations: 
+> library(fields) # e.g: using the fields library
+# Maps: Delta signal for the first member
+> obsMean <- t(apply(obs$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+> prdMean <- t(apply(prd$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+> simMean <- t(apply(sim$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+> par(mfrow = c(3,2))
+> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "Climatology")
+> world(add = TRUE)
+> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Delta")
+> world(add = TRUE)
+> simMean <- t(apply(sim1$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Unbiasing")
+> world(add = TRUE)
+> simMean <- t(apply(sim2$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Delta Method")
+> world(add = TRUE)
+> simMean <- t(apply(sim3$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "QQ-Map")
+> world(add = TRUE)
+> simMean <- t(apply(sim4$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "ISI-MIP")
+> world(add = TRUE)
+```
+![Fig4:deltas](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_delta.png)
+
+Note that, in the case of the deltas, we have used the R library fields which could be used but taking into account the adjustments needed to draw correctly the maps (e.g. the matrix obtained when the mean is calculated should be transpose in order to have the same dimensions).
+
 
 
