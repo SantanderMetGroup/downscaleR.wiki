@@ -26,7 +26,7 @@ This is the simplest bias correction method, which consist on adding to the obse
 
 ```rout
 # We estimate the unbiased simulation: Delta Method
-sim <- biasCorrection (obs, pred, pred, method = "delta")
+> sim <- biasCorrection (obs, pred, pred, method = "delta")
 ```
 
 * **Unbiasing**
@@ -34,14 +34,14 @@ This method is very similar to the delta method but, in this case, the correctio
 
 ```rout
 # We estimate the unbiased simulation: Unbiasing
-sim <- biasCorrection (obs, pred, pred, method = "unbiasing")
+> sim <- biasCorrection (obs, pred, pred, method = "unbiasing")
 ```
 * **Scaling**
 This method consists on scaling the simulation by the quotient of the mean observed and simulated in the train period. This method is preferably applicable to variables with a lower bound, such as precipitation, because it preserves the frequency also. 
 
 ```rout
 # We estimate the unbiased simulation: Scaling
-sim <- biasCorrection (obs, pred, pred, method = "scaling", pr.threshold = 1)
+> sim <- biasCorrection (obs, pred, pred, method = "scaling", pr.threshold = 1)
 ```
 
 * **qqmap**
@@ -49,8 +49,8 @@ This is a very extended bias correction method which consists on calibrating the
 
 ```rout
 # We estimate the unbiased simulation: QQ-Map
-sim <- biasCorrection (obs, pred, pred, method = "qqmap") # Temperature or other variable
-sim <- biasCorrection (obs, pred, pred, method = "qqmap", pr.threshold = 1) # Precipitation
+> sim <- biasCorrection (obs, pred, pred, method = "qqmap") # Temperature or other variable
+> sim <- biasCorrection (obs, pred, pred, method = "qqmap", pr.threshold = 1) # Precipitation
 ```
 
 * **Piani**
@@ -58,7 +58,7 @@ This method is based on the initial assumption that both observed and simulated 
 
 ```rout
 # We estimate the unbiased simulation: Piani et al. 2010
-sim <- biasCorrection (obs, prd, sim, method = "piani", pr.threshold = 1)
+> sim <- biasCorrection (obs, prd, sim, method = "piani", pr.threshold = 1)
 ```
 
 * **ISI-MIP**
@@ -66,6 +66,6 @@ Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-
 
 ```rout
 # We estimate the unbiased simulation: ISI-MIP
-sim <- isimip(obs, prd, sim)# Temperature
-sim <- isimip(obs, prd, sim, pr.threshold = 1)# Precipitation
+> sim <- isimip(obs, prd, sim)# Temperature
+> sim <- isimip(obs, prd, sim, pr.threshold = 1)# Precipitation
 ```
