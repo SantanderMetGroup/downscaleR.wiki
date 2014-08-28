@@ -12,9 +12,9 @@ The aim of this example is to obtain a downscaled time series for a weather stat
 
 All the required data for the first part of the practice are included in the built-in datasets in the downscaleR library, although note that NCEP data can be also accessed via the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg) using the `loadECOMS` interface of the `ecomsUDG.Raccess` package.
 
-The example will be done on the Iberian Peninsula. The example is based on previous research in this region on the performance of different downscaling methods by Gutiérrez _et al._ 2013 ([link to article](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf)). Thus, the selection of spatial domain and predictors is based on their findings.
+The example will be done on the Iberian Peninsula. The example is based on previous research in this region on the performance of different downscaling methods by Gutiérrez _et al._ 2013. Thus, the selection of spatial domain and predictors is based on their findings.
 
-### Key inputs (nomenclature in Gutiérrez et al 2013 indicated in boldface, for reference):
+### Key inputs (nomenclature in Gutiérrez et al 2013 indicated in boldface, for reference - [link to article](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf)):
 * Predictand: Minimum surface daily temperature (tasmin) from GSN station data in Madrid (Spain)
 * Target season: Boreal winter (DJF)
 * Calibration (training) period: 1991-2000
@@ -65,35 +65,76 @@ List of 3
 
 In particular, we see that the Navacerrada station is the fourth in the dataset (code = "SP000008215"), and that minimum temperature is here termed "tmin". There are different options for loading arbitrary stations. In this case we are interested in loading just one single station, located near Madrid and called "Navacerrada". The easiest approach is to provide an (approximated) coordinate to Madrid (-3.7E,40.42N), and the function will return the closest station to the given point. Alternatively, it is also possible to retrieve the station from its code (safer in case there are other stations in the proximity that may be confounded):
 
-
+```rout
 > obs <- loadStationData(dataset = gsn, var = "tmin", stationID = "SP000008215", season = c(12,1,2), years = 1991:2000, tz = "GMT")
-[2014-08-28 11:39:39] Loading data ...
-[2014-08-28 11:39:39] Retrieving metadata ...
-[2014-08-28 11:39:40] Done.
-> str(obs)
-List of 5
- $ Variable:List of 1
-  ..$ varName: chr "tmin"
- $ Data    : num [1:903, 1] -5.4 -0.6 -0.2 -1.8 2.6 -1 -0.8 -7 -9.4 -7.6 ...
-  ..- attr(*, "dimensions")= chr [1:2] "time" "station"
- $ xyCoords: num [1, 1:2] -4.01 40.78
-  ..- attr(*, "dimnames")=List of 2
-  .. ..$ : chr "SP000008215"
-  .. ..$ : chr [1:2] "longitude" "latitude"
- $ Dates   :List of 2
-  ..$ start: chr [1:903] "1990-12-01 00:00:00 GMT" "1990-12-02 00:00:00 GMT" "1990-12-03 00:00:00 GMT" "1990-12-04 00:00:00 GMT" ...
-  ..$ end  : chr [1:903] "1990-12-02 00:00:00 GMT" "1990-12-03 00:00:00 GMT" "1990-12-04 00:00:00 GMT" "1990-12-05 00:00:00 GMT" ...
- $ Metadata:List of 5
-  ..$ station_id  : chr "SP000008215"
-  ..$ altitude    : int 1894
-  ..$ location    : chr "NAVACERRADA"
-  ..$ WMO_Id      : int 8215
-  ..$ Koppen.class: chr "Csb"
- ncep <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
-#' multifield <- loadMultiField(ncep, vars = c("hus@@85000", "ta@@85000", "psl"), 
-#'          dictionary = TRUE, lonLim = c(-10,5), latLim = c(35.5, 44.5), season = c(12,1,2),
-#'          years = 1991:2010, new.grid = list(x = c(-10,5,1), y = c(35.5,44.5,1)))
-#' plotMeanField(multifield)
+```
+
+### Loading calibration data (predictors)
+
+The set of predictors (_a.k.a._ atmospheric pattern) **P5** is next loaded for the training period. A single variable for a specific spatiotemporal domain is what we term a _field_ in `downscaleR` terminology. In this case, for the same spatio-temporal domain we are loading two different variables, that can be merged together forming a _multifield_. A multifield can be loaded from a given dataset using the `loadMultiField` function, that takes care of regridding to ensure the spatial matching of the different input fields. (NOTE: it is also possible to load the different fields sepparately and then join them using the multifield constructor `makeMultiField`; type `help("makeMultiField")` for details and examples).
+
+This is the path to the built-in NCEP dataset:
+
+```rout
+ncep <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+```
+
+`dataInventory` provides a quick overview of the dataset characteristcs. In particular, we are interested in the variables of the atmospheric pattern P5 (mean surface temperature and sea-level pressure) whose standard names are "tas" and "psl" respectively, as indicated in the vocabulary (see `help("vocabulary")` for details). These variables are termed "2T" and "SLP" in the original dataset:
+
+```rout
+> ncep.inv <- dataInventory(ncep)
+> names(ncep.inv)
+[1] "Z"   "T"   "Q"   "2T"  "SLP" "pr" 
+```
+The nomenclature between the standard naming convention of the vocabulary and the dataset naming is given by the dictionary, that can be accessed at this location:
+
+```rout
+> dictionary.ncep <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.dic")
+```
+
+As the dictionary is in the same location than the dataset, it is enough with specifying the argument `dictionary = TRUE` to make use of it (the default option), and the function will perform all the necessary transformations to return the standard variables, as defined in the vocabulary:
+
+```rout
+> pred <- loadMultiField(ncep, vars = c("tas","psl"), lonLim = c(-11,5), latLim = c(35,46), season = c(12,1,2), years = 1991:2000)
+> # This is how the multifield looks like:
+> plotMeanField(pred)
+```
+
+![Predictors](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/predictors_multifield.png)
+
+
+### Loading test data 
+
+In this case, we are also using NCEP as test data, but considering the test period 2001-2010. Therefore, the test multifield is loaded as the training data, but changing the year selection:
+
+```rout
+> test <- loadMultiField(ncep, vars = c("tas","psl"), lonLim = c(-11,5), latLim = c(35,46), season = c(12,1,2), years = 2001:2010)
+```
+
+### Principal Components and EOFs
+
+It is a standard practice in atmospheric science to apply principal component analysis (PCA, _a.k.a._ EOF analysis) to the predictors, eliminating the large amount of redundant information while minimizing the loss of variability, being therefore an efficient technique for reduction of data dimensionality (see e..g. Benestad 2008 for some worked examples).
+
+Thus, instead of using the raw multifield loaded as predictor (which is also possible), we will perform a previous PCA on it. In this example, we will retain the PCs explaining the 99% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
+
+```rout
+> pca.pred <- prinComp(pred, v.exp = .99)
+```
+
+The main spatial modes after the PCA can be visually inspected using the `plotEOF` function. For instance, for sea-level pressure these are all the EOFs obtained:
+
+```rout
+> plotEOF(pca.pred, "psl")
+```
+![EOFs_psl](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/eofs_psl.png)
+
+### Downscaling
+
+The analog method is applied to the above datasets. The arguments follow the order observations > predictors > test data. Further additional arguments control the different options of the analog construction, but the default values are ok for this example (type `help("analogs")` for more details):
+
+```rout
+> output <- analogs(obs, pca.pred, test)
+```
 
 
 
