@@ -74,4 +74,67 @@ Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-
 ```
 Note that the object sim contains a new attribute according with the bias correction method applied. In the case of precipitation also the threshold used to define the wet-days is included as attribute.
 
+```rout
+> attributes(sim$Data)
+$dim
+[1]   2 902  47  54
+$dimensions
+[1] "member" "time"   "lat"    "lon"   
+$threshold
+[1] 1
+$correction
+[1] "scaling"
+```
+To analyze properly the effect of the different methods we apply them to adjust the same prd object used as control simulation.
+
+```rout
+# In the case of the temperature these are the methods available:
+prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
+prd2 <- biasCorrection (obs, prd, prd, method = "delta")# delta
+prd3 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
+prd4 <- isimip(obs, prd, prd)# isimip
+```
+
+Now we consider the time series of the neares point to Madrid-Spain (-3.7E 40.4N)
+
+```rout
+lonMadrid <- 40.4
+latMadrid <- -3.7
+colMadrid <- which((obs$xyCoords$x-lonMadrid)^2 == min((obs$xyCoords$x-lonMadrid)^2, na.rm = TRUE)) 
+rowMadrid <- which((obs$xyCoords$y-latMadrid)^2 == min((obs$xyCoords$y-latMadrid)^2, na.rm = TRUE)) 
+```
+And we compare the observation (black line) with the uncorrected (red line) and adjusted (blue line) series. 
+
+```rout
+par(mfrow = c(2,2))
+plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+lines(prd1$Data[1,,rowMadrid,colMadrid],  col = "blue")
+plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+lines(prd2$Data[1,,rowMadrid,colMadrid],  col = "blue")
+plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+lines(prd3$Data[1,,rowMadrid,colMadrid],  col = "blue")
+plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
+lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
+lines(prd4$Data[1,,rowMadrid,colMadrid],  col = "blue")
+```
+Note that, in this case, the delta method has not change the time series because we have used the same object as prd and sim and, then, there is not change (delta) between them.
+
+Plotting in a scatter-plot the ordered time series, which is equivalent to the quantile-quantile plot (qq-plot), we could see clearer the effect of the bias correction techniques.
+ 
+```rout
+#  scatter-plots
+par(mfrow = c(2,2))
+plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
+points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd1$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
+points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd2$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
+points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd3$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+plot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "red", asp = 1)
+points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd4$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+```
+
 
