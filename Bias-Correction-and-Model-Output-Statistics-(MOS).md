@@ -17,7 +17,6 @@ All the bias correction methods implemented in downscaleR are included in the fu
 > obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
 Dealing with precipitation, a frequency adaptation is implemented to alleviate the problem that arise when the dry day frequency in the raw model output is larger than in the observations, which would lead to a strong positive bias after the correction when using q-q map ([Wilcke et al. 2013](http://link.springer.com/article/10.1007%2Fs10584-013-0845-x)). More often the model overestimates the light precipitation frequency (drizzling-effect), which is caught by the q-q map automatically.
-Note that the object sim contains a new attribute according with the bias correction method applied. In the case of precipitation also the threshold used to define the wet-days is included as attribute.
 
 The methods available are qqmap, delta, unbiasing, scaling, Piani and ISI-MIP. 
 
@@ -26,7 +25,7 @@ This is the simplest bias correction method, which consist on adding to the obse
 
 ```rout
 # We estimate the unbiased simulation: Delta Method
-> sim <- biasCorrection (obs, pred, pred, method = "delta")
+> sim <- biasCorrection (obs, pred, sim, method = "delta")
 ```
 
 * **Unbiasing**
@@ -34,14 +33,14 @@ This method is very similar to the delta method but, in this case, the correctio
 
 ```rout
 # We estimate the unbiased simulation: Unbiasing
-> sim <- biasCorrection (obs, pred, pred, method = "unbiasing")
+> sim <- biasCorrection (obs, pred, sim, method = "unbiasing")
 ```
 * **Scaling**
 This method consists on scaling the simulation by the quotient of the mean observed and simulated in the train period. This method is preferably applicable to variables with a lower bound, such as precipitation, because it preserves the frequency also. 
 
 ```rout
 # We estimate the unbiased simulation: Scaling
-> sim <- biasCorrection (obs, pred, pred, method = "scaling", pr.threshold = 1)
+> sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1)
 ```
 
 * **qqmap**
@@ -49,8 +48,10 @@ This is a very extended bias correction method which consists on calibrating the
 
 ```rout
 # We estimate the unbiased simulation: QQ-Map
-> sim <- biasCorrection (obs, pred, pred, method = "qqmap") # Temperature or other variable
-> sim <- biasCorrection (obs, pred, pred, method = "qqmap", pr.threshold = 1) # Precipitation
+# Temperature or other variable
+> sim <- biasCorrection (obs, pred, pred, method = "qqmap") 
+# In the case of precipitation we should include the threshold considered of wet/dry days
+> sim <- biasCorrection (obs, pred, pred, method = "qqmap", pr.threshold = 1)
 ```
 
 * **Piani**
@@ -66,6 +67,11 @@ Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-
 
 ```rout
 # We estimate the unbiased simulation: ISI-MIP
-> sim <- isimip(obs, prd, sim)# Temperature
-> sim <- isimip(obs, prd, sim, pr.threshold = 1)# Precipitation
+# Temperature or other variable:
+> sim <- isimip(obs, prd, sim)
+# In the case of precipitation we should include the threshold considered of wet/dry days:
+> sim <- isimip(obs, prd, sim, pr.threshold = 1)
 ```
+Note that the object sim contains a new attribute according with the bias correction method applied. In the case of precipitation also the threshold used to define the wet-days is included as attribute.
+
+
