@@ -4,21 +4,9 @@ This section describes two approaches used to post-processing the direct output 
 
 In the [downscaleR R-package](https://github.com/SantanderMetGroup/downscaleR/), the user can find the main bias correction techniques used in the literature (delta method, qq-mapping, etc...) and other recently published (ISI-MIP). For a more detailed description, the user is referred to the main publications describing these techniques which are included at the end of this page.
 
-All the bias correction methods implemented in downscaleR are included in the functions [biasCorrection](https://github.com/SantanderMetGroup/downscaleR/wiki/blob/master/R/dataInventory.R|biasCorrection) and [isimip](https://github.com/SantanderMetGroup/downscaleR/wiki/blob/master/R/dataInventory.R|isimip). These two functions work directly with the object obtained loading [Observations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data) and/or [Simulations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets). Then, in our example we will use the observations and simulations obtained in the [Practice 1B](https://github.com/SantanderMetGroup/downscaleR/wiki/Hands-on-Training)
+All the bias correction methods implemented in downscaleR are included in the functions [biasCorrection](https://github.com/SantanderMetGroup/downscaleR/wiki/blob/master/R/dataInventory.R|biasCorrection) and [isimip](https://github.com/SantanderMetGroup/downscaleR/wiki/blob/master/R/dataInventory.R|isimip). These two functions work directly with the object obtained loading [Observations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data) and/or [Simulations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets) with the downscaleR or the [ECOMS-UDG R-access](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) packages.
 
-```rout
-# Example 2: Regional-Continental domain selections
-# Loading the observations
-> obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
-# Loading the control and unobserved periods of the simulation:
-> prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
-> sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
-# We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
-> obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
-```
-Dealing with precipitation, a frequency adaptation is implemented to alleviate the problem that arise when the dry day frequency in the raw model output is larger than in the observations, which would lead to a strong positive bias after the correction when using q-q map ([Wilcke et al. 2013](http://link.springer.com/article/10.1007%2Fs10584-013-0845-x)). More often the model overestimates the light precipitation frequency (drizzling-effect), which is caught by the q-q map automatically.
-
-The methods available are qqmap, delta, unbiasing, scaling, Piani and ISI-MIP. 
+The methods available are qqmap, delta, unbiasing, scaling, Piani (precipitation) and ISI-MIP. Dealing with precipitation, a frequency adaptation is implemented to alleviate the problem that arise when the dry day frequency in the raw model output is larger than in the observations, which would lead to a strong positive bias after the correction when using q-q map ([Wilcke et al. 2013](http://link.springer.com/article/10.1007%2Fs10584-013-0845-x)). More often the model overestimates the light precipitation frequency (drizzling-effect), which is caught by the q-q map automatically.
 
 * **Delta**
 This is the simplest bias correction method, which consist on adding to the observations the mean change signal (delta method). According to  [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1) this would be the case g=1 and f=0. This method is applicable to any kind of variable but it is preferable to not apply it to bounded variables (e.g. precipitation, wind speed, etc.) because could be obtained values out of range.
@@ -72,129 +60,131 @@ Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-
 # In the case of precipitation we should include the threshold considered of wet/dry days:
 > sim <- isimip(obs, prd, sim, pr.threshold = 1)
 ```
-Note that the object sim contains a new attribute according with the bias correction method applied. In the case of precipitation also the threshold used to define the wet-days is included as attribute.
+
+<!---
+Note that, in the case of the deltas, we have used the R library fields which could be used but taking into account the adjustments needed to draw correctly the maps (e.g. the matrix obtained when the mean is calculated should be transpose in order to have the same dimensions).
+-->
+
+**Demonstration:**
+
+First of all, we must to installe or load the downscaleR R-package:
 
 ```rout
-> attributes(sim$Data)
-$dim
-[1]   2 902  47  54
-$dimensions
-[1] "member" "time"   "lat"    "lon"   
-$threshold
-[1] 1
-$correction
-[1] "scaling"
-```
-To analyze properly the effect of the different methods we apply them to adjust the same prd object used as control simulation.
-
-```rout
-# In the case of the temperature these are the methods available:
-> prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
-> prd2 <- biasCorrection (obs, prd, prd, method = "delta")# delta
-> prd3 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
-> prd4 <- isimip(obs, prd, prd)# isimip
+# If we have not installed the "devtools" library we should do it:
+install.packages("devtools")
+library(devtools)
+# Installing the downscaleR R-package
+devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR"))
+library(downscaleR)
 ```
 
-Now we consider the time series of the neares point to Madrid-Spain (-3.7E 40.4N)
+In this example we will use the observations and simulations included by default in the downscaleR R-package: the [GCOS Surface Network - GSN](http://gosic.org/content/gcos-surface-network-gsn-program-overview) over the Iberian Peninsula and a subset created for this R-package of the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html).
 
 ```rout
-> lonMadrid <- 40.4
-> latMadrid <- -3.7
-> colMadrid <- which((obs$xyCoords$x-lonMadrid)^2 == min((obs$xyCoords$x-lonMadrid)^2, na.rm = TRUE)) 
-> rowMadrid <- which((obs$xyCoords$y-latMadrid)^2 == min((obs$xyCoords$y-latMadrid)^2, na.rm = TRUE)) 
+# Where is the dataset GSN located?
+gsn.dataset <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
+# What variables includes this dataset?
+gsn.di <- dataInventory(gsn.dataset)
+str(gsn.di)
 ```
-and we compare the observation (black line) with the uncorrected (red line) and adjusted (blue line) series. 
-
+We use only one station of the dataset. We could choose it by name, location or identifier. In any case, we should use the station Id as input in the loadStationData function. We have chosen the Navacerrada station, close to Madrid.
 ```rout
-> par(mfrow = c(2,2))
-> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-> lines(prd1$Data[1,,rowMadrid,colMadrid],  col = "blue")
-> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-> lines(prd2$Data[1,,rowMadrid,colMadrid],  col = "blue")
-> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-> lines(prd3$Data[1,,rowMadrid,colMadrid],  col = "blue")
-> plot(obs$Data[,rowMadrid,colMadrid], type = "l", col = "black")
-> lines(prd$Data[1,,rowMadrid,colMadrid],  col = "red")
-> lines(prd4$Data[1,,rowMadrid,colMadrid],  col = "blue")
+gsn.di$Stations$LonLatCoords
+gsn.di$Stations$other.metadata$location
+obs <- loadStationData(dataset = gsn.dataset, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
 ```
-![Fig1:timeSeries](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/time_series.png)
+To apply the bias correction methods we should have the same variable in the observational and the model datasets. Then, if we want to calibrate the mean temperature we look for the corresponding variable in the model. The downscaleR vocabulary and the inventory of the NCEP/NCAR reanalysis could help us to identify the proper variable, 2T in our case.
 
-Note that, in this case, the delta method has not change the time series because we have used the same object as prd and sim and, then, there is not change (delta) between them.
-
-Plotting in a scatter-plot the ordered time series, which is equivalent to the quantile-quantile plot (qq-plot), we could see clearer the effect of the bias correction techniques.
- 
 ```rout
+data(vocabulary)
+print(vocabulary) 
+ncep.dataset <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+ncep.di <- dataInventory(ncep.dataset)
+str(ncep.di)
+# We look for the nearest point of the model to the station chosen:
+col <- which((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2 == min((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2, na.rm = TRUE)) 
+row <- which((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2 == min((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2, na.rm = TRUE)) 
+# We load the data in the control period to adjust the method:
+prd <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 1991:2000)
+# We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
+obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
+```
+Once both the observations and model are loaded and defined in the same locations, we can apply the bias correction method available in downscaleR,
+```rout
+prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
+prd2 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
+prd3 <- isimip(obs, prd, prd)# isimip
+```
+analyze the resulting time series for the target station and the control period,
+
+```rout
+row1 <- 2
+col1 <- 2
+# Time Series
+par(mfrow = c(1,3))
+plot(obs$Data[,row1,col1], type = "l", col = "black")
+lines(prd$Data[,row1,col1],  col = "red")
+lines(prd1$Data[,row1,col1],  col = "blue")
+plot(obs$Data[,row1,col1], type = "l", col = "black")
+lines(prd$Data[,row1,col1],  col = "red")
+lines(prd2$Data[,row1,col1],  col = "blue")
+plot(obs$Data[,row1,col1], type = "l", col = "black")
+lines(prd$Data[,row1,col1],  col = "red")
+lines(prd3$Data[,row,col],  col = "blue")
+# Note that the observations could have missing data
+indNaN <-which(!is.na(obs$Data[,row1,col1]))
 #  scatter-plots
-> par(mfrow = c(2,2))
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd1$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd2$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd3$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd4$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+par(mfrow = c(1,3))
+qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd1$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd2$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd3$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
 ```
-![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
-
-Once we know how the bias correction method work, we could apply them to unknown conditions,
+or apply them for other "unobserved" period. In this last case is necessary to load previously the data to be calibrated.
 
 ```rout
 # We apply in unknown conditions:
+sim <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 2001:2010)
+sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
+sim3 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
+sim4 <- isimip(obs, prd, sim)# isimip
+# We show the resulting as time Series
+par(mfrow = c(1,3))
+plot(sim$Data[,row1,col1], type = "l", col = "black")
+points(sim1$Data[,row1,col1],  col = "blue")
+plot(sim$Data[,row1,col1], type = "l", col = "black")
+points(sim2$Data[,row1,col1],  col = "blue")
+plot(sim$Data[,row1,col1], type = "l", col = "black")
+points(sim3$Data[,row1,col1],  col = "blue")
+# or scatter-plots
+par(mfrow = c(1,3))
+plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
+points(sort(sim1$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
+plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
+points(sort(sim2$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
+plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
+points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
+```
+
+```rout
+# Example 2: Regional-Continental domain selections
+# Loading the observations
+> obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
+# Loading the control and unobserved periods of the simulation:
+> prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
 > sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
-> sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
-> sim2 <- biasCorrection (obs, prd, sim, method = "delta")# delta
-> sim3 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
-> sim4 <- isimip(obs, prd, sim)# isimip
+# We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
+> obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
 
-plot the climatologies with the function plotMeanField included in the downscaleR R-package
 
-```rout
-# Maps: Climatologies
-> par(mfrow = c(3,2))
-> plotMeanField(obs, multi.member = FALSE)
-> plotMeanField(sim, multi.member = FALSE)
-> plotMeanField(sim1, multi.member = FALSE)
-> plotMeanField(sim2, multi.member = FALSE)
-> plotMeanField(sim3, multi.member = FALSE)
-> plotMeanField(sim4, multi.member = FALSE)
-```
-![Fig3:climatologies](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_clim.png)
 
-or the change signal (delta) before and after teh bias correction methods were applied
+rowMadrid <- 2
+colMadrid <- 2
 
-```rout
-# Previous graphs could be done with other R-packages but, in this case, the user should make all the calculations: 
-> library(fields) # e.g: using the fields library
-# Maps: Delta signal for the first member
-> obsMean <- t(apply(obs$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> prdMean <- t(apply(prd$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> simMean <- t(apply(sim$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> par(mfrow = c(3,2))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "Climatology")
-> world(add = TRUE)
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Delta")
-> world(add = TRUE)
-> simMean <- t(apply(sim1$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Unbiasing")
-> world(add = TRUE)
-> simMean <- t(apply(sim2$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Delta Method")
-> world(add = TRUE)
-> simMean <- t(apply(sim3$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "QQ-Map")
-> world(add = TRUE)
-> simMean <- t(apply(sim4$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "ISI-MIP")
-> world(add = TRUE)
-```
-![Fig4:deltas](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_delta.png)
 
-Note that, in the case of the deltas, we have used the R library fields which could be used but taking into account the adjustments needed to draw correctly the maps (e.g. the matrix obtained when the mean is calculated should be transpose in order to have the same dimensions).
 
 
 
