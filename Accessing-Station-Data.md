@@ -1,6 +1,5 @@
 # Obtaining a quick overview of the dataset
 
-
 The function [dataInventory](https://github.com/SantanderMetGroup/downscaleR/wiki/blob/master/R/dataInventory.R|dataInventory) is intended for a quick overview of the data contained in the dataset. In the case of stations data, the main argument to be provided is the path to the directory where the dataset (_stations.txt_, _variables.txt_ and associated data) are stored (see [this link](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format) for details on station data format).
 
 For instance, this is a quick overview of the built-in dataset in the `downscaleR` package using `dataInventory`:
@@ -11,7 +10,7 @@ For instance, this is a quick overview of the built-in dataset in the `downscale
 [2014-06-03 09:36:27] Done.
 ```
 
-The object loaded contains all the necessary information in order to make a call to the loading function `loadObservations`, including station codes, geolocation and details on the variable names, units ... \:
+The object loaded contains all the necessary information in order to make a call to the loading function `loadStationData`, including station codes, geolocation and details on the variable names, units ... \:
 
 ```rout
 > str(di)
@@ -88,14 +87,14 @@ SP000008410 1.5544916 11.311057 24.63882
 
 # Loading station data
 
-The function `loadObservations` is the interface to acces observational datasets. There are several ways in which observations data can be queried. The most common cases are next presented.
+The function `loadStationData` is the interface to acces observational datasets. There are several ways in which observations data can be queried. The most common cases are next presented.
 
 ## Loading station data from station codes
 
 Given the station codes provided by the inventory, it is possible to retrieve a time series for a selected station or several time series for several stations directly by the identification codes. This will load summer temperature data (JJA) for the period 1981-2000 for two stations: Albacete - Los Llanos and Cordoba - Aeropuerto:
 
 ```rout
-> example1 <- loadObservations(source.dir="inst//datasets//observations//GSN_Iberia", var="tmax", stationID = c("SP000008280", "SP000008410"), season = 6:8, years = 1981:2000)
+> example1 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", stationID = c("SP000008280", "SP000008410"), season = 6:8, years = 1981:2000)
 [2014-06-03 10:13:30] Loading data ...
 [2014-06-03 10:13:30] Retrieving metadata ...
 [2014-06-03 10:13:30] Done.
@@ -145,7 +144,7 @@ SP000008410 -4.8458 37.8442
 We can introduce these coordinates in the `lonLim` and `latLim` arguments. Note that it is not necessary to specify all the decimals, as the function will take care of finding the closest station to the given coordinate:
 
 ```rout
-> example2 <- loadObservations(source.dir="inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = -1.9, latLim = 39, season = 6:8, years = 1981:2000)
+> example2 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = -1.9, latLim = 39, season = 6:8, years = 1981:2000)
 [2014-06-03 10:36:26] Closest station located at 0.0606 spatial units from the specified [lonLim,latLim] coordinate
 [2014-06-03 10:36:26] Loading data ...
 [2014-06-03 10:36:26] Retrieving metadata ...
@@ -174,7 +173,7 @@ List of 6
 A particular case of selection by coordinates is when all data within a given bounding box is desired. In this case, the `lonLim` and `latLim` arguments are filled with a vector of length two, defining the corners of the bounding box. For instance:
 
 ```rout
-> example3 <- loadObservations(source.dir="inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = c(-5,5), latLim = c(37,40), season = 6:8, years = 1981:2000)
+> example3 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = c(-5,5), latLim = c(37,40), season = 6:8, years = 1981:2000)
 [2014-06-03 10:43:59] Loading data ...
 [2014-06-03 10:44:00] Retrieving metadata ...
 [2014-06-03 10:44:00] Done.
@@ -204,7 +203,7 @@ List of 6
 By default, the arguments defining the spatial domain of the query (`lonLim` and `latLim` or `stationID`) are NULL. If none of them is indicated, the function will load all available stations for the time domain selected:
 
 ```rout
-> example4 <- loadObservations(source.dir="inst//datasets//observations//GSN_Iberia", var="tmax", season = 6:8, years = 1981:2000)
+> example4 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", season = 6:8, years = 1981:2000)
 [2014-06-03 10:47:09] Loading data ...
 [2014-06-03 10:47:09] Retrieving metadata ...
 [2014-06-03 10:47:09] Done.
