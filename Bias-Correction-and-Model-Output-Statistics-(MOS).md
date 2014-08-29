@@ -168,7 +168,8 @@ Finally, once we know how the bias correction method work, we could apply them t
 **Objective:** The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
 
 **Tasks to be done:**
-1 Loading the observational and seasonal forecast data.
+
+**1** Loading the observational and seasonal forecast data.
 
 <!---
 ```rout
@@ -183,7 +184,7 @@ Finally, once we know how the bias correction method work, we could apply them t
 ```
 -->
 
-2 Choose a location and analyze the effect of the different bias correction techniques.
+**2** Choose a location and analyze the effect of the different bias correction techniques.
 
 <!---
 ```rout
@@ -212,7 +213,7 @@ Finally, once we know how the bias correction method work, we could apply them t
 ![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
 -->
 
-3 Applying the different techniques to adjust the forecast in an unobserved period
+**3** Applying the different techniques to adjust the forecast in an unobserved period
 
 <!---
 ```rout
@@ -225,7 +226,7 @@ Finally, once we know how the bias correction method work, we could apply them t
 ```
 -->
 
-4 Compare both corrected and uncorrected forecast with different plots (maps, scatter-plots, etc.).
+**4** Compare both corrected and uncorrected forecast with different plots (maps, scatter-plots, etc.).
 
 <!---
 ```rout
@@ -267,6 +268,6 @@ Finally, once we know how the bias correction method work, we could apply them t
 ![Fig4:deltas](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_delta.png)
 -->
 
-5 Analyze the differences between the uncorrected and adjusted forecast considering several members. What is the effect of the bias correction in the spread of the multi-member forecast?
+**5** Analyze the differences between the uncorrected and adjusted forecast considering several members. What is the effect of the bias correction in the spread of the multi-member forecast?
 
 **Key points:** Identify the effect of the different bias correction techniques and point out their main advantages and shortcomings.
