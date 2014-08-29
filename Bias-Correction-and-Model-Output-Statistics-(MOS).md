@@ -65,110 +65,110 @@ First of all, we must to install or load the downscaleR R-package:
 
 ```rout
 # If we have not installed the "devtools" library we should do it:
-install.packages("devtools")
-library(devtools)
+>install.packages("devtools")
+>library(devtools)
 # Installing the downscaleR R-package
-devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR"))
-library(downscaleR)
+>devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR"))
+>library(downscaleR)
 ```
 
 In this example we will use the observations and simulations [included by default](https://github.com/SantanderMetGroup/downscaleR/tree/stable/inst/datasets) in the downscaleR R-package: the [GCOS Surface Network - GSN](http://gosic.org/content/gcos-surface-network-gsn-program-overview) over the Iberian Peninsula and a subset created for this R-package of the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html).
 
 ```rout
 # Where is the dataset GSN located?
-gsn.dataset <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
+>gsn.dataset <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
 # What variables includes this dataset?
-gsn.di <- dataInventory(gsn.dataset)
-str(gsn.di)
+>gsn.di <- dataInventory(gsn.dataset)
+>str(gsn.di)
 ```
 We use only one station of the dataset. We could choose it by name, location or identifier, but we should use the station Id as input in the loadStationData function. In our case we have chosen the Navacerrada station (_stationID = "SP000008215"_), close to Madrid.
 ```rout
-gsn.di$Stations$LonLatCoords
-gsn.di$Stations$other.metadata$location
-obs <- loadStationData(dataset = gsn.dataset, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
+>gsn.di$Stations$LonLatCoords
+>gsn.di$Stations$other.metadata$location
+>obs <- loadStationData(dataset = gsn.dataset, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
 ```
 To apply the bias correction methods we should have the same variable in the observational and the model datasets. Then, if we want to calibrate the mean temperature (_tmean_) we look for the corresponding variable in the model, 2T in our case. The downscaleR vocabulary and the inventory of the NCEP/NCAR reanalysis could help us to identify the proper variable.
 
 ```rout
-data(vocabulary)
-print(vocabulary) 
-ncep.dataset <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
-ncep.di <- dataInventory(ncep.dataset)
-str(ncep.di)
+>data(vocabulary)
+>print(vocabulary) 
+>ncep.dataset <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+>ncep.di <- dataInventory(ncep.dataset)
+>str(ncep.di)
 # We look for the nearest point of the model to the station chosen:
-col <- which((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2 == min((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2, na.rm = TRUE)) 
-row <- which((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2 == min((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2, na.rm = TRUE)) 
+>col <- which((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2 == min((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2, na.rm = TRUE)) 
+>row <- which((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2 == min((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2, na.rm = TRUE)) 
 # We load the data in the control period to adjust the method:
-prd <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 1991:2000)
+>prd <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 1991:2000)
 # We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
-obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
+>obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
 Once both the observations and model data are loaded and defined in the same locations, we can apply the bias correction methodologies available in downscaleR. To analyze properly the effect of the different methods we apply them to adjust the same _prd_ object used as control simulation.
 
 ```rout
-prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
-prd2 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
-prd3 <- isimip(obs, prd, prd)# isimip
+>prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
+>prd2 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
+>prd3 <- isimip(obs, prd, prd)# isimip
 ```
 We could compare the observation (black line) with the uncorrected (red line) and adjusted (blue line) series using several graphics.
 
 ```rout
-row1 <- 2
-col1 <- 2
+>row1 <- 2
+>col1 <- 2
 # Time Series
-par(mfrow = c(1,3))
-plot(obs$Data[,row1,col1], type = "l", col = "black")
-lines(prd$Data[,row1,col1],  col = "red")
-lines(prd1$Data[,row1,col1],  col = "blue")
-plot(obs$Data[,row1,col1], type = "l", col = "black")
-lines(prd$Data[,row1,col1],  col = "red")
-lines(prd2$Data[,row1,col1],  col = "blue")
-plot(obs$Data[,row1,col1], type = "l", col = "black")
-lines(prd$Data[,row1,col1],  col = "red")
-lines(prd3$Data[,row,col],  col = "blue")
+>par(mfrow = c(1,3))
+>plot(obs$Data[,row1,col1], type = "l", col = "black")
+>lines(prd$Data[,row1,col1],  col = "red")
+>lines(prd1$Data[,row1,col1],  col = "blue")
+>plot(obs$Data[,row1,col1], type = "l", col = "black")
+>lines(prd$Data[,row1,col1],  col = "red")
+>lines(prd2$Data[,row1,col1],  col = "blue")
+>plot(obs$Data[,row1,col1], type = "l", col = "black")
+>lines(prd$Data[,row1,col1],  col = "red")
+>lines(prd3$Data[,row,col],  col = "blue")
 ```
 Using the quantile-quantile plots we could see clearer the effect of the different bias correction techniques.
 ```rout
 # Note that the observations could have missing data
-indNaN <-which(!is.na(obs$Data[,row1,col1]))
+>indNaN <-which(!is.na(obs$Data[,row1,col1]))
 #  scatter-plots
-par(mfrow = c(1,3))
-qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd1$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd2$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd3$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+>par(mfrow = c(1,3))
+>qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+>points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd1$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+>qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+>points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd2$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+>qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
+>points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd3$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
 ```
 Finally, once we know how the bias correction method work, we could apply them to unknown conditions,
 ```rout
 # We apply in unknown conditions:
-sim <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 2001:2010)
-sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
-sim3 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
-sim4 <- isimip(obs, prd, sim)# isimip
+>sim <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 2001:2010)
+>sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
+>sim3 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
+>sim4 <- isimip(obs, prd, sim)# isimip
 # We show the resulting as time Series
-par(mfrow = c(1,3))
-plot(sim$Data[,row1,col1], type = "l", col = "black")
-points(sim1$Data[,row1,col1],  col = "blue")
-plot(sim$Data[,row1,col1], type = "l", col = "black")
-points(sim2$Data[,row1,col1],  col = "blue")
-plot(sim$Data[,row1,col1], type = "l", col = "black")
-points(sim3$Data[,row1,col1],  col = "blue")
+>par(mfrow = c(1,3))
+>plot(sim$Data[,row1,col1], type = "l", col = "black")
+>points(sim1$Data[,row1,col1],  col = "blue")
+>plot(sim$Data[,row1,col1], type = "l", col = "black")
+>points(sim2$Data[,row1,col1],  col = "blue")
+>plot(sim$Data[,row1,col1], type = "l", col = "black")
+>points(sim3$Data[,row1,col1],  col = "blue")
 # or scatter-plots
-par(mfrow = c(1,3))
-plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
-points(sort(sim1$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
-plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
-points(sort(sim2$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
-plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
-points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
+>par(mfrow = c(1,3))
+>plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
+>points(sort(sim1$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
+>plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
+>points(sort(sim2$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
+>plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
+>points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
 ```
-## Thuersday 11: Practice 2A. Applying Standard Bias Correction Techniques to Seasonal Forecast.
+## Thursday 11: Practice 2A. Applying Standard Bias Correction Techniques to Seasonal Forecast.
 **Objective:** The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
 
 **Tasks to be done:**
-1. Loading the observational and seasonal forecast data.
+1 Loading the observational and seasonal forecast data.
 
 <!---
 ```rout
@@ -183,7 +183,7 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 ```
 -->
 
-2. Choose a location and analyze the effect of the different bias correction techniques.
+2 Choose a location and analyze the effect of the different bias correction techniques.
 
 <!---
 ```rout
@@ -212,7 +212,7 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 ![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
 -->
 
-3. Applying the different techniques to adjust the forecast in an unobserved period
+3 Applying the different techniques to adjust the forecast in an unobserved period
 
 <!---
 ```rout
@@ -225,7 +225,7 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 ```
 -->
 
-4. Compare both corrected and uncorrected forecast with different plots (maps, scatter-plots, etc.).
+4 Compare both corrected and uncorrected forecast with different plots (maps, scatter-plots, etc.).
 
 <!---
 ```rout
@@ -267,7 +267,6 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 ![Fig4:deltas](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_delta.png)
 -->
 
-5. Analyze the differences between the uncorrected and adjusted forecast considering several members. What is the effect of the bias correction in the spread of the multi-member forecast?
+5 Analyze the differences between the uncorrected and adjusted forecast considering several members. What is the effect of the bias correction in the spread of the multi-member forecast?
 
-Key points: Identify the effect of the different bias correction techniques and point out their main advantages and shortcomings.
-
+**Key points:** Identify the effect of the different bias correction techniques and point out their main advantages and shortcomings.
