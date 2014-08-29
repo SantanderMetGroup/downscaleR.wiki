@@ -1,4 +1,4 @@
-# Downscaling of minimum daily winter temperature for a GSN station near Madrid (Spain)
+# DEMO: Downscaling of minimum daily winter temperature for a GSN station near Madrid (Spain)
 
 ## 1. Introduction
 
@@ -30,10 +30,11 @@ The example will be done on the Iberian Peninsula. The example is based on previ
 To find out the directory containing the observations, simply type:
 
 ```rout 
+> library(downscaleR)
 > gsn.data.dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
 ```
 
-The data inventory provides a quick overview of the dataset:
+The [data inventory](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#obtaining-a-quick-overview-of-the-dataset) provides a quick overview of the dataset:
 
 ```rout
 > di <- dataInventory(gsn)
@@ -63,7 +64,7 @@ List of 3
  $ Summary.stats: NULL
 ```
 
-In particular, we see that the Navacerrada station is the fourth in the dataset (code = "SP000008215"), and that minimum temperature is here termed "tmin". There are different options for loading arbitrary stations. In this case we are interested in loading just one single station, located near Madrid and called "Navacerrada". The easiest approach is to provide an (approximated) coordinate to Madrid (-3.7E,40.42N), and the function will return the closest station to the given point. Alternatively, it is also possible to retrieve the station from its code (safer in case there are other stations in the proximity that may be confounded):
+In particular, we see that the Navacerrada station is the fourth in the dataset (code = "SP000008215"), and that minimum temperature is here termed "tmin". There are different options for [loading arbitrary stations]https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#loading-station-data from a dataset. In this case we are interested in loading just one single station, located near Madrid and called "Navacerrada". The easiest approach is to provide an (approximated) coordinate to Madrid (-3.7E,40.42N), and the function will return the closest station to the given point. Alternatively, it is also possible to retrieve the station from its code (safer in case there are other stations in the proximity that may be confounded):
 
 ```rout
 > obs <- loadStationData(dataset = gsn, var = "tmin", stationID = "SP000008215", season = c(12,1,2), years = 1991:2000, tz = "GMT")
@@ -79,7 +80,7 @@ This is the path to the built-in NCEP dataset:
 > ncep <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
 ```
 
-`dataInventory` provides a quick overview of the dataset characteristcs. In particular, we are interested in the variables of the atmospheric pattern P5 (mean surface temperature and sea-level pressure) whose standard names are "tas" and "psl" respectively, as indicated in the vocabulary (see `help("vocabulary")` for details). These variables are termed "2T" and "SLP" in the original dataset:
+The [data inventory](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#obtaining-an-overview-of-the-dataset) provides a quick overview of the dataset characteristcs. In particular, we are interested in the variables of the atmospheric pattern P5 (mean surface temperature and sea-level pressure) whose standard names are "tas" and "psl" respectively, as indicated in the vocabulary (see `help("vocabulary")` for details). These variables are termed "2T" and "SLP" in the original dataset:
 
 ```rout
 > ncep.inv <- dataInventory(ncep)
@@ -197,6 +198,31 @@ Sci. 26:636–646
 
 
 
+***
+# PRACTICE: Downscaling 2-month ahead System4 hindcast predictions for maximum summer temperature in a set of GSN station in the Iberian Peninsula
 
+## Learning goals:
+The goal of this practice is to become familiar with the classical data handling steps involved in typical downscaling exercises, in particular:
+ * Loading data of various types from local and remote locations using the downscaleR and ecomsUDG.Raccess tools to this aim
+ * Application of a downscaling method (analogs)
+ * Manipulation of climate data classes in downscaleR: creation of multifields, pre-processing of predictors, EOF analysis, re-gridding...
+ * Visualization of the downscaled forecast skill and basic assessment of the quality of the predictions
+
+
+## Aim of the practice
+
+
+## Tasks:
+
+1. Load all the GSN stations within the domain of analysis for the calibration period and the target season using the appropriate arguments of the `loadStationData` function. Explore the structure of the object returned and try to retrieve some key information like the station names and their codes, their altitude... Also, plot some time series.
+
+2. Load the predictors from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore  the returned objects and make a visualization of each field.
+
+3. Join the predictors loaded to create a multifield. Note that their grids have different resolution, so prior to multifield creation you will need to perform a re-gridding...
+
+4. 
+
+
+![Fig1-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
 
 
