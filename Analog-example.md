@@ -19,7 +19,7 @@ The example will be done on the Iberian Peninsula. The example is based on previ
 * Target season: Boreal winter (DJF)
 * Calibration (training) period: 1991-2000
 * Test period: 2001-2010
-* Domain of analysis: 11ºW, 5ºE and 35ºN 46ºN (**domain Z5**, Fig. 1)
+* Domain of analysis: 11ºW, 5ºE and 35ºN 46ºN (**domain Z6**, Fig. 1)
 * Combination of predictors: sea-level pressure (psl) and mean surface temperature (tas) (**Pattern P5**, Table 2)
 * Downscaling method: Deterministic nearest neighbour analogs (**method M1a**, Table 3)
 
