@@ -169,7 +169,8 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 
 **Tasks to be done:**
 1. Loading the observational and seasonal forecast data.
-<!--
+
+<!---
 ```rout
 # Regional-Continental domain selections
 # Loading the observations
@@ -181,8 +182,10 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 > obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
 -->
+
 2. Choose a location and analyze the effect of the different bias correction techniques.
-<!--
+
+<!---
 ```rout
 # In the case of the temperature these are the methods available:
 > prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
@@ -208,8 +211,10 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 ```
 ![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
 -->
+
 3. Applying the different techniques to adjust the forecast in an unobserved period
-<!--
+
+<!---
 ```rout
 # We apply in unknown conditions:
 > sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
@@ -219,8 +224,10 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 > sim4 <- isimip(obs, prd, sim)# isimip
 ```
 -->
+
 4. Compare both corrected and uncorrected forecast with different plots (maps, scatter-plots, etc.).
-<!--
+
+<!---
 ```rout
 # Maps: Climatologies
 > par(mfrow = c(3,2))
@@ -259,6 +266,8 @@ points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blu
 ```
 ![Fig4:deltas](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_delta.png)
 -->
+
 5. Analyze the differences between the uncorrected and adjusted forecast considering several members. What is the effect of the bias correction in the spread of the multi-member forecast?
 
 Key points: Identify the effect of the different bias correction techniques and point out their main advantages and shortcomings.
+
