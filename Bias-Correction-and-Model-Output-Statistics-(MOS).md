@@ -30,7 +30,6 @@ This method consists on scaling the simulation by the quotient of the mean obser
 # We estimate the unbiased simulation: Scaling
 > sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1)
 ```
-
 * **qqmap**
 This is a very extended bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantiles. This is equivalent to f=g=1 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable.
 
@@ -61,13 +60,9 @@ Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-
 > sim <- isimip(obs, prd, sim, pr.threshold = 1)
 ```
 
-<!---
-Note that, in the case of the deltas, we have used the R library fields which could be used but taking into account the adjustments needed to draw correctly the maps (e.g. the matrix obtained when the mean is calculated should be transpose in order to have the same dimensions).
--->
+## Demonstration
 
-**Demonstration:**
-
-First of all, we must to installe or load the downscaleR R-package:
+First of all, we must to install or load the downscaleR R-package:
 
 ```rout
 # If we have not installed the "devtools" library we should do it:
@@ -78,7 +73,7 @@ devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","Santander
 library(downscaleR)
 ```
 
-In this example we will use the observations and simulations included by default in the downscaleR R-package: the [GCOS Surface Network - GSN](http://gosic.org/content/gcos-surface-network-gsn-program-overview) over the Iberian Peninsula and a subset created for this R-package of the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html).
+In this example we will use the observations and simulations [included by default](https://github.com/SantanderMetGroup/downscaleR/tree/stable/inst/datasets) in the downscaleR R-package: the [GCOS Surface Network - GSN](http://gosic.org/content/gcos-surface-network-gsn-program-overview) over the Iberian Peninsula and a subset created for this R-package of the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html).
 
 ```rout
 # Where is the dataset GSN located?
@@ -87,13 +82,13 @@ gsn.dataset <- file.path(find.package("downscaleR"), "datasets/observations/GSN_
 gsn.di <- dataInventory(gsn.dataset)
 str(gsn.di)
 ```
-We use only one station of the dataset. We could choose it by name, location or identifier. In any case, we should use the station Id as input in the loadStationData function. We have chosen the Navacerrada station, close to Madrid.
+We use only one station of the dataset. We could choose it by name, location or identifier, but we should use the station Id as input in the loadStationData function. In our case we have chosen the Navacerrada station (_stationID = "SP000008215"_), close to Madrid.
 ```rout
 gsn.di$Stations$LonLatCoords
 gsn.di$Stations$other.metadata$location
 obs <- loadStationData(dataset = gsn.dataset, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
 ```
-To apply the bias correction methods we should have the same variable in the observational and the model datasets. Then, if we want to calibrate the mean temperature we look for the corresponding variable in the model. The downscaleR vocabulary and the inventory of the NCEP/NCAR reanalysis could help us to identify the proper variable, 2T in our case.
+To apply the bias correction methods we should have the same variable in the observational and the model datasets. Then, if we want to calibrate the mean temperature (_tmean_) we look for the corresponding variable in the model, 2T in our case. The downscaleR vocabulary and the inventory of the NCEP/NCAR reanalysis could help us to identify the proper variable.
 
 ```rout
 data(vocabulary)
@@ -109,13 +104,14 @@ prd <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Di
 # We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
 obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
-Once both the observations and model are loaded and defined in the same locations, we can apply the bias correction method available in downscaleR,
+Once both the observations and model data are loaded and defined in the same locations, we can apply the bias correction methodologies available in downscaleR. To analyze properly the effect of the different methods we apply them to adjust the same _prd_ object used as control simulation.
+
 ```rout
 prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
 prd2 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
 prd3 <- isimip(obs, prd, prd)# isimip
 ```
-analyze the resulting time series for the target station and the control period,
+We could compare the observation (black line) with the uncorrected (red line) and adjusted (blue line) series using several graphics.
 
 ```rout
 row1 <- 2
@@ -131,6 +127,9 @@ lines(prd2$Data[,row1,col1],  col = "blue")
 plot(obs$Data[,row1,col1], type = "l", col = "black")
 lines(prd$Data[,row1,col1],  col = "red")
 lines(prd3$Data[,row,col],  col = "blue")
+```
+Using the quantile-quantile plots we could see clearer the effect of the different bias correction techniques.
+```rout
 # Note that the observations could have missing data
 indNaN <-which(!is.na(obs$Data[,row1,col1]))
 #  scatter-plots
@@ -142,8 +141,7 @@ points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(
 qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
 points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd3$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
 ```
-or apply them for other "unobserved" period. In this last case is necessary to load previously the data to be calibrated.
-
+Finally, once we know how the bias correction method work, we could apply them to unknown conditions,
 ```rout
 # We apply in unknown conditions:
 sim <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 2001:2010)
