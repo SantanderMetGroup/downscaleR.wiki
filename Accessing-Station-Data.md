@@ -5,7 +5,9 @@ The function [dataInventory](https://github.com/SantanderMetGroup/downscaleR/wik
 For instance, this is a quick overview of the built-in dataset in the `downscaleR` package using `dataInventory`:
 
 ```rout
-> di <- dataInventory("inst//datasets//observations//GSN_Iberia")
+> # First the path to the directory containing the data is retrieved:
+> gsn <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
+> di <- dataInventory(gsn)
 [2014-06-03 09:36:27] Doing inventory ...
 [2014-06-03 09:36:27] Done.
 ```
@@ -42,7 +44,7 @@ List of 3
 Note that the last element of the inventory, named {{{Summary.stats}}} is NULL. Bt default, the inventory will return the basic information, but setting the argument {{{return.stats}}} to TRUE will return also a table summarizing the characteristics of the data (percentage of missing data, mean, min and max values):
 
 ```rout
-> di2 <- dataInventory("inst//datasets//observations//GSN_Iberia", return.stats= TRUE)
+> di2 <- dataInventory(gsn, return.stats= TRUE)
 [2014-06-03 09:51:18] Doing inventory ...
 [2014-06-03 09:51:19] Done.
 
@@ -84,6 +86,23 @@ SP000008280 0.9700607  7.756689 20.23754
 SP000008410 1.5544916 11.311057 24.63882
 ```
 
+A more concise summary of the available stations can be obtained using the `stationInfo` command. By default, it also returns a map with the locations of the available stations, labelled by their identification codes.
+
+```rout
+> print(stationInfo(gsn))
+[2014-08-30 14:26:48] Doing inventory ...
+[2014-08-30 14:26:48] Done.
+    stationID longitude latitude altitude                location WMO_Id Koppen.class
+1 SP000008027   -2.0392  43.3075      251 SAN SEBASTIAN - IGUELDO   8027          Cfb
+2 SP000008181    2.0697  41.2928        4    BARCELONA/AEROPUERTO   8181          Csa
+3 SP000008202   -5.4981  40.9592      790    SALAMANCA AEROPUERTO   8202          BSk
+4 SP000008215   -4.0103  40.7806     1894             NAVACERRADA   8215          Csb
+5 SP000008280   -1.8631  38.9519      704     ALBACETE LOS LLANOS   8280          BSk
+6 SP000008410   -4.8458  37.8442       90      CORDOBA AEROPUERTO   8410          Csa
+```
+
+![station_map](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/Accessing-Station-Data/stationMap.png)
+
 
 # Loading station data
 
@@ -94,7 +113,7 @@ The function `loadStationData` is the interface to acces observational datasets.
 Given the station codes provided by the inventory, it is possible to retrieve a time series for a selected station or several time series for several stations directly by the identification codes. This will load summer temperature data (JJA) for the period 1981-2000 for two stations: Albacete - Los Llanos and Cordoba - Aeropuerto:
 
 ```rout
-> example1 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", stationID = c("SP000008280", "SP000008410"), season = 6:8, years = 1981:2000)
+> example1 <- loadStationData(dataset = gsn, var="tmax", stationID = c("SP000008280", "SP000008410"), season = 6:8, years = 1981:2000)
 [2014-06-03 10:13:30] Loading data ...
 [2014-06-03 10:13:30] Retrieving metadata ...
 [2014-06-03 10:13:30] Done.
@@ -128,23 +147,10 @@ This is an example plot of the time series returned. Note that time is defined b
 
 ## Loading station data from geographical coordinates
 
-Alternatively, we can choose a location by its coordinates. From the dataset inventory, we know the geographical coordinates of the Albacete - Los Llanos station (-1.8631E, 38.9519N):
+Alternatively, we can choose a location by its coordinates. From the `stationInfo` output, we know the geographical coordinates of the Albacete - Los Llanos station (-1.8631E, 38.9519N). We can introduce these coordinates in the `lonLim` and `latLim` arguments. Note that it is not necessary to specify all the decimals, as the function will take care of finding the closest station to the given coordinate:
 
 ```rout
-> di$Stations$xyCoords
-                lon     lat
-SP000008027 -2.0392 43.3075
-SP000008181  2.0697 41.2928
-SP000008202 -5.4981 40.9592
-SP000008215 -4.0103 40.7806
-SP000008280 -1.8631 38.9519
-SP000008410 -4.8458 37.8442
-```
-
-We can introduce these coordinates in the `lonLim` and `latLim` arguments. Note that it is not necessary to specify all the decimals, as the function will take care of finding the closest station to the given coordinate:
-
-```rout
-> example2 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = -1.9, latLim = 39, season = 6:8, years = 1981:2000)
+> example2 <- loadStationData(dataset = gsn, var="tmax", lonLim = -1.9, latLim = 39, season = 6:8, years = 1981:2000)
 [2014-06-03 10:36:26] Closest station located at 0.0606 spatial units from the specified [lonLim,latLim] coordinate
 [2014-06-03 10:36:26] Loading data ...
 [2014-06-03 10:36:26] Retrieving metadata ...
@@ -173,7 +179,7 @@ List of 6
 A particular case of selection by coordinates is when all data within a given bounding box is desired. In this case, the `lonLim` and `latLim` arguments are filled with a vector of length two, defining the corners of the bounding box. For instance:
 
 ```rout
-> example3 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", lonLim = c(-5,5), latLim = c(37,40), season = 6:8, years = 1981:2000)
+> example3 <- loadStationData(dataset = gsn, var="tmax", lonLim = c(-5,5), latLim = c(37,40), season = 6:8, years = 1981:2000)
 [2014-06-03 10:43:59] Loading data ...
 [2014-06-03 10:44:00] Retrieving metadata ...
 [2014-06-03 10:44:00] Done.
@@ -203,7 +209,7 @@ List of 6
 By default, the arguments defining the spatial domain of the query (`lonLim` and `latLim` or `stationID`) are NULL. If none of them is indicated, the function will load all available stations for the time domain selected:
 
 ```rout
-> example4 <- loadStationData(dataset = "inst//datasets//observations//GSN_Iberia", var="tmax", season = 6:8, years = 1981:2000)
+> example4 <- loadStationData(dataset = gsn, var="tmax", season = 6:8, years = 1981:2000)
 [2014-06-03 10:47:09] Loading data ...
 [2014-06-03 10:47:09] Retrieving metadata ...
 [2014-06-03 10:47:09] Done.
