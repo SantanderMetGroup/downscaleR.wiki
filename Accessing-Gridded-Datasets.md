@@ -3,8 +3,9 @@
 Before opening and loading the data, it is advisable to get an overview of the variables stored, time and spatial extent, units etc. This is done by the `dataInventory` function, which receives as argument the path to the file storing the data (this can be either a netcdf file or a NcML). In the following examples the built-in dataset in `downscaleR` will be illustrated. [This dataset](https://github.com/SantanderMetGroup/downscaleR/tree/master/datasets/reanalysis/Iberia_NCEP) comes from the NCEP-NCAR reanalysis encompassing the period 1961-2010 for the Iberian Peninsula domain.
 
 ```rout
-> dataset = "inst/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml"
-> di <- dataInventory(dataset)
+> # First, the path to the built-in dataset is retrieved:
+> ncep <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+> di <- dataInventory(ncep)
 [2014-06-03 11:21:22] Doing inventory ...
 [2014-06-03 11:21:24] Retrieving info for '2T' (5 vars remaining)
 [2014-06-03 11:21:24] Retrieving info for 'SLP' (4 vars remaining)
@@ -54,7 +55,7 @@ So T is air temperature, and has three vertical levels (50000, 80000 and 100000 
 In the following example we will load temperature at 1000 mb level (100000 Pa) for a selected rectangular domain centred on the Iberian Peninsula, considering summer (JJA) for the period 1981-2000.
 
 ```rout
-> example1.grid <- loadGridData(dataset = "inst/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml", var = "ta", lonLim = c(-12, 5), latLim=c(35,45), level=100000, season=c(6:8), years = 1981:2000)
+> example1.grid <- loadGridData(dataset = ncep, var = "ta", lonLim = c(-12, 5), latLim=c(35,45), level=100000, season=c(6:8), years = 1981:2000)
 [2014-06-05 10:03:57] - Done.
 ```
 The function returns the requested data subset and all the necessary information for the identification of the variable and its temporal and spatial definition:
