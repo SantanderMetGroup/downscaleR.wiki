@@ -245,8 +245,9 @@ The same behaviour can be expected with the time definition of the query. For in
 The next example plots the time series retrieved in the example 1:
 
 ```rout
-> plot(example1$time$Start, example1$Data$SP000008410, ty = 'l', col = "blue", xlab = "time", ylab = "T (ºC)")
-> lines(example1$time$Start, example1$Data$SP000008280, ty = 'l', col = "red")
+> time <- as.POSIXlt(example1$time$Start)
+> plot(time, example1$Data$SP000008410, ty = 'l', col = "blue", xlab = "time", ylab = "T (ºC)")
+> lines(time, example1$Data$SP000008280, ty = 'l', col = "red")
 > legend("bottomright", c("Albacete", "Cordoba"), col = c("red", "blue"), lty = 1)
 > title("Tmax - JJA (1981-2000)")
 ```
