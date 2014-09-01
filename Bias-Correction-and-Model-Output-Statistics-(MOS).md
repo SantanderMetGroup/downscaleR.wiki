@@ -101,30 +101,29 @@ In this example we will use the observations and simulations [included by defaul
 
 ```rout
 # Where is the dataset GSN located?
->gsn.dataset <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
+>gsn.data.dir <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
 # What variables includes this dataset?
->gsn.di <- dataInventory(gsn.dataset)
->str(gsn.di)
+# stationInfo provides a quick overview of the dataset:
+>stationInfo(gsn.data.dir)
 ```
-We use only one station of the dataset. We could choose it by name, location or identifier, but we should use the station Id as input in the loadStationData function. In our case we have chosen the Navacerrada station (_stationID = "SP000008215"_), close to Madrid.
+We use only one station of the dataset. We could choose it by name, location or identifier, but we should use the station Id as input in the loadStationData function. In our case we have chosen the Navacerrada station (_stationID = "SP000008215"_) located near Madrid.
+
 ```rout
->gsn.di$Stations$LonLatCoords
->gsn.di$Stations$other.metadata$location
->obs <- loadStationData(dataset = gsn.dataset, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
+>obs <- loadStationData(dataset = gsn.data.dir, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
 ```
 To apply the bias correction methods we should have the same variable in the observational and the model datasets. Then, if we want to calibrate the mean temperature (_tmean_) we look for the corresponding variable in the model, 2T in our case. The downscaleR vocabulary and the inventory of the NCEP/NCAR reanalysis could help us to identify the proper variable.
 
 ```rout
 >data(vocabulary)
 >print(vocabulary) 
->ncep.dataset <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
->ncep.di <- dataInventory(ncep.dataset)
->str(ncep.di)
+>ncep.data.dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+>ncep.inv <- dataInventory(ncep.data.dir)
+>str(ncep.inv)
 # We look for the nearest point of the model to the station chosen:
->col <- which((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2 == min((ncep.di$T$Dimensions$lon$Values-obs$xyCoords[1])^2, na.rm = TRUE)) 
->row <- which((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2 == min((ncep.di$T$Dimensions$lat$Values-obs$xyCoords[2])^2, na.rm = TRUE)) 
+>col <- which((ncep.inv$T$Dimensions$lon$Values-obs$xyCoords[1])^2 == min((ncep.inv$T$Dimensions$lon$Values-obs$xyCoords[1])^2, na.rm = TRUE)) 
+>row <- which((ncep.inv$T$Dimensions$lat$Values-obs$xyCoords[2])^2 == min((ncep.inv$T$Dimensions$lat$Values-obs$xyCoords[2])^2, na.rm = TRUE)) 
 # We load the data in the control period to adjust the method:
->prd <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 1991:2000)
+>prd <- loadGridData(dataset = ncep.data.dir, var = "tas", lonLim = c(ncep.inv$T$Dimensions$lon$Values[col]-2.5,ncep.inv$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.inv$T$Dimensions$lat$Values[row]-2.5,ncep.inv$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 1991:2000)
 # We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
 >obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
@@ -150,7 +149,7 @@ We could compare the observation (black line) with the uncorrected (red line) an
 >lines(prd2$Data[,row1,col1],  col = "blue")
 >plot(obs$Data[,row1,col1], type = "l", col = "black")
 >lines(prd$Data[,row1,col1],  col = "red")
->lines(prd3$Data[,row,col],  col = "blue")
+>lines(prd3$Data[,row1,col1],  col = "blue")
 ```
 Using the quantile-quantile plots we could see clearer the effect of the different bias correction techniques.
 ```rout
@@ -168,10 +167,10 @@ Using the quantile-quantile plots we could see clearer the effect of the differe
 Finally, once we know how the bias correction method work, we could apply them to unknown conditions,
 ```rout
 # We apply in unknown conditions:
->sim <- loadGridData(dataset = ncep.dataset, var = "tas", lonLim = c(ncep.di$T$Dimensions$lon$Values[col]-2.5,ncep.di$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.di$T$Dimensions$lat$Values[row]-2.5,ncep.di$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 2001:2010)
+>sim <- loadGridData(dataset = ncep.data.dir, var = "tas", lonLim = c(ncep.inv$T$Dimensions$lon$Values[col]-2.5,ncep.inv$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.inv$T$Dimensions$lat$Values[row]-2.5,ncep.inv$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 2001:2010)
 >sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
->sim3 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
->sim4 <- isimip(obs, prd, sim)# isimip
+>sim2 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
+>sim3 <- isimip(obs, prd, sim)# isimip
 # We show the resulting as time Series
 >par(mfrow = c(1,3))
 >plot(sim$Data[,row1,col1], type = "l", col = "black")
