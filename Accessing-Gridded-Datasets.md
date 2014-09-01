@@ -53,7 +53,7 @@ So T is air temperature, and has three vertical levels (50000, 80000 and 100000 
 # Loading Gridded data
 
 In the following example we will load temperature at 1000 mb level (100000 Pa) for a selected rectangular domain centred on the Iberian Peninsula, considering summer (JJA) for the period 1981-2000. A single variable within a defined spatio-temporal domain is what we call a **field**. Note that the "@" symbol is used in order
-to specify a particular vertical level, when levels exist. A field can only contain one vertical level. Several levels would be handled using a **multifield**, as we shall explain in the next section.
+to specify a particular vertical level, when levels exist. A field can only contain one vertical level. Several levels would be handled using a _multifield_, as we shall explain in the [next section](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#loading-multifields).
 
 ```rout
 > example1.grid <- loadGridData(dataset = ncep, var = "ta@100000", lonLim = c(-12, 5), latLim=c(35,45), season=c(6:8), years = 1981:2000)
@@ -115,8 +115,25 @@ However, this typical plotting operation has been included as a function called 
 
 ## Loading multifields
 
-An object formed by two or more variables sharing a common grid and time span is termed a **multifield**. A multifield can be directly loaded using the `loadMultiField` function. In the following example, we load typical predictors in downscaling applications (mean surface temperature, sea-level pressure, specific humidity at 850mb and geopotential heigth at 500mb):
+An object formed by two or more variables sharing a common grid and time span is termed a **multifield**. A multifield can be directly loaded using the `loadMultiField` function. In the following example, we load typical predictors in downscaling applications (mean surface temperature, sea-level pressure, specific humidity at 850mb and geopotential heigth at 500mb). By default, the function will preserve the original grid of the foirst variable given as input, and then will ensure that the others are coincident with it. In this example, we explicitly provide a new grid on which the multifield will be bilinearly interpolated:
 
 ```rout
-> example.mf <- loadMultiField(dataset = ncep, var = c("tas", "psl", "hus@85000", "z@50000"))
+> example.mf <- loadMultiField(dataset = ncep, var = c("tas", "psl", "hus@85000", "z@50000"), lonLim = c(-12, 5), latLim=c(35,45), season=c(6:8), years = 1981:2000, new.grid = list(x = c(-12,5,.5), y = c(35,45,.5)), interp.method = "bilinear")
+[2014-09-01 20:02:14] Loading predictor 1 (tas) out of 4
+[2014-09-01 20:02:15] Loading predictor 2 (psl) out of 4
+[2014-09-01 20:02:15] Loading predictor 3 (hus@85000) out of 4
+[2014-09-01 20:02:16] Loading predictor 4 (z@50000) out of 4
+[2014-09-01 20:02:17] Regridding variable 1 (tas) out of 4 ...
+[2014-09-01 20:02:37] Regridding variable 2 (psl) out of 4 ...
+[2014-09-01 20:02:56] Regridding variable 3 (hus@85000) out of 4 ...
+[2014-09-01 20:03:16] Regridding variable 4 (z@50000) out of 4 ...
+[2014-09-01 20:03:36] Done.
 ```
+
+Note the behaviour of `plotMeanField` when a multifield is given as input:
+
+![](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/Accessing-Gridded-Datasets/multifield_example.png)
+
+
+
+
