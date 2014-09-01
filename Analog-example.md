@@ -257,13 +257,13 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 ```
 ![Fig3-p:predictor_multifield](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/multifield_predictors.png)
 
-4- Perform PCA on the calibration data
+4- Perform PCA on the calibration data.
  
 ```rout
 > pred.pca <- prinComp(mf, n.eofs = 10)
 ```
 
-5- Load the test data. Make a visualization of the predictors and create a multifield using the same grid as the predictors:
+5- Load the test data. Make a visualization of the predictors and create a multifield using the same grid as the predictors.
 
 ```rout
 > psl.s4 <- loadECOMS(dataset = "System4_seasonal_15", var = "psl", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
@@ -281,20 +281,27 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 > mf.test <- makeMultiField(psl.s4.2, tas.s4.2)
 ```
 
-6- Perform the downscaling
+6- Perform the downscaling.
 
 ```rout
 an <- analogs(obs = obs, pred = pred.pca, sim = mf.test, n.neigh = 15, sel.fun = "random")
 ```
 
-7- Load validation data
+7- Load validation data.
 
 ```rout
->val <- loadStationData(dataset = gsn, var = "tmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, tz = "GMT")
+> val <- loadStationData(dataset = gsn, var = "tmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, tz = "GMT")
 ```
 
 8- Visualization of the downscaled forecast skill
 
+```rout
+> # This is a plot that performs the mean of all stations
+> tercilePlot(an, obs = val
+> # This example enables the visualization of results for a particular station (e.g. Barcelona):
+> tercilePlot(an, obs = val, stationId = "SP000008181")
+title("Barcelona")
+```
 ![Fig5-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
 
 
