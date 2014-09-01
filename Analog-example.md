@@ -201,7 +201,7 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 * Predictands: Max daily surface temperature. GSN station data of Spanish stations (buit-in data in downscaleR library).
 * Predictors: Atmospheric pattern **P5** in the reference paper (see Tables 1 and 2). Load data from ECOMS-UDG. Use the 10 first Principal Components
 * Spatial domain: Domain **Z6** in the reference article (approximated) 
-* Test data: All members from System4 seasonal forecast (15 members).
+* Test data: All members from System4 seasonal forecast (15 members). Forecast lead month = 2 (i.e., April run)
 * Target season: Boreal summer (JJA)
 * Training period: 1991-2000
 * Test period: 2001-2010
@@ -325,12 +325,17 @@ The next steps are optional once the previous steps have been accomplished.
 > an.wfdei <- analogs(obs = gridded.obs, pred = pred.pca, sim = mf.test, n.neigh = 1)
 ```
 
-11- Visualize the skill of the downscaled forecast and
+11- Visualize the skill of the downscaled forecast. 
 
 ```rout
->
+> tercilePlot(an.wfdei, gridded.val)
 ```
 
-compare it with the skill of the raw forecast. What can you say about the added value of downscaling in this example?
+12- Compare the skill of the downscaled forecast with the skill of the raw forecast. What can you say about the added value of downscaling in this example?
 
+```
+> # First the raw forecast data of tasmax are loaded
+> S4.forecast.raw <- loadECOMS(dataset = "System4_seasonal_15", var = "tasmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
+> tercilePlot(S4.forecast.raw, gridded.val)
+```
 
