@@ -375,3 +375,14 @@ The next steps are optional once the previous steps have been accomplished.
 
 ![Fig9-p:barplot](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/barplot_bias.png)
 
+```rout
+> # Now the spatial mean bias is computed by binding all members along a new dimension
+> bias.array <- do.call("abind", c(bias.list, along = -1))
+> # And computing the mean along the lon/lat dimensions
+> mean.spatial.bias <- apply(bias.array, MARGIN = c(3,2), FUN = mean)
+> image.plot(gridded.val$xyCoords$x, gridded.val$xyCoords$y, mean.spatial.bias, asp = 1)
+> world(add = TRUE)
+```
+
+![Fig10-p:biasmap](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/bias_map.png)
+
