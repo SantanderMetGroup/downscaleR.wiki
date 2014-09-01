@@ -77,10 +77,7 @@ All the required data for the first part of the practice are included in the bui
 The example will be done on the Navacerrada weather station, close to Madrid - Spain, and for the NCEP/NCAR Reanalysis 1. but this demo could be applied for several locations or gridded datasets, and for several members of a seasonal forecasting model.
 
 **Key inputs**
->gsn.di$Stations$LonLatCoords
->gsn.di$Stations$other.metadata$location
->obs <- loadStationData(dataset = gsn.dataset, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
-```
+
 * Target variable: Mean surface daily temperature (tmean)
 * Observations: GSN station data in Navacerrada (Madrid - Spain)
 * Globel Circulation Model: Nearest point to Navacerrada of the NCEP/NCAR Reanalysis 1.
