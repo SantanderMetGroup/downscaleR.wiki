@@ -115,7 +115,7 @@ However, this typical plotting operation has been included as a function called 
 
 ## Loading multifields
 
-An object formed by two or more variables sharing a common grid and time span is termed a **multifield**. A multifield can be directly loaded using the `loadMultiField` function. In the following example, we load typical predictors in downscaling applications (mean surface temperature, sea-level pressure, specific humidity at 850mb and geopotential heigth at 500mb). By default, the function will preserve the original grid of the foirst variable given as input, and then will ensure that the others are coincident with it. In this example, we explicitly provide a new grid on which the multifield will be bilinearly interpolated:
+An object formed by two or more variables sharing a common grid and time span is termed a **multifield**. A multifield can be directly loaded using the `loadMultiField` function. In the following example, we load typical predictors in downscaling applications (mean surface temperature, sea-level pressure, specific humidity at 850mb and geopotential heigth at 500mb). By default, the function will preserve the original grid of the first input field, and then will ensure that the others are coincident with it. In this example, we explicitly provide a new grid on which the multifield will be bilinearly interpolated):
 
 ```rout
 > example.mf <- loadMultiField(dataset = ncep, var = c("tas", "psl", "hus@85000", "z@50000"), lonLim = c(-12, 5), latLim=c(35,45), season=c(6:8), years = 1981:2000, new.grid = list(x = c(-12,5,.5), y = c(35,45,.5)), interp.method = "bilinear")
@@ -134,6 +134,73 @@ Note the behaviour of `plotMeanField` when a multifield is given as input:
 
 ![](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/Accessing-Gridded-Datasets/multifield_example.png)
 
+Also note the way the new grid is specified, with components **x** and **y** within a list, consisting of a vector of the form c(start, end, res), where res is the spatial resolution of the grid cell in that dimension.
+
+## Creating a multifield from existing fields
+
+Alternatively, the constructor `makeMultiField` allows creating a multifield from a collection of fields. In this case, the spatial and temporal consistency of the different fields must be checked by the user, which can resort to the `interpGridData` and `getGrid` methods to this aim. Otherwise, the function will stop raising an error.
+
+```rout
+> # Definition of a common domain
+> lon = c(-12, 5)
+> lat = c(35,45)
+> # Definition of common time domain
+> seas = c(12,1,2)
+> yrs = 1990:1999
+> # Surface temperature
+> tas <- loadGridData(dataset = ncep, var = "tas", lonLim = lon, latLim = lat, season = seas, years = yrs)
+[2014-09-01 20:24:11] Defining homogeneization parameters for variable "tas"
+[2014-09-01 20:24:12] Defining geo-location parameters
+[2014-09-01 20:24:12] Defining time selection parameters
+[2014-09-01 20:24:12] Retrieving data subset ...
+[2014-09-01 20:24:12] Done
+> # Sea-level pressure
+> psl <- loadGridData(dataset = ncep, var = "psl", lonLim = lon, latLim = lat, season = seas, years = yrs)
+[2014-09-01 20:24:12] Defining homogeneization parameters for variable "psl"
+[2014-09-01 20:24:12] Defining geo-location parameters
+[2014-09-01 20:24:12] Defining time selection parameters
+[2014-09-01 20:24:12] Retrieving data subset ...
+[2014-09-01 20:24:13] Done
+> # Geopotential heigth at 850mb
+> # We introduce a different spatial domain here!
+> z850 <- loadGridData(dataset = ncep, var = "z@85000", lonLim = c(-15,7), latLim = lat, season = seas, years = yrs)
+[2014-09-01 20:24:13] Defining homogeneization parameters for variable "z"
+[2014-09-01 20:24:13] Defining geo-location parameters
+[2014-09-01 20:24:13] Defining time selection parameters
+[2014-09-01 20:24:13] Retrieving data subset ...
+[2014-09-01 20:24:13] Done
+> # ERROR: The function complains
+> example.mf2 <- makeMultiField(tas, psl, z850)
+Error in makeMultiField(tas, psl, z850) : 
+  Input data is not spatially consistent
+> # We need to regrid z850 to match the grid of the other fields
+> example.mf2 <- makeMultiField(tas, psl, interpGridData(z850, new.grid = getGrid(tas)))
+[2014-09-01 20:24:13] Performing nearest interpolation... may take a while
+[2014-09-01 20:24:14] Done
+> str(example.mf2)
+List of 4
+ $ Variable:List of 3
+  ..$ varName   : chr [1:3] "tas" "psl" "z"
+  ..$ isStandard: logi [1:3] TRUE TRUE TRUE
+  ..$ level     : num [1:3] 2 NA 85000
+ $ Data    : num [1:3, 1:902, 1:5, 1:8] 17.3 102060 1529 19 101640 ...
+  ..- attr(*, "dimensions")= chr [1:4] "var" "time" "lat" "lon"
+ $ xyCoords:List of 2
+  ..$ x: num [1:8] -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+  ..$ y: num [1:5] 35 37.5 40 42.5 45
+  ..- attr(*, "projection")= chr "LatLonProjection"
+ $ Dates   :List of 3
+  ..$ :List of 2
+  .. ..$ start: chr [1:902] "1989-12-01 00:00:00 GMT" "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" ...
+  .. ..$ end  : chr [1:902] "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" "1989-12-05 00:00:00 GMT" ...
+  ..$ :List of 2
+  .. ..$ start: chr [1:902] "1989-12-01 00:00:00 GMT" "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" ...
+  .. ..$ end  : chr [1:902] "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" "1989-12-05 00:00:00 GMT" ...
+  ..$ :List of 2
+  .. ..$ start: chr [1:902] "1989-12-01 00:00:00 GMT" "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" ...
+  .. ..$ end  : chr [1:902] "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" "1989-12-05 00:00:00 GMT" ...
+ - attr(*, "dataset")= chr "/home/juaco/R/i686-pc-linux-gnu-library/3.1/downscaleR/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml"
+```
 
 
 
