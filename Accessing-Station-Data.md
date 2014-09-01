@@ -235,7 +235,7 @@ The same behaviour can be expected with the time definition of the query. For in
 
 # Plotting example
 
-The next example plots the time series retrieved in the [example 1](). Note that time is defined by lower and upper time bounds, rather than one single verification date:
+The next example plots the time series retrieved in the [example 1](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#loading-station-data-from-station-codes). Note that time is defined by lower and upper time bounds, rather than one single verification date:
 
 ```rout
 > time <- as.POSIXlt(example1$time$Start)
