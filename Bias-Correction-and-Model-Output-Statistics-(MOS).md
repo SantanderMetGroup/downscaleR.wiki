@@ -67,6 +67,15 @@ Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-
 4. S. Hempel, K. Frieler, L. Warszawski, J. Schewe, and F. Piontek (2013) A trend-preserving bias correction – the ISI-MIP approach. Earth Syst. Dynam., 4, 219–236, doi:10.5194/esd-4-219-2013
 
 ## Demonstration
+
+**Aim of the demo**
+
+The aim of this example is to obtain a bias corrected time series of the NCEP/NCAR Reanalisys 1 in a particular location for the period 2001-2010 building upon the observed and simulated time series for the period 1991-2000, using the different bias correction techniques included in downscaleR.
+
+All the required data for the first part of the practice are included in the built-in datasets in the downscaleR library, although note that NCEP data can be also accessed via the ECOMS User Data Gateway using the loadECOMS interface of the ecomsUDG.Raccess package.
+
+The example will be done on the Navacerrada weather station, close to Madrid - Spain, and for the NCEP/NCAR Reanalysis 1 but this demo could be applied for several locations or gridded datasets, and for several members of a seasonal forecasting model.
+
 First of all, we must to install or load the downscaleR R-package:
 
 ```rout
