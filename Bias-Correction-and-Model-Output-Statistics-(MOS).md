@@ -72,10 +72,24 @@ Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-
 
 The aim of this example is to obtain a bias corrected time series of the NCEP/NCAR Reanalisys 1 in a particular location for the period 2001-2010 building upon the observed and simulated time series for the period 1991-2000, using the different bias correction techniques included in downscaleR.
 
-All the required data for the first part of the practice are included in the built-in datasets in the downscaleR library, although note that NCEP data can be also accessed via the ECOMS User Data Gateway using the loadECOMS interface of the ecomsUDG.Raccess package.
+All the required data for the first part of the practice are included in the built-in datasets in the downscaleR library, although note that NCEP/NCAR Reanalisys 1 data can be also accessed via the ECOMS User Data Gateway using the loadECOMS interface of the [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package.
 
-The example will be done on the Navacerrada weather station, close to Madrid - Spain, and for the NCEP/NCAR Reanalysis 1 but this demo could be applied for several locations or gridded datasets, and for several members of a seasonal forecasting model.
+The example will be done on the Navacerrada weather station, close to Madrid - Spain, and for the NCEP/NCAR Reanalysis 1. but this demo could be applied for several locations or gridded datasets, and for several members of a seasonal forecasting model.
 
+**Key inputs**
+>gsn.di$Stations$LonLatCoords
+>gsn.di$Stations$other.metadata$location
+>obs <- loadStationData(dataset = gsn.dataset, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
+```
+* Target variable: Mean surface daily temperature (tmean)
+* Observations: GSN station data in Navacerrada (Madrid - Spain)
+* Globel Circulation Model: Nearest point to Navacerrada of the NCEP/NCAR Reanalysis 1.
+* Target season: Boreal winter (DJF)
+* Calibration (training) period: 1991-2000
+* Test period: 2001-2010
+* Bias Correction methods: All the methods applicable for mean temperature (unbiasing, qq-map, ISI-MIP, etc.)
+
+**Demo**
 First of all, we must to install or load the downscaleR R-package:
 
 ```rout
@@ -86,7 +100,6 @@ First of all, we must to install or load the downscaleR R-package:
 >devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR"))
 >library(downscaleR)
 ```
-
 In this example we will use the observations and simulations [included by default](https://github.com/SantanderMetGroup/downscaleR/tree/stable/inst/datasets) in the downscaleR R-package: the [GCOS Surface Network - GSN](http://gosic.org/content/gcos-surface-network-gsn-program-overview) over the Iberian Peninsula and a subset created for this R-package of the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html).
 
 ```rout
