@@ -331,6 +331,8 @@ The next steps are optional once the previous steps have been accomplished.
 > tercilePlot(an.wfdei, gridded.val)
 ```
 
+![Fig7-p:cg1](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_1.png)
+
 12- Compare the skill of the downscaled forecast with the skill of the raw forecast. What can you say about the added value of downscaling in this example?
 
 ```
@@ -338,4 +340,38 @@ The next steps are optional once the previous steps have been accomplished.
 > S4.forecast.raw <- loadECOMS(dataset = "System4_seasonal_15", var = "tasmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
 > tercilePlot(S4.forecast.raw, gridded.val)
 ```
+
+![Fig8-p:cg2](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_2.png)
+
+
+13- Calculate the mean bias of the downscaled output with regard to the validation data. Do it for each member sepparately and then plot a map of the mean multimember bias.
+
+```rout
+> # Spatial mean of the observations, used as the reference
+> attr(gridded.val$Data, "dimensions") 
+[1] "time" "lat"  "lon" 
+> obs <- apply(gridded.val$Data, MARGIN = c(2,3), FUN = mean, na.rm = TRUE)
+> # These are the dimensions of the data array
+> (dimNames <- attr(an.wfdei$Data, "dimensions"))
+[1] "member" "time"   "lat"    "lon"   
+> # This is the index position of the dimension "member"
+> ens.dim.index <- grep("member", dimNames)
+> # Number of members:
+> n.mem <- dim(an.wfdei$Data)[ens.dim.index]
+> # This function computes the bias of each downscaled member w.r.t. the reference
+> bias.list <- lapply(1:n.mem, function(x) {
++       # This step selects the data from the member x
++       mem.data <- asub(an.wfdei$Data, idx = x, dims = ens.dim.index)      
++       # This steps applies the mean alongthe time dimensions
++       pred <- apply(mem.data, MARGIN = c(2,3), FUN = "mean", na.rm = TRUE)
++       return(pred - obs)
++ })
+> names(bias.list) <- paste("Member", 1:15, sep = "_")
+> # 'bias.list' is a list of bias objects
+> mean.bias <- sapply(1:length(bias.list), function(x) mean(bias.list[[x]], na.rm = TRUE))
+> # Plot of mean bias by members
+> barplot(mean.bias, names.arg = names(bias.list), las = 2, main = "Mean bias of different members", ylab = "deg-C")
+```
+
+![Fig9-p:barplot](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/barplot_bias.png)
 
