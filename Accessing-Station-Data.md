@@ -138,13 +138,6 @@ List of 6
   ..$ SP000008410: num [1:1840] 26.8 26.8 26.4 31 33.6 35.6 37.4 37 36.6 39.6 ...
 ```
 
-This is an example plot of the time series returned. Note that time is defined by lower and upper time bounds, rather than one single verification date:
-
-```rconsole
-> plot(example1$time$Start, example1$Data$SP000008410, ty = 'l', col = "blue")
-> lines(example1$time$Start, example1$Data$SP000008280, ty = 'l', col = "red")
-```
-
 ## Loading station data from geographical coordinates
 
 Alternatively, we can choose a location by its coordinates. From the `stationInfo` output, we know the geographical coordinates of the Albacete - Los Llanos station (-1.8631E, 38.9519N). We can introduce these coordinates in the `lonLim` and `latLim` arguments. Note that it is not necessary to specify all the decimals, as the function will take care of finding the closest station to the given coordinate:
@@ -242,7 +235,7 @@ The same behaviour can be expected with the time definition of the query. For in
 
 # Plotting example
 
-The next example plots the time series retrieved in the example 1:
+The next example plots the time series retrieved in the [example 1](). Note that time is defined by lower and upper time bounds, rather than one single verification date:
 
 ```rout
 > time <- as.POSIXlt(example1$time$Start)
