@@ -106,6 +106,8 @@ In this example we will use the observations and simulations [included by defaul
 # stationInfo provides a quick overview of the dataset:
 >stationInfo(gsn.data.dir)
 ```
+![Fig1:gsnStations](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/GSN_map.png)
+
 We use only one station of the dataset. We could choose it by name, location or identifier, but we should use the station Id as input in the loadStationData function. In our case we have chosen the Navacerrada station (_stationID = "SP000008215"_) located near Madrid.
 
 ```rout
@@ -151,6 +153,9 @@ We could compare the observation (black line) with the uncorrected (red line) an
 >lines(prd$Data[,row1,col1],  col = "red")
 >lines(prd3$Data[,row1,col1],  col = "blue")
 ```
+
+![Fig2:timeSeriesTrain](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/train_time_series.png)
+
 Using the quantile-quantile plots we could see clearer the effect of the different bias correction techniques.
 ```rout
 # Note that the observations could have missing data
@@ -164,6 +169,8 @@ Using the quantile-quantile plots we could see clearer the effect of the differe
 >qqplot(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
 >points(sort(obs$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), sort(prd3$Data[indNaN,row1,col1], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
 ```
+![Fig3:qqPlotTrain](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/train_qq.png)
+
 Finally, once we know how the bias correction method work, we could apply them to unknown conditions,
 ```rout
 # We apply in unknown conditions:
@@ -179,6 +186,11 @@ Finally, once we know how the bias correction method work, we could apply them t
 >points(sim2$Data[,row1,col1],  col = "blue")
 >plot(sim$Data[,row1,col1], type = "l", col = "black")
 >points(sim3$Data[,row1,col1],  col = "blue")
+```
+
+![Fig4:timeSeriesTest](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/sim_time_series.png)
+
+```rout
 # or scatter-plots
 >par(mfrow = c(1,3))
 >plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
@@ -188,6 +200,8 @@ Finally, once we know how the bias correction method work, we could apply them t
 >plot(sort(sim$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "red", type = "p")
 >points(sort(sim3$Data[,row1,col1], decreasing = FALSE, na.last = NA), col = "blue")
 ```
+![Fig5:qqPlotTest](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/sim_qq.png)
+
 ## Thursday 11: Practice 2A. Applying Standard Bias Correction Techniques to Seasonal Forecast.
 **Objective:** The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
 
