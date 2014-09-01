@@ -31,7 +31,7 @@ To find out the directory containing the observations, simply type:
 
 ```rout 
 > library(downscaleR)
-> gsn.data.dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+> gsn <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
 ```
 
 [stationInfo](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#obtaining-a-quick-overview-of-the-dataset) provides a quick overview of the dataset:
@@ -319,7 +319,7 @@ The next steps are optional once the previous steps have been accomplished.
 ![Fig6-p:tasmax_wfdei](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/tasmax_wfdei.png)
 
 
-10.- Do the downscaling using the same predictors as before, and applying the method **M1a** of the reference paper (Table 3).
+10- Do the downscaling using the same predictors as before, and applying the method **M1a** of the reference paper (Table 3).
 
 ```rout
 > an.wfdei <- analogs(obs = gridded.obs, pred = pred.pca, sim = mf.test, n.neigh = 1)
@@ -335,7 +335,7 @@ The next steps are optional once the previous steps have been accomplished.
 
 12- Compare the skill of the downscaled forecast with the skill of the raw forecast. What can you say about the added value of downscaling in this example?
 
-```
+```rout
 > # First the raw forecast data of tasmax are loaded
 > S4.forecast.raw <- loadECOMS(dataset = "System4_seasonal_15", var = "tasmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
 > tercilePlot(S4.forecast.raw, gridded.val)
