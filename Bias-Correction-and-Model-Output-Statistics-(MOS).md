@@ -202,15 +202,33 @@ Finally, once we know how the bias correction method work, we could apply them t
 ```
 ![Fig5:qqPlotTest](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/sim_qq.png)
 
-## Thursday 11: Practice 2A. Applying Standard Bias Correction Techniques to Seasonal Forecast.
-**Objective:** The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
+## Thursday 11: Applying Standard Bias Correction Techniques to Seasonal Forecast.
 
-**Tasks to be done:**
+**Learning goals:**
 
-**1** Loading the observational and seasonal forecast data.
+The goal of this practice is to apply and analyze the bias correction techniques shown in the previous demonstration to calibrate the direct output of the seasonal forecasting. To this aim, the user should follow the next steps:
+* Loading data of various types from local and remote locations using the downscaleR and ecomsUDG.Raccess tools to this aim.
+* Homogenize the data obtained in the previous step. 
+* Apply the bias correction techniques and analyze their effect on the direct output of the model in terms of the differences between both, raw and calibrated, forecast and/or the spread of the predictions.
+* Visualization of the bias corrected forecast skill and basic assessment of the quality of the predictions
+
+**Aim of the practice:** The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
+
+** Data needed and methods:**
+
+* Target variable: Mean surface daily temperature (tmean)
+* Observations: [WATCH-Forcing-Data-ERA-Interim (WFDEI)](http://www.eu-watch.org/data_availability)
+* Globel Circulation Model: [Global Forecast System (GFS)](http://www.ncdc.noaa.gov/data-access/model-data/model-datasets/global-forcast-system-gfs).
+* Target season: Boreal winter (DJF)
+* Calibration (training) period: 1991-2000
+* Test period: 2001-2010
+* Bias Correction methods: All the methods applicable for mean temperature (unbiasing, qq-map, ISI-MIP, etc.)
+
+**Practice Steps:**
+
+**1** Loading the observational dataset and plot the annual time series for both stations. In this case we will use as observations the WFDEI, which is a predefined dataset of the  [ECOMS User Data Gateway (UDG) Data Server](https://meteo.unican.es/trac/wiki/EcomsUdg/DataServer/Datasets). Load the grid points within the domain of analysis for the calibration period and the target season using the appropriate arguments of the loadECOMS function. Explore the structure of the object returned and retrieve some key information like the station names and their codes, their altitude... Also,
 
 ```rout
-# Regional-Continental domain selections
 # Loading the observations
 > obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
 # Loading the control and unobserved periods of the simulation:
