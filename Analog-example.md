@@ -197,20 +197,21 @@ The goal of this practice is to become familiar with the classical data handling
 
 During the practice we will perform analog downscaling of the System4 seasonal forecast of summer (JJA) maximum surface temperature on six weather stations of the GSN network in Spain. NCEP reanalysis data will be used for training the model and then we will perform the test on the S4 data. To this aim, we will access the ECOMS User Data Gateway for loading both predictors and test data, while the predictand (weather station data) will be obtained from the built-in dataset included in the `downscaleR` package. To undertake the practice, you will need to obtain some data from [the paper used in the previous demo](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf).
 
-### Data needed:
+### Data needed and methods:
 * Predictands: Max daily surface temperature. GSN station data of Spanish stations (buit-in data in downscaleR library).
-* Predictors: Atmospheric pattern **P5** in the reference paper (see Tables 1 and 2). Load data from ECOMS-UDG.
+* Predictors: Atmospheric pattern **P5** in the reference paper (see Tables 1 and 2). Load data from ECOMS-UDG. Use the 10 first Principal Components
 * Spatial domain: Domain **Z6** in the reference article (approximated) 
 * Test data: All members from System4 seasonal forecast (15 members).
 * Target season: Boreal summer (JJA)
 * Training period: 1991-2000
 * Test period: 2001-2010
+* Downscaling method: **M1c** (Table 3)
 * Validation: multimember skill assessment by means of a plot of terciles (type `help("tercilePlot")`)
 * **Extra**: If the practice is successfully accomplished and you have still some extra time, repeat the exercise using as predictand the gridded dataset WFDEI instead of the GSN stations, for the same spatial domain. 
 
 ## Practice steps:
 
-1. Load all the GSN stations within the domain of analysis for the calibration period and the target season using the appropriate arguments of the `loadStationData` function. Explore the structure of the object returned and retrieve some key information like the station names and their codes, their altitude... Also, plot the annual time series for both stations.
+1- Load all the GSN stations within the domain of analysis for the calibration period and the target season using the appropriate arguments of the `loadStationData` function. Explore the structure of the object returned and retrieve some key information like the station names and their codes, their altitude... Also, plot the annual time series for both stations.
 
 ```rout
 > # Load station data
@@ -231,19 +232,53 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 ![Fig1-p:ts_tasmax](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/tasmax_annual_series.png)
 
 
-2. Load the predictors from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore the returned objects and make a visualization of each field.
+2- Load the predictors from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore the returned objects and make a visualization of each field.
 
 ```rout
 > library(ecomsUDG.Raccess)
 > loginECOMS_UDG("user", "password")
 > psl.ncep <- loadECOMS(dataset = "NCEP", var = "psl", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 1991:2000, time = "DD")
 > tas.ncep <- loadECOMS(dataset = "NCEP", var = "tas", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 1991:2000, time = "DD")
+> # Plotting fields:
+> par(mfrow = c(1,2))
+> plotMeanField(psl.ncep)
+> plotMeanField(tas.ncep)
+> par(mfrow = c(1,1))
+> # Note the different grids of temperature and pressure!
+```
+![Fig2-p:predictor_fields](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/fields_predictors.png)
+
+3- Join the predictors loaded to create a multifield. Note that their grids have different resolution, so prior to multifield creation you will need to perform a re-gridding...
+
+```rout
+> psl.ncep2 <- interpGridData(psl.ncep, getGrid(tas.ncep))
+> mf <- makeMultiField(psl.ncep2, tas.ncep)
+> plotMeanField(mf)
+```
+![Fig3-p:predictor_multifield](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/multifield_predictors.png)
+
+4- Perform PCA on the calibration data
+ 
+```rout
+> pred.pca <- prinComp(mf, n.eofs = 10)
 ```
 
+5- Load the test data. Make a visualization of the predictors and create a multifield using the same grid as the predictors:
 
-3. Join the predictors loaded to create a multifield. Note that their grids have different resolution, so prior to multifield creation you will need to perform a re-gridding...
+```rout
+> psl.s4 <- loadECOMS(dataset = "System4_seasonal_15", var = "psl", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
+> tas.s4 <- loadECOMS(dataset = "System4_seasonal_15", var = "tas", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
+> psl.s4.2 <- interpGridData(psl.s4, new.grid = getGrid(mf))
+> tas.s4.2 <- interpGridData(tas.s4, new.grid = getGrid(mf))
+> mf.test <- makeMultiField(psl.s4.2, tas.s4.2)
+```
 
-4. 
+6- Perform the downscaling
+
+```rout
+an <- analogs(obs = obs, pred = pred.pca, sim = mf.test, n.neigh = 15, sel.fun = "random")
+```
+
 
 
 ![Fig2-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
