@@ -177,30 +177,5 @@ Error in makeMultiField(tas, psl, z850) :
 > example.mf2 <- makeMultiField(tas, psl, interpGridData(z850, new.grid = getGrid(tas)))
 [2014-09-01 20:24:13] Performing nearest interpolation... may take a while
 [2014-09-01 20:24:14] Done
-> str(example.mf2)
-List of 4
- $ Variable:List of 3
-  ..$ varName   : chr [1:3] "tas" "psl" "z"
-  ..$ isStandard: logi [1:3] TRUE TRUE TRUE
-  ..$ level     : num [1:3] 2 NA 85000
- $ Data    : num [1:3, 1:902, 1:5, 1:8] 17.3 102060 1529 19 101640 ...
-  ..- attr(*, "dimensions")= chr [1:4] "var" "time" "lat" "lon"
- $ xyCoords:List of 2
-  ..$ x: num [1:8] -12.5 -10 -7.5 -5 -2.5 0 2.5 5
-  ..$ y: num [1:5] 35 37.5 40 42.5 45
-  ..- attr(*, "projection")= chr "LatLonProjection"
- $ Dates   :List of 3
-  ..$ :List of 2
-  .. ..$ start: chr [1:902] "1989-12-01 00:00:00 GMT" "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" ...
-  .. ..$ end  : chr [1:902] "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" "1989-12-05 00:00:00 GMT" ...
-  ..$ :List of 2
-  .. ..$ start: chr [1:902] "1989-12-01 00:00:00 GMT" "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" ...
-  .. ..$ end  : chr [1:902] "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" "1989-12-05 00:00:00 GMT" ...
-  ..$ :List of 2
-  .. ..$ start: chr [1:902] "1989-12-01 00:00:00 GMT" "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" ...
-  .. ..$ end  : chr [1:902] "1989-12-02 00:00:00 GMT" "1989-12-03 00:00:00 GMT" "1989-12-04 00:00:00 GMT" "1989-12-05 00:00:00 GMT" ...
- - attr(*, "dataset")= chr "/home/juaco/R/i686-pc-linux-gnu-library/3.1/downscaleR/datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml"
 ```
-
-
 
