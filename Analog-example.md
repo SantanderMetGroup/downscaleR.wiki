@@ -34,37 +34,22 @@ To find out the directory containing the observations, simply type:
 > gsn.data.dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
 ```
 
-The [data inventory](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#obtaining-a-quick-overview-of-the-dataset) provides a quick overview of the dataset:
+[stationInfo](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#obtaining-a-quick-overview-of-the-dataset) provides a quick overview of the dataset:
 
 ```rout
-> di <- dataInventory(gsn)
-> str(di)
-List of 3
- $ Stations     :List of 4
-  ..$ station_id    : chr [1:6] "SP000008027" "SP000008181" "SP000008202" "SP000008215" ...
-  ..$ LonLatCoords  : num [1:6, 1:2] -2.04 2.07 -5.5 -4.01 -1.86 ...
-  .. ..- attr(*, "dimnames")=List of 2
-  .. .. ..$ : chr [1:6] "SP000008027" "SP000008181" "SP000008202" "SP000008215" ...
-  .. .. ..$ : chr [1:2] "lon" "lat"
-  ..$ times         :List of 3
-  .. ..$ startDate: POSIXlt[1:1], format: "1979-01-01"
-  .. ..$ endDate  : POSIXlt[1:1], format: "2012-12-31"
-  .. ..$ timeStep :Class 'difftime'  atomic [1:1] 24
-  .. .. .. ..- attr(*, "units")= chr "hours"
-  ..$ other.metadata:List of 4
-  .. ..$ altitude    : int [1:6] 251 4 790 1894 704 90
-  .. ..$ location    : chr [1:6] "SAN SEBASTIAN - IGUELDO" "BARCELONA/AEROPUERTO" "SALAMANCA AEROPUERTO" "NAVACERRADA" ...
-  .. ..$ WMO_Id      : int [1:6] 8027 8181 8202 8215 8280 8410
-  .. ..$ Koppen.class: chr [1:6] "Cfb" "Csa" "BSk" "Csb" ...
- $ Variables    :'data.frame':	4 obs. of  4 variables:
-  ..$ variable    : Factor w/ 4 levels "precip","tmax",..: 1 4 2 3
-  ..$ longname    : Factor w/ 4 levels "maximum daily temperature",..: 4 3 1 2
-  ..$ unit        : Factor w/ 2 levels "0.1 degC","0.1 mm": 2 1 1 1
-  ..$ missing.code: Factor w/ 1 level "NaN": 1 1 1 1
- $ Summary.stats: NULL
+> stationInfo(gsn)
+[2014-09-01 09:58:37] Doing inventory ...
+[2014-09-01 09:58:37] Done.
+    stationID longitude latitude altitude                location WMO_Id Koppen.class
+1 SP000008027   -2.0392  43.3075      251 SAN SEBASTIAN - IGUELDO   8027          Cfb
+2 SP000008181    2.0697  41.2928        4    BARCELONA/AEROPUERTO   8181          Csa
+3 SP000008202   -5.4981  40.9592      790    SALAMANCA AEROPUERTO   8202          BSk
+4 SP000008215   -4.0103  40.7806     1894             NAVACERRADA   8215          Csb
+5 SP000008280   -1.8631  38.9519      704     ALBACETE LOS LLANOS   8280          BSk
+6 SP000008410   -4.8458  37.8442       90      CORDOBA AEROPUERTO   8410          Csa
 ```
 
-In particular, we see that the Navacerrada station is the fourth in the dataset (code = "SP000008215"), and that minimum temperature is here termed "tmin". There are different options for [loading arbitrary stations]https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#loading-station-data from a dataset. In this case we are interested in loading just one single station, located near Madrid and called "Navacerrada". The easiest approach is to provide an (approximated) coordinate to Madrid (-3.7E,40.42N), and the function will return the closest station to the given point. Alternatively, it is also possible to retrieve the station from its code (safer in case there are other stations in the proximity that may be confounded):
+In particular, we see that the Navacerrada station is the fourth in the dataset (code = "SP000008215"), and that minimum temperature is here termed "tmin". There are different options for [loading arbitrary stations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data#loading-station-data) from a dataset. In this case we are interested in loading just one single station, located near Madrid and called "Navacerrada". The easiest approach is to provide an (approximated) coordinate to Madrid (-3.7E,40.42N), and the function will return the closest station to the given point. Alternatively, it is also possible to retrieve the station from its code (safer in case there are other stations in the proximity that may be confounded):
 
 ```rout
 > obs <- loadStationData(dataset = gsn, var = "tmin", stationID = "SP000008215", season = c(12,1,2), years = 1991:2000, tz = "GMT")
@@ -106,7 +91,7 @@ As the dictionary is in the same location than the dataset, it is enough with sp
 
 ### 3.3. Loading test data 
 
-In this case, we are also using NCEP as test data, but considering the test period 2001-2010. Therefore, the test multifield is loaded as the training data, but changing the year selection:
+In this case, we are also using NCEP as test data, but considering the test period 2001-2010. Therefore, the test multifield is loaded as previously shown, but changing accordingly the value of the `years` argument:
 
 ```rout
 > test <- loadMultiField(ncep, vars = c("tas","psl"), lonLim = c(-11,5), latLim = c(35,46), season = c(12,1,2), years = 2001:2010)
@@ -114,7 +99,7 @@ In this case, we are also using NCEP as test data, but considering the test peri
 
 ### 3.4. Principal Components and EOFs
 
-It is a standard practice in atmospheric science to apply principal component analysis (PCA, _a.k.a._ EOF analysis) to the predictors, eliminating the large amount of redundant information while minimizing the loss of variability, being therefore an efficient technique for reduction of data dimensionality (see e..g. Benestad 2008 for some worked examples).
+It is a standard practice in atmospheric science to apply principal component analysis (PCA, _a.k.a._ EOF analysis) to the predictors, eliminating the large amount of redundant information while minimizing the loss of variability, being therefore an efficient technique for reduction of data dimensionality (see e.g. Benestad 2008 for some worked examples).
 
 Thus, instead of using the raw multifield loaded as predictor (which is also possible), we will perform a previous PCA on it. In this example, we will retain the PCs explaining the 99% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
 
@@ -191,8 +176,7 @@ The following lines make a basic comparison of the observed and downscaled time 
 Scientific Publishing, Singapore
 3. Cubasch U, von Storch H, Waszkewitz J, Zorita E (1996) Estimates of climate change in Southern
 Europe derived from dynamical climate model output. Clim. Res. 7:129–149
-4. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical down-
-scaling techniques for their robust application under climate change conditions. J. Clim. 26, 171–188.
+4. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical downscaling techniques for their robust application under climate change conditions. J. Clim. 26, 171–188.
 5. Lorenz E (1969) Atmospheric predictability as revealed by naturally occurring analogues. J. Atmos.
 Sci. 26:636–646
 
@@ -211,18 +195,53 @@ The goal of this practice is to become familiar with the classical data handling
 
 ## Aim of the practice
 
+During the practice we will perform analog downscaling of the System4 seasonal forecast of summer (JJA) maximum surface temperature on six weather stations of the GSN network in Spain. NCEP reanalysis data will be used for training the model and then we will perform the test on the S4 data. To this aim, we will access the ECOMS User Data Gateway for loading both predictors and test data, while the predictand (weather station data) will be obtained from the built-in dataset included in the `downscaleR` package. To undertake the practice, you will need to obtain some data from [the paper used in the previous demo](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf).
 
-## Tasks:
+### Data needed:
+* Predictands: Max daily surface temperature. GSN station data of Spanish stations (buit-in data in downscaleR library).
+* Predictors: Atmospheric pattern **P5** in the reference paper (see Tables 1 and 2). Load data from ECOMS-UDG.
+* Spatial domain: Domain **Z6** in the reference article (approximated) 
+* Test data: All members from System4 seasonal forecast (15 members).
+* Target season: Boreal summer (JJA)
+* Training period: 1991-2000
+* Test period: 2001-2010
+* Validation: multimember skill assessment by means of a plot of terciles (type `help("tercilePlot")`)
+* **Extra**: If the practice is successfully accomplished and you have still some extra time, repeat the exercise using as predictand the gridded dataset WFDEI instead of the GSN stations, for the same spatial domain. 
 
-1. Load all the GSN stations within the domain of analysis for the calibration period and the target season using the appropriate arguments of the `loadStationData` function. Explore the structure of the object returned and try to retrieve some key information like the station names and their codes, their altitude... Also, plot some time series.
+## Practice steps:
 
-2. Load the predictors from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore  the returned objects and make a visualization of each field.
+1. Load all the GSN stations within the domain of analysis for the calibration period and the target season using the appropriate arguments of the `loadStationData` function. Explore the structure of the object returned and retrieve some key information like the station names and their codes, their altitude... Also, plot the annual time series for both stations.
+
+```rout
+> # Load station data
+> gsn <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
+> obs <- loadStationData(dataset = gsn, var = "tmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 1991:2000, tz = "GMT")
+> # Plotting of annual time series
+> yrs <- getYearsAsINDEX(obs)
+> plot.data <- sapply(1:ncol(obs$Data), function(x) {tapply(obs$Data[ ,x], INDEX = yrs, FUN = mean, na.rm = TRUE)})
+> colnames(plot.data)  <- obs$Metadata$station_id
+> plot(unique(yrs), plot.data[ ,1], ylim = c(floor(min(plot.data)) - 5, ceiling(max(plot.data))), ty = "b", ylab = "tasmax", xlab = "year")
+> for (i in 2:ncol(plot.data)) {
++       lines(unique(yrs), plot.data[ ,i], col = i, ty = 'b')
++ }
+> legend("bottom", colnames(plot.data), col = 1:6, pch = 21, ncol = 2)
+> title("Mean maximum temperature summer (JJA)")
+```
+
+![Fig1-p:ts_tasmax](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/tasmax_annual_series.png)
+
+
+2. Load the predictors from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore the returned objects and make a visualization of each field.
+
+
+
+
 
 3. Join the predictors loaded to create a multifield. Note that their grids have different resolution, so prior to multifield creation you will need to perform a re-gridding...
 
 4. 
 
 
-![Fig1-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
+![Fig2-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
 
 
