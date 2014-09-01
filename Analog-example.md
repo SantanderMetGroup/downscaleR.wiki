@@ -268,8 +268,16 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 ```rout
 > psl.s4 <- loadECOMS(dataset = "System4_seasonal_15", var = "psl", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
 > tas.s4 <- loadECOMS(dataset = "System4_seasonal_15", var = "tas", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
+> # Example: visualization of a multimember
+> plotMeanField(psl.s4, multi.member = TRUE)
+```
+![Fig4-p:multimember_psl](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/psl_multimember.png)
+
+```rout
+> # Regridding to match predictors grid
 > psl.s4.2 <- interpGridData(psl.s4, new.grid = getGrid(mf))
 > tas.s4.2 <- interpGridData(tas.s4, new.grid = getGrid(mf))
+> # Multifield creation
 > mf.test <- makeMultiField(psl.s4.2, tas.s4.2)
 ```
 
@@ -279,8 +287,14 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 an <- analogs(obs = obs, pred = pred.pca, sim = mf.test, n.neigh = 15, sel.fun = "random")
 ```
 
+7- Load validation data
 
+```rout
+>val <- loadStationData(dataset = gsn, var = "tmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, tz = "GMT")
+```
 
-![Fig2-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
+8- Visualization of the downscaled forecast skill
+
+![Fig5-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
 
 
