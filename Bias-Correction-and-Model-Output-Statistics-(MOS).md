@@ -95,7 +95,7 @@ First of all, we must to install or load the downscaleR R-package:
 >install.packages("devtools")
 >library(devtools)
 # Installing the downscaleR R-package
->devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR"))
+>devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR@stable"))
 >library(downscaleR)
 ```
 In this example we will use the observations and simulations [included by default](https://github.com/SantanderMetGroup/downscaleR/tree/stable/inst/datasets) in the downscaleR R-package: the [GCOS Surface Network - GSN](http://gosic.org/content/gcos-surface-network-gsn-program-overview) over the Iberian Peninsula and a subset created for this R-package of the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html).
@@ -220,7 +220,7 @@ The objective of this practice is to work with and to analyze the different bias
 Note that in this case we will use the datasets included in the ECOMS-UDG data server and then we must to load/install the library **ecomsUDG.Raccess** and to be logged using the username and password of the [​Thredds Administration Panel (TAP)](http://meteo.unican.es/tap/login):
 
 ```rout
->devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR","SantanderMetGroup/ecomsUDG.Raccess@stable"))
+>devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR@stable","SantanderMetGroup/ecomsUDG.Raccess@stable"))
 >library(downscaleR)
 >library(ecomsUDG.Raccess)
 >loginECOMS_UDG("username", "password")
@@ -230,8 +230,9 @@ Note that in this case we will use the datasets included in the ECOMS-UDG data s
 
 * Target variable: Mean surface daily temperature (tmean)
 * Observations: [WATCH-Forcing-Data-ERA-Interim (WFDEI)](http://www.eu-watch.org/data_availability)
-* Globel Circulation Model: [Global Forecast System (GFS)](http://www.ncdc.noaa.gov/data-access/model-data/model-datasets/global-forcast-system-gfs).
+* Globel Circulation Model: [The NCEP Climate Forecast System Version 2 (CFSv2)](http://cfs.ncep.noaa.gov/).
 * Target season: Boreal winter (DJF)
+* Lead Month: 3 months, which corresponds with the initialization of September.
 * Calibration (training) period: 1991-2000
 * Test period: 2001-2010
 * Bias Correction methods: All the methods applicable for mean temperature (unbiasing, qq-map, ISI-MIP, etc.)
@@ -252,6 +253,8 @@ library(fields) # e.g: using the fields library
 >image.plot(obs$xyCoords$x,obs$xyCoords$y,obsStd, asp = 1, main = "Standard Deviation")
 >world(add = TRUE)
 ```
+![Fig6:observations](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/obs_properties.png)
+
 **2** Load the seasonal forecast from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore the returned objects and estimate the bias of the forecast in the control period.
 
 ```rout
@@ -267,6 +270,8 @@ prdMean <- t(apply(prd$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
 image.plot(obs$xyCoords$x,obs$xyCoords$y,prdMean-obsMean, asp = 1, main = "Bias")
 world(add = TRUE)
 ```
+![Fig7:prdBias](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/control_period_bias.png)
+
 **3** Load the seasonal forecast from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and an unobserved/test period. Is there any difference between the control and the test periods?
 
 ```rout
@@ -290,6 +295,8 @@ world(add = TRUE)
 >image.plot(prd$xyCoords$x,prd$xyCoords$y,simStd-prdStd, asp = 1, main = "Delta")
 >world(add = TRUE)
 ```
+![Fig8:obsVSprd](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/control_period_comparison.png)
+
 **4** Apply the bias correction techniques and compare the different results.
 
 ```rout
@@ -308,7 +315,12 @@ world(add = TRUE)
 >simMean <- t(apply(sim3$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
 >image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "ISI-MIP")
 >world(add = TRUE)
-# We compare the results in terms of the mean and variability differences
+```
+![Fig9:bcClim](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/BC_comparison_climatologies.png)
+
+We compare the results in terms of the mean and variability differences
+
+```rout
 >simMean <- t(apply(sim$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
 >simStd <- t(apply(sim$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
 >par(mfrow = c(2,4))
@@ -335,6 +347,9 @@ world(add = TRUE)
 >image.plot(prd$xyCoords$x,prd$xyCoords$y,sim1Std/simStd, asp = 1, main = "ISI-MIP")
 >world(add = TRUE)
 ```
+
+![Fig10:bcComp](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/BC_comparison_sim.png)
+
 In order to show the spread of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function polygon
 
 ```rout
@@ -350,6 +365,9 @@ In order to show the spread of the ensemble of bias correction methodologies we 
 >polygon(x = c(dates, rev(dates)), y = c(apply(spatialMean, MARGIN = 1, FUN = min, na.rm = TRUE), >rev(apply(spatialMean, MARGIN = 1, FUN = max, na.rm = TRUE))), border = "transparent", col = rgb(0,0,1,.4))
 >lines(dates, spatialMeanSim, col = "red")
 ```
+
+![Fig11:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/BC_spread.png)
+
 **5** Extend the previous analysis to the multi-member case.
 <!---
 ![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
