@@ -214,7 +214,7 @@ The goal of this practice is to apply and analyze the bias correction techniques
 
 **Aim of the practice:** The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
 
-** Data needed and methods:**
+**Data needed and methods:**
 
 * Target variable: Mean surface daily temperature (tmean)
 * Observations: [WATCH-Forcing-Data-ERA-Interim (WFDEI)](http://www.eu-watch.org/data_availability)
