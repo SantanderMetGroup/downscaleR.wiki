@@ -369,6 +369,63 @@ In order to show the spread of the spatial mean of the ensemble of bias correcti
 ![Fig11:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/BC_spread.png)
 
 **5** Extend the previous analysis to the multi-member case.
+
+```rout
+# We can consider a multi-member forecast: loading the test/control period
+>prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:9, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
+# Function plotMeanField let us to draw all the members in a same figure:
+>plotMeanField(prd, multi.member = TRUE)
+```
+![Fig12:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_train.png)
+
+The multi-member approach let us to analyze the skill of the raw forecast and compare it with the skill obtained when the bias correction is applied. To this aim we can use the tercilePlot function:
+```rout
+# In the case of the temperature these are the methods available:
+>prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
+>prd2 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
+>prd3 <- isimip(obs, prd, prd)# isimip
+# This is a plot that performs the mean of all stations
+>tercilePlot(prd, obs = obs)# Raw skill
+```
+![Fig13:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_raw.png)
+```rout
+>tercilePlot(prd1, obs = obs)
+```
+![Fig14:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_bc_unbiasing.png)
+```rout
+>tercilePlot(prd2, obs = obs)
+```
+![Fig15:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_bc_qqmap.png)
+```rout
+>tercilePlot(prd3, obs = obs)
+```
+![Fig16:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_bc_isimip.png)
+
+We apply the correction in the test period and plot the different members:
+
+```rout
+# Loading an unobserved periods of the simulation:
+sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:9, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
+plotMeanField(sim, multi.member = TRUE)
+```
+![Fig17:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_test.png)
+```rout
+# In the case of the temperature these are the methods available:
+sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
+plotMeanField(sim1, multi.member = TRUE)
+```
+![Fig18:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_bc_unbiasing.png)
+```rout
+sim2 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
+plotMeanField(sim2, multi.member = TRUE)
+```
+![Fig19:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_bc_qqmap.png)
+```rout
+sim3 <- isimip(obs, prd, sim)# isimip
+plotMeanField(sim3, multi.member = TRUE)
+```
+![Fig20:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_bc_isimip.png)
+
 <!---
 ![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
 ![Fig3:climatologies](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_clim.png)
