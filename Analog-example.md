@@ -57,7 +57,7 @@ In particular, we see that the Navacerrada station is the fourth in the dataset 
 
 ### 3.2. Loading calibration data (predictors)
 
-The set of predictors (_a.k.a._ atmospheric pattern) **P5** is next loaded for the training period. A single variable for a specific spatiotemporal domain is what we term a _field_ in `downscaleR` terminology. In this case, for the same spatio-temporal domain we are loading two different variables, that can be merged together forming a _multifield_. A multifield can be loaded from a given dataset using the `loadMultiField` function, that takes care of regridding to ensure the spatial matching of the different input fields. (NOTE: it is also possible to load the different fields sepparately and then join them using the multifield constructor `makeMultiField`; type `help("makeMultiField")` for details and examples).
+The set of predictors (_a.k.a._ atmospheric pattern) **P5** is next loaded for the training period. A single variable for a specific spatiotemporal domain is what we term a _field_ in `downscaleR` terminology. In this case, for the same spatio-temporal domain we are loading two different variables, that can be merged together forming a _multifield_. A multifield can be loaded from a given dataset using the [loadMultiField](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#loading-multifields) function, that takes care of regridding to ensure the spatial matching of the different input fields. (NOTE: it is also possible to load the different fields sepparately and then join them using the multifield constructor [makeMultiField](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#creating-a-multifield-from-existing-fields).
 
 This is the path to the built-in NCEP dataset:
 
@@ -284,7 +284,7 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 6- Perform the downscaling.
 
 ```rout
-an <- analogs(obs = obs, pred = pred.pca, sim = mf.test, n.neigh = 15, sel.fun = "random")
+> an <- analogs(obs = obs, pred = pred.pca, sim = mf.test, n.neigh = 15, sel.fun = "random")
 ```
 
 7- Load validation data.
