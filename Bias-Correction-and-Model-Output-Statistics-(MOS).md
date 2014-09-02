@@ -350,7 +350,7 @@ We compare the results in terms of the mean and variability differences
 
 ![Fig10:bcComp](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/BC_comparison_sim.png)
 
-In order to show the spread of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function polygon
+In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function polygon, including the multi-method mean (black line) and the direct output (red line).
 
 ```rout
 >spatialMeanSim <- apply(sim$Data, MARGIN = 1, FUN = mean, na.rm = TRUE)
