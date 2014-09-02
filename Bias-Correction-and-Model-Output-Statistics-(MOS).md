@@ -87,6 +87,7 @@ The example will be done on the Navacerrada weather station, close to Madrid - S
 * Bias Correction methods: All the methods applicable for mean temperature (unbiasing, qq-map, ISI-MIP, etc.)
 
 **Demo**
+
 First of all, we must to install or load the downscaleR R-package:
 
 ```rout
@@ -212,7 +213,18 @@ The goal of this practice is to apply and analyze the bias correction techniques
 * Apply the bias correction techniques and analyze their effect on the direct output of the model in terms of the differences between both, raw and calibrated, forecast and/or the spread of the predictions.
 * Visualization of the bias corrected forecast skill and basic assessment of the quality of the predictions
 
-**Aim of the practice:** The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
+**Aim of the practice:** 
+
+The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
+
+Note that in this case we will use the datasets included in the ECOMS-UDG data server and then we must to load/install the library **ecomsUDG.Raccess** and to be logged in the TAP:
+
+```rout
+devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR","SantanderMetGroup/ecomsUDG.Raccess@stable"))
+library(downscaleR)
+library(ecomsUDG.Raccess)
+loginECOMS_UDG("username", "password")
+```
 
 **Data needed and methods:**
 
