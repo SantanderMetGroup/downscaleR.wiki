@@ -80,7 +80,10 @@ List of 4
   .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
 ```
 
-> system("cat /home/juaco/temp/ncml_test.ncml")
+This is how this NcML looks. Note that the paths to the files may change depending on the computer.
+
+```rout
+> system("cat /home/user/temp/ncml_test.ncml")
 <?xml version="1.0" encoding="UTF-8"?>
 <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
 	<aggregation type="union">
@@ -92,3 +95,4 @@ List of 4
 	<netcdf location="/home/juaco/R/i686-pc-linux-gnu-library/3.1/downscaleR/datasets/reanalysis/Iberia_NCEP/NCEP_Z.nc" ncoords="18262"/>
 	</aggregation>
 </netcdf>
+```
