@@ -217,13 +217,13 @@ The goal of this practice is to apply and analyze the bias correction techniques
 
 The objective of this practice is to work with and to analyze the different bias correction techniques included in the loadECOMS and downscaleR packages. To this aim, we will use the functions, observations and forecast used in previous demonstration and practices.
 
-Note that in this case we will use the datasets included in the ECOMS-UDG data server and then we must to load/install the library **ecomsUDG.Raccess** and to be logged in the TAP:
+Note that in this case we will use the datasets included in the ECOMS-UDG data server and then we must to load/install the library **ecomsUDG.Raccess** and to be logged using the username and password of the [​Thredds Administration Panel (TAP)](http://meteo.unican.es/tap/login):
 
 ```rout
-devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR","SantanderMetGroup/ecomsUDG.Raccess@stable"))
-library(downscaleR)
-library(ecomsUDG.Raccess)
-loginECOMS_UDG("username", "password")
+>devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR","SantanderMetGroup/ecomsUDG.Raccess@stable"))
+>library(downscaleR)
+>library(ecomsUDG.Raccess)
+>loginECOMS_UDG("username", "password")
 ```
 
 **Data needed and methods:**
@@ -238,99 +238,124 @@ loginECOMS_UDG("username", "password")
 
 **Practice Steps:**
 
-**1** Loading the observational dataset and plot the annual time series for both stations. In this case we will use as observations the WFDEI, which is a predefined dataset of the  [ECOMS User Data Gateway (UDG) Data Server](https://meteo.unican.es/trac/wiki/EcomsUdg/DataServer/Datasets). Load the grid points within the domain of analysis for the calibration period and the target season using the appropriate arguments of the loadECOMS function. Explore the structure of the object returned and retrieve some key information like the station names and their codes, their altitude... Also,
+**1** Loading the observational dataset and use some graphics to make a first preliminary analisys of the observations. In this case we will use as observations the WFDEI, which is a predefined dataset of the  [ECOMS User Data Gateway (UDG) Data Server](https://meteo.unican.es/trac/wiki/EcomsUdg/DataServer/Datasets). Load the grid points within the domain of analysis for the calibration period and the target season using the appropriate arguments of the loadECOMS function.
 
 ```rout
+# For some graphics it could be useful the library fields
+library(fields) # e.g: using the fields library
 # Loading the observations
 > obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
-# Loading the control and unobserved periods of the simulation:
-> prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
-> sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
-# We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
-> obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
+# Maps: Mean and standard deviation of the observations
+>par(mfrow = c(1,2))
+>plotMeanField(obs, multi.member = FALSE)
+>obsStd <- t(apply(obs$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(obs$xyCoords$x,obs$xyCoords$y,obsStd, asp = 1, main = "Standard Deviation")
+>world(add = TRUE)
 ```
+**2** Load the seasonal forecast from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore the returned objects and estimate the bias of the forecast in the control period.
 
-**2** Choose a location and analyze the effect of the different bias correction techniques.
+```rout
+# Loading the seasonal forecast
+prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
+# REMEMBER: We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
+obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
+par(mfrow = c(1,3))
+plotMeanField(obs, multi.member = FALSE)
+plotMeanField(prd, multi.member = FALSE)
+obsMean <- t(apply(obs$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+prdMean <- t(apply(prd$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+image.plot(obs$xyCoords$x,obs$xyCoords$y,prdMean-obsMean, asp = 1, main = "Bias")
+world(add = TRUE)
+```
+**3** Load the seasonal forecast from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and an unobserved/test period. Is there any difference between the control and the test periods?
+
+```rout
+# Loading an unobserved periods of the simulation:
+>sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
+>simMean <- t(apply(sim$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>prdMean <- t(apply(prd$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>simStd <- t(apply(sim$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>prdStd <- t(apply(prd$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>par(mfrow = c(2,3))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,prdMean, asp = 1, main = "Climatology")
+>world(add = TRUE)
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "Climatology")
+>world(add = TRUE)
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Delta")
+>world(add = TRUE)
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,prdStd, asp = 1, main = "Climatology")
+>world(add = TRUE)
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simStd, asp = 1, main = "Climatology")
+>world(add = TRUE)
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simStd-prdStd, asp = 1, main = "Delta")
+>world(add = TRUE)
+```
+**4** Apply the bias correction techniques and compare the different results.
 
 ```rout
 # In the case of the temperature these are the methods available:
-> prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
-> prd2 <- biasCorrection (obs, prd, prd, method = "delta")# delta
-> prd3 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
-> prd4 <- isimip(obs, prd, prd)# isimip
-# Now we consider the time series of the neares point to Madrid-Spain (-3.7E 40.4N)
-> lonMadrid <- 40.4
-> latMadrid <- -3.7
-> colMadrid <- which((obs$xyCoords$x-lonMadrid)^2 == min((obs$xyCoords$x-lonMadrid)^2, na.rm = TRUE)) 
-> rowMadrid <- which((obs$xyCoords$y-latMadrid)^2 == min((obs$xyCoords$y-latMadrid)^2, na.rm = TRUE)) 
-# and we compare the observation (black line) with the uncorrected (red line) and adjusted (blue line) series. 
-#  scatter-plots
-> par(mfrow = c(2,2))
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd1$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd2$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd3$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
-> qqplot(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), plot.it = TRUE, xlab = "Observations", ylab = "Prediction", col = "red")
-> points(sort(obs$Data[,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), sort(prd4$Data[1,,rowMadrid,colMadrid], decreasing = FALSE, na.last = NA), type = "p", col = "blue", asp = 1)
+>sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
+>sim2 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
+>sim3 <- isimip(obs, prd, sim)# isimip
+>par(mfrow = c(2,2))
+>plotMeanField(sim, multi.member = FALSE)
+>simMean <- t(apply(sim1$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "Unbiasing")
+>world(add = TRUE)
+>simMean <- t(apply(sim2$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "QQ-Mapping")
+>world(add = TRUE)
+>simMean <- t(apply(sim3$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "ISI-MIP")
+>world(add = TRUE)
+# We compare the results in terms of the mean and variability differences
+>simMean <- t(apply(sim$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>simStd <- t(apply(sim$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>par(mfrow = c(2,4))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "Climatology")
+>world(add = TRUE)
+>sim1Mean <- t(apply(sim1$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,sim1Mean-simMean, asp = 1, main = "Unbiasing")
+>world(add = TRUE)
+>sim1Mean <- t(apply(sim2$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,sim1Mean-simMean, asp = 1, main = "QQ-Mapping")
+>world(add = TRUE)
+>sim1Mean <- t(apply(sim3$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,sim1Mean-simMean, asp = 1, main = "ISI-MIP")
+>world(add = TRUE)
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,simStd, asp = 1, main = "Standard Deviation")
+>world(add = TRUE)
+>sim1Std <- t(apply(sim1$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,sim1Std/simStd, asp = 1, main = "Unbiasing")
+>world(add = TRUE)
+>sim1Std <- t(apply(sim2$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,sim1Std/simStd, asp = 1, main = "QQ-Mapping")
+>world(add = TRUE)
+>sim1Std <- t(apply(sim3$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(prd$xyCoords$x,prd$xyCoords$y,sim1Std/simStd, asp = 1, main = "ISI-MIP")
+>world(add = TRUE)
 ```
-![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
+In order to show the spread of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function polygon
 
+```rout
+>spatialMeanSim <- apply(sim$Data, MARGIN = 1, FUN = mean, na.rm = TRUE)
+>spatialMean <- matrix(data = NA, ncol = 3, nrow = length(spatialMeanSim))
+>spatialMean[,1] <- apply(sim1$Data, MARGIN = 1, FUN = mean, na.rm = TRUE)
+>spatialMean[,2] <- apply(sim2$Data, MARGIN = 1, FUN = mean, na.rm = TRUE)
+>spatialMean[,3] <- apply(sim3$Data, MARGIN = 1, FUN = mean, na.rm = TRUE)
+>ens.mean <- rowMeans(spatialMean)
+>dates <- as.POSIXlt(sim$Dates$start, tz="GMT")
+>par(mfrow = c(1,1))
+>plot(dates, ens.mean, ylim = range(spatialMean), ty = 'l', ylab = "Spatial Mean", xlab = "time")
+>polygon(x = c(dates, rev(dates)), y = c(apply(spatialMean, MARGIN = 1, FUN = min, na.rm = TRUE), >rev(apply(spatialMean, MARGIN = 1, FUN = max, na.rm = TRUE))), border = "transparent", col = rgb(0,0,1,.4))
+>lines(dates, spatialMeanSim, col = "red")
+```
+**5** Extend the previous analysis to the multi-member case.
 <!---
--->
-
-**3** Applying the different techniques to adjust the forecast in an unobserved period
-
-```rout
-# We apply in unknown conditions:
-> sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:2, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
-> sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
-> sim2 <- biasCorrection (obs, prd, sim, method = "delta")# delta
-> sim3 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
-> sim4 <- isimip(obs, prd, sim)# isimip
-```
-
-**4** Compare both corrected and uncorrected forecast with different plots (maps, scatter-plots, etc.).
-
-```rout
-# Maps: Climatologies
-> par(mfrow = c(3,2))
-> plotMeanField(obs, multi.member = FALSE)
-> plotMeanField(sim, multi.member = FALSE)
-> plotMeanField(sim1, multi.member = FALSE)
-> plotMeanField(sim2, multi.member = FALSE)
-> plotMeanField(sim3, multi.member = FALSE)
-> plotMeanField(sim4, multi.member = FALSE)
-```
+![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
 ![Fig3:climatologies](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_clim.png)
-
-```rout
-> library(fields) # e.g: using the fields library
-# Maps: Delta signal for the first member
-> obsMean <- t(apply(obs$Data, FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> prdMean <- t(apply(prd$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> simMean <- t(apply(sim$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> par(mfrow = c(3,2))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean, asp = 1, main = "Climatology")
-> world(add = TRUE)
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Delta")
-> world(add = TRUE)
-> simMean <- t(apply(sim1$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Unbiasing")
-> world(add = TRUE)
-> simMean <- t(apply(sim2$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "Delta Method")
-> world(add = TRUE)
-> simMean <- t(apply(sim3$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "QQ-Map")
-> world(add = TRUE)
-> simMean <- t(apply(sim4$Data[1,,,], FUN = mean, MARGIN = c(2,3), na.rm = TRUE))
-> image.plot(prd$xyCoords$x,prd$xyCoords$y,simMean-prdMean, asp = 1, main = "ISI-MIP")
-> world(add = TRUE)
-```
 ![Fig4:deltas](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_delta.png)
-
 **5** Analyze the differences between the uncorrected and adjusted forecast considering several members. What is the effect of the bias correction in the spread of the multi-member forecast?
+-->
 
 **Key points:** Identify the effect of the different bias correction techniques and point out their main advantages and shortcomings.
