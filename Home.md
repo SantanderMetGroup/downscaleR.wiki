@@ -18,6 +18,7 @@
 
 ***
 
+![](http://www.meteo.unican.es/files/logos/logo_specs.png)
 ### [SPECS HANDS-ON TRAINING SCHOOL](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) (10-12 Sep)
 
 
