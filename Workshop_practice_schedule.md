@@ -1,4 +1,8 @@
-# Demo and Practice schedule
+![](http://www.meteo.unican.es/files/logos/logo_specs.png) 
+### SPECS Seasonal forecasting and downscaling hands-on training workshop
+(Santander, Spain, 8-12 Sep 2014)
+
+# Demos and Practices schedule
 
 This is the schedule of the demos and practices to be held during the workshop. The R packages used for each practice are indicated in boldface in parenthesis.
 
