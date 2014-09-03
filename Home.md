@@ -9,17 +9,18 @@
 1. Weather station data
  * [Stations Data Format](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
  * [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
-
 2. Model Data (reanalysis and seasonal forecasts) and other gridded datasets
  * [Accessing and loading model data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
- * [Extension for seasonal forecast (dealing with lead month and members)](http://meteo.unican.es/ecoms-udg/RPackage)
-
+ * Extension for seasonal forecast data (dealing with lead month and members): The workhorse for loading seasonal forecast data is the `loadECOMS` function from the [ecomsUDG.Raccess package](http://meteo.unican.es/ecoms-udg/RPackage). Please refer to the [ECOMS-UDG wiki](https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples) for worked examples.
 3. Examples
  * Model calibration (bias correction and related techniques, e.g. quantile-quantile mapping...)
  * [_Perfect prog_ downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Analog-example#demo-downscaling-of-minimum-daily-winter-temperature-for-a-gsn-station-near-madrid-spain)
 
-<!---
+***
 
+
+
+<!---
 * [Validation of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Validation) (DOLO?)
 * Basic prostprocess: dealing with bias/drift (Jose)
 * Statistical downscaling methods
