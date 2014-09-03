@@ -7,14 +7,14 @@
 **downscaleR** provides a framework for climate data access and handling. These are the main characteristics of the downcaleR's climate data format:
 
 1. Weather station data
- * [Standard ASCII Stations Data Format](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
- * [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
+ 1. [Standard ASCII Stations Data Format](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
+ 2. [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
 2. Model Data (reanalysis and seasonal forecasts) and other gridded datasets
- * [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
- * Extension for seasonal forecast data (dealing with lead month and members): The workhorse for loading seasonal forecast data is the `loadECOMS` function from the [ecomsUDG.Raccess](http://meteo.unican.es/ecoms-udg/RPackage) package. Please refer to the [ECOMS-UDG wiki](https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples) for worked examples.
+ 1. [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
+ 2. Extension for seasonal forecast data (dealing with lead month and members): The workhorse for loading seasonal forecast data is the `loadECOMS` function from the [ecomsUDG.Raccess](http://meteo.unican.es/ecoms-udg/RPackage) package. Please refer to the [ECOMS-UDG wiki](https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples) for worked examples.
 3. Examples
- * [Model calibration](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS)#bias-correction) (bias correction and related techniques, e.g. quantile-quantile mapping...)
- * [_Perfect prog_ downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Analog-example#demo-downscaling-of-minimum-daily-winter-temperature-for-a-gsn-station-near-madrid-spain)
+ 1. [Model calibration](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS)#bias-correction) (bias correction and related techniques, e.g. quantile-quantile mapping...)
+ 2. [_Perfect prog_ downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Analog-example#demo-downscaling-of-minimum-daily-winter-temperature-for-a-gsn-station-near-madrid-spain)
 
 ***
 
