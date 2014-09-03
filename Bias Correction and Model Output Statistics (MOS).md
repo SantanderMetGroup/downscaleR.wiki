@@ -30,7 +30,7 @@ This method consists on scaling the simulation by the quotient of the mean obser
 # We estimate the unbiased simulation: Scaling
 > sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1)
 ```
-* **qqmap**
+* **Quantile-Quantile Mapping (qqmap)**
 This is a very extended bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantiles. This is equivalent to f=g=1 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable.
 
 ```rout
@@ -188,7 +188,6 @@ Finally, once we know how the bias correction method work, we could apply them t
 >plot(sim$Data[,row1,col1], type = "l", col = "black")
 >points(sim3$Data[,row1,col1],  col = "blue")
 ```
-
 ![Fig4:timeSeriesTest](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/sim_time_series.png)
 
 ```rout
@@ -243,9 +242,9 @@ Note that in this case we will use the datasets included in the ECOMS-UDG data s
 
 ```rout
 # For some graphics it could be useful the library fields
-library(fields) # e.g: using the fields library
+>library(fields) # e.g: using the fields library
 # Loading the observations
-> obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
+>obs <- loadECOMS(dataset = "WFDEI", var = "tas", lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000)
 # Maps: Mean and standard deviation of the observations
 >par(mfrow = c(1,2))
 >plotMeanField(obs, multi.member = FALSE)
@@ -259,16 +258,16 @@ library(fields) # e.g: using the fields library
 
 ```rout
 # Loading the seasonal forecast
-prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
+>prd <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 1991:2000, leadMonth = 3, time = "DD")
 # REMEMBER: We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
-obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
-par(mfrow = c(1,3))
-plotMeanField(obs, multi.member = FALSE)
-plotMeanField(prd, multi.member = FALSE)
-obsMean <- t(apply(obs$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
-prdMean <- t(apply(prd$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
-image.plot(obs$xyCoords$x,obs$xyCoords$y,prdMean-obsMean, asp = 1, main = "Bias")
-world(add = TRUE)
+>obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
+>par(mfrow = c(1,3))
+>plotMeanField(obs, multi.member = FALSE)
+>plotMeanField(prd, multi.member = FALSE)
+>obsMean <- t(apply(obs$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>prdMean <- t(apply(prd$Data, FUN = sd, MARGIN = c(2,3), na.rm = TRUE))
+>image.plot(obs$xyCoords$x,obs$xyCoords$y,prdMean-obsMean, asp = 1, main = "Bias")
+>world(add = TRUE)
 ```
 ![Fig7:prdBias](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/control_period_bias.png)
 
@@ -407,34 +406,27 @@ We apply the correction in the test period and plot the different members:
 
 ```rout
 # Loading an unobserved periods of the simulation:
-sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:9, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
-plotMeanField(sim, multi.member = TRUE)
+>sim <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1:9, lonLim = c(-15,35), latLim = c(32, 75), season = c(12,1,2), years = 2001:2010, leadMonth = 3, time = "DD")
+>plotMeanField(sim, multi.member = TRUE)
 ```
 ![Fig17:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_test.png)
 ```rout
 # In the case of the temperature these are the methods available:
-sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
-plotMeanField(sim1, multi.member = TRUE)
+>sim1 <- biasCorrection (obs, prd, sim, method = "unbiasing")# bias
+>plotMeanField(sim1, multi.member = TRUE)
 ```
 ![Fig18:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_bc_unbiasing.png)
 <!---
 ```rout
-sim2 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
-plotMeanField(sim2, multi.member = TRUE)
+>sim2 <- biasCorrection (obs, prd, sim, method = "qqmap")# qq-mapping
+>plotMeanField(sim2, multi.member = TRUE)
 ```
 ![Fig19:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_bc_qqmap.png)
 ```rout
-sim3 <- isimip(obs, prd, sim)# isimip
-plotMeanField(sim3, multi.member = TRUE)
+>sim3 <- isimip(obs, prd, sim)# isimip
+>plotMeanField(sim3, multi.member = TRUE)
 ```
 ![Fig20:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_bc_isimip.png)
--->
-
-<!---
-![Fig2:qqplots](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/qqplots.png)
-![Fig3:climatologies](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_clim.png)
-![Fig4:deltas](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/maps_delta.png)
-**5** Analyze the differences between the uncorrected and adjusted forecast considering several members. What is the effect of the bias correction in the spread of the multi-member forecast?
 -->
 
 **Key points:** Identify the effect of the different bias correction techniques and point out their main advantages and shortcomings.
