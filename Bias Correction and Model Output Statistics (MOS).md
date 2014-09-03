@@ -80,7 +80,7 @@ The example will be done on the Navacerrada weather station, close to Madrid - S
 
 * Target variable: Mean surface daily temperature (tmean)
 * Observations: GSN station data in Navacerrada (Madrid - Spain)
-* Globel Circulation Model: Nearest point to Navacerrada of the NCEP/NCAR Reanalysis 1.
+* Globel Circulation Model: Nearest point to Navacerrada from the NCEP/NCAR Reanalysis 1.
 * Target season: Boreal winter (DJF)
 * Calibration (training) period: 1991-2000
 * Test period: 2001-2010
