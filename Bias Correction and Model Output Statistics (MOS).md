@@ -9,7 +9,7 @@ All the bias correction methods implemented in downscaleR are included in the fu
 The methods available are qqmap, delta, unbiasing, scaling, Piani (precipitation) and ISI-MIP. Dealing with precipitation, a frequency adaptation is implemented to alleviate the problem that arise when the dry day frequency in the raw model output is larger than in the observations, which would lead to a strong positive bias after the correction when using q-q map ([Wilcke et al. 2013](http://link.springer.com/article/10.1007%2Fs10584-013-0845-x)). More often the model overestimates the light precipitation frequency (drizzling-effect), which is caught by the q-q map automatically.
 
 * **Delta**
-This is the simplest bias correction method, which consist on adding to the observations the mean change signal (delta method). According to  [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1) this would be the case g=1 and f=0. This method is applicable to any kind of variable but it is preferable to not apply it to bounded variables (e.g. precipitation, wind speed, etc.) because could be obtained values out of range.
+This is the simplest bias correction method, which consist on adding to the observations the mean change signal (delta method). According to  [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1) this would be the case g=1 and f=0. This method is applicable to any kind of variable but it is preferable to not apply it to bounded variables (e.g. precipitation, wind speed, etc.) because values out of range could be obtained.
 
 ```rout
 # We estimate the unbiased simulation: Delta Method
