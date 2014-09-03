@@ -1,4 +1,4 @@
-* [The **downscaleR** wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
+* [**downscaleR**'s wiki Home](https://github.com/SantanderMetGroup/downscaleR/wiki)
 
 ***
 
