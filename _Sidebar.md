@@ -1,0 +1,1 @@
+1. [WORKSHOP PRACTICES](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule)
