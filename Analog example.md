@@ -425,5 +425,5 @@ world(add = TRUE)
 ```
 -->
 
-![Fig10-p:biasmap](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/bias_map.png)
+![Fig10-p:biasmap](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/bias_map2.png)
 
