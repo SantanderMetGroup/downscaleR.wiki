@@ -23,10 +23,10 @@ With the `downscaleR` installation, there is a built-in netCDF dataset that serv
 ```R
 require(downscaleR)
 dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/")
+list.files(dir, pattern = "\\.nc$")
 ```
 this return:
 ```rout
-list.files(dir, pattern = "\\.nc$")
 [1] "NCEP_2T.nc"  "NCEP_pr.nc"  "NCEP_Q.nc"   "NCEP_SLP.nc" "NCEP_T.nc"   "NCEP_Z.nc"  
 ```
 It contains 6 netCDF files. In order to aggregate them to form a unique dataset, we can just type:
