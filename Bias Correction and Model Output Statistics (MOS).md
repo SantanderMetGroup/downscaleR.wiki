@@ -90,45 +90,45 @@ The example will be done on the Navacerrada weather station, close to Madrid - S
 
 First of all, we must to install or load the downscaleR R-package:
 
-```rout
+```R
 # If we have not installed the "devtools" library we should do it:
->install.packages("devtools")
->library(devtools)
+install.packages("devtools")
+library(devtools)
 # Installing the downscaleR R-package
->devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR@stable"))
->library(downscaleR)
+devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR@stable"))
+library(downscaleR)
 ```
 In this example we will use the observations and simulations [included by default](https://github.com/SantanderMetGroup/downscaleR/tree/stable/inst/datasets) in the downscaleR R-package: the [GCOS Surface Network - GSN](http://gosic.org/content/gcos-surface-network-gsn-program-overview) over the Iberian Peninsula and a subset created for this R-package of the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html).
 
-```rout
+```R
 # Where is the dataset GSN located?
->gsn.data.dir <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
+gsn.data.dir <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
 # What variables includes this dataset?
 # stationInfo provides a quick overview of the dataset:
->stationInfo(gsn.data.dir)
+stationInfo(gsn.data.dir)
 ```
 ![Fig1:gsnStations](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_bias_correction/GSN_map.png)
 
 We use only one station of the dataset. We could choose it by name, location or identifier, but we should use the station Id as input in the loadStationData function. In our case we have chosen the Navacerrada station (_stationID = "SP000008215"_) located near Madrid.
 
-```rout
->obs <- loadStationData(dataset = gsn.data.dir, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
+```R
+obs <- loadStationData(dataset = gsn.data.dir, file.format = "ascii", var="tmean", stationID = "SP000008215", season=c(12,1,2), years = 1991:2000)
 ```
 To apply the bias correction methods we should have the same variable in the observational and the model datasets. Then, if we want to calibrate the mean temperature (_tmean_) we look for the corresponding variable in the model, 2T in our case. The downscaleR vocabulary and the inventory of the NCEP/NCAR reanalysis could help us to identify the proper variable.
 
-```rout
->data(vocabulary)
->print(vocabulary) 
->ncep.data.dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
->ncep.inv <- dataInventory(ncep.data.dir)
->str(ncep.inv)
+```R
+data(vocabulary)
+print(vocabulary) 
+ncep.data.dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/Iberia_NCEP.ncml")
+ncep.inv <- dataInventory(ncep.data.dir)
+str(ncep.inv)
 # We look for the nearest point of the model to the station chosen:
->col <- which((ncep.inv$T$Dimensions$lon$Values-obs$xyCoords[1])^2 == min((ncep.inv$T$Dimensions$lon$Values-obs$xyCoords[1])^2, na.rm = TRUE)) 
->row <- which((ncep.inv$T$Dimensions$lat$Values-obs$xyCoords[2])^2 == min((ncep.inv$T$Dimensions$lat$Values-obs$xyCoords[2])^2, na.rm = TRUE)) 
+col <- which((ncep.inv$T$Dimensions$lon$Values-obs$xyCoords[1])^2 == min((ncep.inv$T$Dimensions$lon$Values-obs$xyCoords[1])^2, na.rm = TRUE)) 
+row <- which((ncep.inv$T$Dimensions$lat$Values-obs$xyCoords[2])^2 == min((ncep.inv$T$Dimensions$lat$Values-obs$xyCoords[2])^2, na.rm = TRUE)) 
 # We load the data in the control period to adjust the method:
->prd <- loadGridData(dataset = ncep.data.dir, var = "tas", lonLim = c(ncep.inv$T$Dimensions$lon$Values[col]-2.5,ncep.inv$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.inv$T$Dimensions$lat$Values[row]-2.5,ncep.inv$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 1991:2000)
+prd <- loadGridData(dataset = ncep.data.dir, var = "tas", lonLim = c(ncep.inv$T$Dimensions$lon$Values[col]-2.5,ncep.inv$T$Dimensions$lon$Values[col]+2.5), latLim= c(ncep.inv$T$Dimensions$lat$Values[row]-2.5,ncep.inv$T$Dimensions$lat$Values[row]+2.5), season=c(12,1,2), years = 1991:2000)
 # We should interpolate the observations to the grid of model: we use the method "nearest" and the getGrid function to ensure spatial consistency:
->obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
+obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
 Once both the observations and model data are loaded and defined in the same locations, we can apply the bias correction methodologies available in downscaleR. To analyze properly the effect of the different methods we apply them to adjust the same _prd_ object used as control simulation.
 
