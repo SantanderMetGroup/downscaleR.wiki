@@ -24,14 +24,17 @@ With the `downscaleR` installation, there is a built-in netCDF dataset that serv
 require(downscaleR)
 dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/")
 ```
+this return:
 ```rout
 list.files(dir, pattern = "\\.nc$")
 [1] "NCEP_2T.nc"  "NCEP_pr.nc"  "NCEP_Q.nc"   "NCEP_SLP.nc" "NCEP_T.nc"   "NCEP_Z.nc"  
 ```
 It contains 6 netCDF files. In order to aggregate them to form a unique dataset, we can just type:
 
-```rout
+```R
 makeAggregatedDataset(source.dir = dir, ncml.file = "/home/user/temp/ncml_test.ncml", verbose = TRUE)
+```
+```rout
 [2014-09-02 14:27:09] Creating dataset from 6 files
 [2014-09-02 14:27:10] Scanning file 1 out of 6
 [2014-09-02 14:27:10] Scanning file 2 out of 6
@@ -45,8 +48,10 @@ Use 'dataInventory' to obtain a description of the dataset
 
 The new dataset has been created in the destination indicated in the `ncml.file` argument. Now, it is possible to make an inventory or load any or all the variables, as indicated in the section [Accessing Gridded Datasets](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets). For instance:
 
-```rout
+```R
 di <- dataInventory(dataset = "/home/user/temp/ncml_test.ncml")
+```
+```rout
 [2014-09-02 14:28:56] Doing inventory ...
 [2014-09-02 14:28:56] Retrieving info for '2T' (5 vars remaining)
 [2014-09-02 14:28:56] Retrieving info for 'pr' (4 vars remaining)
