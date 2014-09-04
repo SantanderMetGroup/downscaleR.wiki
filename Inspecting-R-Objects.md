@@ -15,7 +15,7 @@ Learn the basics of operating with S4 objects created by commonly used R package
 
 In this practice, we will use an example forecast of daily mean surface temperature for July 2006 considering the first member of the CFSv2 hindcast. This data can be adquired inside a R session by requesting it to the ECOMS-UDG portal:
 
-```
+```R
 require(ecomsUDG.Raccess)
 loginECOMS_UDG('myusername', 'mypassword')
 ref <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1, lonLim = c(-10,-1), latLim = c(36,40), season = 7, years = 2006, leadMonth = 0, time = "DD")
@@ -23,7 +23,7 @@ ref <- loadECOMS(dataset = "CFSv2_seasonal_16", var = "tas", members = 1, lonLim
 
 When the command has finished downloading all the data, we can plot the mean field, which we will convert afterwards to an spatial object.
 
-```
+```R
 # This is the spatial mean of the reference field
 ref.field <- apply(ref$Data, MARGIN = c(3,2), FUN = mean, na.rm = TRUE)
 plotMeanField(ref)
@@ -31,7 +31,7 @@ plotMeanField(ref)
 
 Now we can convert the mean field to an _sp_ object using the grid coordinates:
 
-```
+```R
 require(sp)
 xy <- expand.grid(ref$xyCoords$x, ref$xyCoords$y)
 # This step ensures regularity of the CFS grid, which is not perfectly regular:
@@ -44,7 +44,7 @@ gridded(df) <- TRUE
 
 At this we can check we have actually an _sp_ object with the class command: `class(df)` will show:
 
-``` 
+```R 
 [1] "SpatialPixelsDataFrame"
 attr(,"package")
 [1] "sp"
@@ -52,8 +52,10 @@ attr(,"package")
 
 Our object is also an S4 Object:
 
-``` 
+```R 
 > isS4(df)
+```
+```rout
 [1] TRUE
 ``` 
 
@@ -65,16 +67,22 @@ An R object is a data structure that contains a description (represented by its 
 
 We can check the data slots available in an object instance by calling to the _slotNames_ command: `slotNames(df)`:
 
-```
+```rout
 [1] "data"        "coords.nrs"  "grid"        "grid.index"  "coords"     
 [6] "bbox"        "proj4string"
 ```
 
 To access an slot content, we use the _@_ operator. For example, we can check the dimensions of the _data_ and _coords_ slots:
 
-```
+```R
 > dim(df@data)
+```
+```rout
 [1] 55  1
+```
+```R
 > dim(df@coords)
+```
+```rout
 [1] 55  2
 ```
