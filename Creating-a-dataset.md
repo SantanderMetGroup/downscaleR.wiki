@@ -21,15 +21,15 @@ In many occasion, climate data (reanalysis, GCM, gridded observations) are store
 With the `downscaleR` installation, there is a built-in netCDF dataset that serves as a first example:
 
 ```rout
-> require(downscaleR)
-> dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/")
-> list.files(dir, pattern = "\\.nc$")
+require(downscaleR)
+dir <- file.path(find.package("downscaleR"), "datasets/reanalysis/Iberia_NCEP/")
+list.files(dir, pattern = "\\.nc$")
 [1] "NCEP_2T.nc"  "NCEP_pr.nc"  "NCEP_Q.nc"   "NCEP_SLP.nc" "NCEP_T.nc"   "NCEP_Z.nc"  
 ```
 It contains 6 netCDF files. In order to aggregate them to form a unique dataset, we can just type:
 
 ```rout
-> makeAggregatedDataset(source.dir = dir, ncml.file = "/home/user/temp/ncml_test.ncml", verbose = TRUE)
+makeAggregatedDataset(source.dir = dir, ncml.file = "/home/user/temp/ncml_test.ncml", verbose = TRUE)
 [2014-09-02 14:27:09] Creating dataset from 6 files
 [2014-09-02 14:27:10] Scanning file 1 out of 6
 [2014-09-02 14:27:10] Scanning file 2 out of 6
@@ -44,7 +44,7 @@ Use 'dataInventory' to obtain a description of the dataset
 The new dataset has been created in the destination indicated in the `ncml.file` argument. Now, it is possible to make an inventory or load any or all of the variables, as indicated in the section [Accessing Gridded Datasets](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets). For instance:
 
 ```rout
-> di <- dataInventory(dataset = "/home/user/temp/ncml_test.ncml")
+di <- dataInventory(dataset = "/home/user/temp/ncml_test.ncml")
 [2014-09-02 14:28:56] Doing inventory ...
 [2014-09-02 14:28:56] Retrieving info for '2T' (5 vars remaining)
 [2014-09-02 14:28:56] Retrieving info for 'pr' (4 vars remaining)
@@ -53,9 +53,9 @@ The new dataset has been created in the destination indicated in the `ncml.file`
 [2014-09-02 14:28:57] Retrieving info for 'T' (1 vars remaining)
 [2014-09-02 14:28:57] Retrieving info for 'Z' (0 vars remaining)
 [2014-09-02 14:28:57] Done.
-> names(di)
+names(di)
 [1] "2T"  "pr"  "Q"   "SLP" "T"   "Z"  
-> str(di$Q)
+str(di$Q)
 List of 4
  $ Description: chr "Specific humidity"
  $ DataType   : chr "float"
@@ -83,7 +83,7 @@ List of 4
 This is how this NcML looks. Note that the paths to the files may change depending on the computer.
 
 ```rout
-> system("cat /home/user/temp/ncml_test.ncml")
+system("cat /home/user/temp/ncml_test.ncml")
 <?xml version="1.0" encoding="UTF-8"?>
 <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
 	<aggregation type="union">
