@@ -1,8 +1,8 @@
-# Inspecting R Objects
+# Inspecting S4 Objects
 
 ## Aim of the practice
 
-Learn the basics of operating with R objects created by commonly used R packages, such as _sp_. 
+Learn the basics of operating with S4 objects created by commonly used R packages, such as _sp_. 
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Learn the basics of operating with R objects created by commonly used R packages
 
 ## Practice Steps
 
-### Loading example data
+### Loading example S4 object
 
 In this practice, we will use an example forecast of daily mean surface temperature for July 2006 considering the first member of the CFSv2 hindcast. This data can be adquired inside a R session by requesting it to the ECOMS-UDG portal:
 
@@ -42,3 +42,32 @@ coordinates(df) <- c(1,2)
 gridded(df) <- TRUE
 ``` 
 
+At this we have can check we have actually an _sp_ object with the class command: `class(df)` will show:
+
+``` 
+[1] "SpatialPixelsDataFrame"
+attr(,"package")
+[1] "sp"
+``` 
+
+Our variable _df_ contains a S4 object of the class _SpatialPixelsDataFrame_, defined in the package _sp_. This can seem a little confusing as we had a data.frame object, but the _sp_ package converted the data.frame to _SpatialPointsDataFrame_ for us when we invoked the _coordinates_ command. In normal conditions, when we haven't an auxiliary command that creates the object for us, we have to create it by calling to the constructor, with the _new_ command.
+
+### Inspecting object slots
+
+An R object is a data structure that contains a description (represented by its class name), a named set of variables (slots), and can provide custom logic for generic functions (methods). 
+
+We can check the data slots available in an object instance by calling to the _slotNames_ command: `slotNames(df)`:
+
+```
+[1] "data"        "coords.nrs"  "grid"        "grid.index"  "coords"     
+[6] "bbox"        "proj4string"
+```
+
+To access an slot content, we use the _@_ operator. For example, we can check the dimensions of the _data_ and _coords_ slots:
+
+```
+> dim(df@data)
+[1] 55  1
+> dim(df@coords)
+[1] 55  2
+```
