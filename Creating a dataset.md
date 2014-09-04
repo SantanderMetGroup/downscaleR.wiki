@@ -41,7 +41,7 @@ makeAggregatedDataset(source.dir = dir, ncml.file = "/home/user/temp/ncml_test.n
 Use 'dataInventory' to obtain a description of the dataset
 ```
 
-The new dataset has been created in the destination indicated in the `ncml.file` argument. Now, it is possible to make an inventory or load any or all of the variables, as indicated in the section [Accessing Gridded Datasets](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets). For instance:
+The new dataset has been created in the destination indicated in the `ncml.file` argument. Now, it is possible to make an inventory or load any or all the variables, as indicated in the section [Accessing Gridded Datasets](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets). For instance:
 
 ```rout
 di <- dataInventory(dataset = "/home/user/temp/ncml_test.ncml")
