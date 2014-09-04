@@ -60,9 +60,17 @@ di <- dataInventory(dataset = "/home/user/temp/ncml_test.ncml")
 [2014-09-02 14:28:57] Retrieving info for 'T' (1 vars remaining)
 [2014-09-02 14:28:57] Retrieving info for 'Z' (0 vars remaining)
 [2014-09-02 14:28:57] Done.
+```
+```R
 names(di)
+```
+```rout
 [1] "2T"  "pr"  "Q"   "SLP" "T"   "Z"  
+```
+```R
 str(di$Q)
+```
+```rout
 List of 4
  $ Description: chr "Specific humidity"
  $ DataType   : chr "float"
