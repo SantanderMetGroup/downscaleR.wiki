@@ -420,8 +420,9 @@ bias.array <- do.call("abind", c(bias.list, along = -1))
 # And computing the mean along the lon/lat dimensions
 mean.spatial.bias <- apply(bias.array, MARGIN = c(3,2), FUN = mean)
 require(fields) # used for 'image.plot'
-image.plot(gridded.val$xyCoords$x, gridded.val$xyCoords$y, mean.spatial.bias, asp = 1)
+image.plot(gridded.val$xyCoords$x, gridded.val$xyCoords$y, mean.spatial.bias, asp = 1, xlab = "lon", ylab = "lat")
 world(add = TRUE)
+title("Mean multimember hindcast bias")
 ```
 -->
 
