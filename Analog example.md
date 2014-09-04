@@ -365,22 +365,21 @@ an.wfdei <- analogs(obs = gridded.obs, pred = pred.pca, sim = mf.test, n.neigh =
 ```R
 tercilePlot(an.wfdei, gridded.val)
 ```
--->
 
 ![Fig7-p:cg1](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_1.png)
 
 12- Compare the skill of the downscaled forecast with the skill of the raw forecast. What can you say about the added value of downscaling in this example?
 
-<!---
+
 ```R
 # First the raw forecast data of tasmax are loaded
 S4.forecast.raw <- loadECOMS(dataset = "System4_seasonal_15", var = "tasmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, time = "DD", leadMonth = 2)
 tercilePlot(S4.forecast.raw, gridded.val)
 ```
--->
+
 
 ![Fig8-p:cg2](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_2.png)
-
+-->
 
 13- Calculate the mean bias of the downscaled output with regard to the validation data. Do it for each member sepparately and then plot a map of the mean multimember bias.
 
