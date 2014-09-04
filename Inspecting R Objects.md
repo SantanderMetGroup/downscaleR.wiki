@@ -42,7 +42,7 @@ coordinates(df) <- c(1,2)
 gridded(df) <- TRUE
 ``` 
 
-At this we have can check we have actually an _sp_ object with the class command: `class(df)` will show:
+At this we can check we have actually an _sp_ object with the class command: `class(df)` will show:
 
 ``` 
 [1] "SpatialPixelsDataFrame"
@@ -50,7 +50,14 @@ attr(,"package")
 [1] "sp"
 ``` 
 
-Our variable _df_ contains a S4 object of the class _SpatialPixelsDataFrame_, defined in the package _sp_. This can seem a little confusing as we had a data.frame object, but the _sp_ package converted the data.frame to _SpatialPointsDataFrame_ for us when we invoked the _coordinates_ command. In normal conditions, when we haven't an auxiliary command that creates the object for us, we have to create it by calling to the constructor, with the _new_ command.
+Our object is also an S4 Object:
+
+``` 
+> isS4(df)
+[1] TRUE
+``` 
+
+Our variable _df_ contains a S4 object of the class _SpatialPixelsDataFrame_, defined in the package _sp_. This can seem a little confusing as we had a regular data.frame S3 object, but the _sp_ package converted the data.frame to _SpatialPointsDataFrame_ for us when we invoked the _coordinates_ command. In normal conditions, when we haven't an auxiliary command that creates the object for us, we have to create it by calling to the constructor, with the _new_ command.
 
 ### Inspecting object slots
 
