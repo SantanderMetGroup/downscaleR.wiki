@@ -52,7 +52,7 @@ So T is air temperature, and has three vertical levels (50000, 80000 and 100000 
 
 # Loading Gridded data
 
-In the following example we will load temperature at 1000 mb level (100000 Pa) for a selected rectangular domain centred on the Iberian Peninsula, considering summer (JJA) for the period 1981-2000. A single variable within a defined spatio-temporal domain is what we call a **field**. Note that the "@" symbol is used in order
+In the following example we will load temperature at 1000 mb level (100000 Pa) for a selected rectangular domain centred on the Iberian Peninsula, considering summer (JJA) for the period 1981-2000. A single variable within a defined spatio-temporal domain is what we call a **field**. The particular variables of each dataset are translated -and transformed if necessary- into the common vocabulary by means of a dictionary, therefore the standard names included in the vocabulary should be used at this point (e.g. "ta" for air temperature in the following example). Find more details about the vocabulary [here](https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Homogeneization) or by typing `help(vocabulary)` in the R command line. Note that the "@" symbol is used in order
 to specify a particular vertical level, when levels exist. A field can only contain one vertical level. Several levels would be handled using a _multifield_, as we shall explain in the [next section](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#loading-multifields).
 
 ```rout
