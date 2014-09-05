@@ -1,4 +1,3 @@
-![](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/home/TracLogoGrupo.png)
 
 # What is downscaleR?
 
