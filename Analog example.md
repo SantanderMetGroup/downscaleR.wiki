@@ -1,4 +1,4 @@
-# DEMO: Perfect-prog downscaling
+# Perfect-prog downscaling
 
 ## 1. Introduction
 
