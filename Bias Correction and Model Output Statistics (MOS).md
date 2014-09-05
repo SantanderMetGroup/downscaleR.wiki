@@ -229,7 +229,7 @@ loginECOMS_UDG("username", "password")
 
 * Target variable: Mean surface daily temperature (tmean)
 * Observations: [WATCH-Forcing-Data-ERA-Interim (WFDEI)](http://www.eu-watch.org/data_availability)
-* Globel Circulation Model: [The NCEP Climate Forecast System Version 2 (CFSv2)](http://cfs.ncep.noaa.gov/).
+* Global Circulation Model: [The NCEP Climate Forecast System Version 2 (CFSv2)](http://cfs.ncep.noaa.gov/).
 * Target season: Boreal winter (DJF)
 * Lead Month: 3 months, which corresponds with the initialization of September.
 * Calibration (training) period: 1991-2000
