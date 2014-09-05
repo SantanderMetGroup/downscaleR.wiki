@@ -1,4 +1,4 @@
-# DEMO: Downscaling of minimum daily winter temperature for a GSN station near Madrid (Spain)
+# DEMO: Perfect-prog downscaling
 
 ## 1. Introduction
 
