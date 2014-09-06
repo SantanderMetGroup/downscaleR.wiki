@@ -381,27 +381,27 @@ plotMeanField(prd, multi.member = TRUE)
 ```
 ![Fig12:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/member_train.png)
 
-The multi-member approach let us to analyze the skill of the raw forecast and compare it with the skill obtained when the bias correction is applied. To this aim we can use the tercilePlot function:
+The multi-member approach let us to analyze the skill of the raw forecast and compare it with the skill obtained when the bias correction is applied. To this aim we can use the `tercileValidation` function:
 ```R
 # In the case of the temperature these are the methods available:
 prd1 <- biasCorrection (obs, prd, prd, method = "unbiasing")# bias
 prd2 <- biasCorrection (obs, prd, prd, method = "qqmap")# qq-mapping
 prd3 <- isimip(obs, prd, prd)# isimip
 # This is a plot that performs the mean of all stations
-tercilePlot(prd, obs = obs)# Raw skill
+tercileValidation(prd, obs = obs)# Raw skill
 ```
 ![Fig13:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_raw.png)
 ```R
-tercilePlot(prd1, obs = obs)
+tercileValidation(prd1, obs = obs)
 ```
-![Fig14:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_bc_unbiasing.png)
+![Fig14:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercileValidation_bc_unbiasing.png)
 <!---
 ```R
-tercilePlot(prd2, obs = obs)
+tercileValidation(prd2, obs = obs)
 ```
 ![Fig15:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_bc_qqmap.png)
 ```R
-tercilePlot(prd3, obs = obs)
+tercileValidation(prd3, obs = obs)
 ```
 ![Fig16:bcSpread](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_bias_correction/tercilePlot_bc_isimip.png)
 -->
