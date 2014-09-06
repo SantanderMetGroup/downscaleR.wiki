@@ -165,7 +165,7 @@ end[1]-start[1] # Difference between start and end (daily data in this case)
 ## Time difference of 1 days
 ```
 ```R
-range(start) # This gives the period encompassed by the dataset (10 years)
+range(start) # This gives the period encompassed by the dataset (20 years)
 ```
 ```rout
 ## [1] "1990-12-01 GMT" "2010-02-28 GMT"
@@ -192,3 +192,13 @@ month.name[season]
 ## [1] "December" "January"  "February"
 ```
 ## 
+
+## 4. Handling data arrays
+
+Until now we have seen that the object loaded contains variable information, geo-referencing information and time information, but.. Where are the data?
+
+The data are stored in the element `Data` of the object:
+
+
+
+
