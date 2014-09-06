@@ -1,12 +1,12 @@
 ## 1. Aim of this demo
 
-The aim of this example is to obtain a downscaled time series for a weather station in Madrid (Spain) for the period 2001-2010 building upon the observed time series for the period 1991-2000, using the analog method (https://github.com/SantanderMetGroup/downscaleR/wiki/analogs) implementation in `downscaleR`. In this example, the NCEP reanalusis data will be used both in the calibration and in the projection steps, although note that once the analogs are trained with the reanalysis, the projections could be done using for instance a GCM. To illustrate this, in the second part of the practice an example of downscaling is done with a seasonal forecast model. 
+The aim of this example is to obtain a downscaled time series for a weather station in Madrid (Spain) for the period 2001-2010 building upon the observed time series for the period 1991-2000, using the analog method (https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog#analog-method) implementation in **downscaleR**. In this example, the NCEP reanalysis data will be used both in the calibration and in the projection steps, although note that once the analogs are trained with the reanalysis, the projections could be done using for instance a GCM, like in [this practice]() in which a seasonal forecast model output is downscaled.
 
-All the required data for the first part of the practice are included in the built-in datasets in the downscaleR library, although note that NCEP data can be also accessed via the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg) using the `loadECOMS` interface of the `ecomsUDG.Raccess` package.
+All the required data for the first part of the practice are included in the built-in datasets in the **downscaleR** package, although note that NCEP data can be also accessed via the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg) using the `loadECOMS` interface of the [ecomsUDG.Raccess package](http://meteo.unican.es/ecoms-udg/RPackage).
 
 The example will be done on the Iberian Peninsula. The example is based on previous research in this region on the performance of different downscaling methods by Gutiérrez _et al._ 2013. Thus, the selection of spatial domain and predictors is based on their findings.
 
-## 2. Key inputs (nomenclature in Gutiérrez et al 2013 indicated in boldface, for reference - [link to article](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf)):
+## 2. Key inputs (nomenclature in [Gutiérrez et al 2013](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf) indicated in boldface, for reference):
 * Predictand: Minimum surface daily temperature (tasmin) from GSN station data in Madrid (Spain)
 * Target season: Boreal winter (DJF)
 * Calibration (training) period: 1991-2000
@@ -119,6 +119,16 @@ The analog method is applied to the above datasets. The arguments follow the ord
 ```R
 output <- analogs(obs, pca.pred, test)
 ```
+
+***
+**NOTE**: Instead on the principal components results, the argument `pred` can be filled with the original multifield. The use of the function would be similar:
+
+```R
+# Do not run, just as an example
+noPCA.output <- analogs(obs, pred, test)
+```
+However, note that due to the [advantages of using EOFs](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog#eof-analysis) rather than the raw fields, in the following only the results from using the principal components will be shown.
+***
 
 The structure of the output is similar to that of the input observations, but the attributes in the Data element indicate that this is the output of an analog downscaling, and that the test data correspond to NCEP (note that the value of the last attribute depends on the user machine, as dataset is locally stored):
 
