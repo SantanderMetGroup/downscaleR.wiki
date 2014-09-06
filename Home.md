@@ -16,7 +16,7 @@
     2. Practice for hands-on trainning
  2. [Perfect Prog Downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
-    2. Practice for hands-on trainning
+    2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
 
 ***
 
