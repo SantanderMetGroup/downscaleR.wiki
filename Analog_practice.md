@@ -10,7 +10,7 @@ The goal of this practice is to become familiar with the classical data handling
 
 ## Aim of the practice
 
-During the practice we will perform analog downscaling of the System4 seasonal forecast of summer (JJA) maximum surface temperature on six weather stations of the GSN network in Spain. NCEP reanalysis data will be used for training the model and then we will perform the test on the S4 data. To this aim, we will access the ECOMS User Data Gateway for loading both predictors and test data, while the predictand (weather station data) will be obtained from the built-in dataset included in the `downscaleR` package. To undertake the practice, you will need to obtain some data from [the paper used in the previous demo](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf).
+During the practice we will perform analog downscaling of the System4 seasonal forecast of summer (JJA) maximum surface temperature on six weather stations of the GSN network in Spain. NCEP reanalysis data will be used for training the model and then we will perform the test on the S4 data. To this aim, we will access the ECOMS User Data Gateway for loading both predictors and test data, while the predictand (weather station data) will be obtained from the built-in dataset included in the `downscaleR` package. To undertake the practice, you will need to obtain some data from [this paper](http://www.meteo.unican.es/files/pdfs/2012_Gutierrez_JC.pdf).
 
 ### Data needed and methods:
 * Predictands: Max daily surface temperature. GSN station data of Spanish stations (buit-in data in downscaleR library).
