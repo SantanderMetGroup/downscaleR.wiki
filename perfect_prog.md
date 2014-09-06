@@ -6,6 +6,9 @@ The so called _perfect prognosis_ approach (_aka_ perfect prog) is based on the 
 2. The links between predictors and predictands should be temporally stable/stationary and
 3. The large–scale predictors must be realistically reproduced by the global climate model. For instance, predictors generally fulfilling these conditions for downscaling precipitation are sea–level pressure, humidity and geopotential.
 
+It is common practice the application of data dimensionality techniques like principal component (EOF, empirical orthogonal functions) analysis. The use of EOFs ([see the example](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo#34-principal-components-and-eofs)) provides a number of advantages against the use of the raw predictors alone (Benestad, 2001; Gutiérrez et al., 2013), since it prevents from problems related to the multicollinearity of the spatial fields and also allows to filter-out high frequency variability which may not be properly linked to the local scale. Moreover, the typical spatial scale considered for the predictor fields vary according to the particular timescale. Large scale quasi hemispheric-like patterns are considered for monthly-seasonal timescales, whereas smaller domains (a few thousands of kilometres) are typically considered for daily applications (see, e.g. the analysis in Gutiérrez et al., 2004). Moreover, in the former case, ocean-derived variables (mainly SST) and climate oscillation indices (e.g. ENSO, NAO, AO, etc.) are additionally considered as predictors in some applications (see, e.g. Johansson et al., 1998).
+
+
 There is a wide variety of methods and techniques used in the context of perfect prog downscaling. A popular method widely used for its relative simplicity if the analogs approach. This is the only available method so far in **downscaleR**, but many more currently under development will be available in future releases.
 
 
@@ -21,11 +24,14 @@ In particular, in [this example](https://github.com/SantanderMetGroup/downscaleR
 
 # References
 1. Bedia, J., Herrera, S., Martín, D.S., Koutsias, N., Gutiérrez, J.M. (2013). Robust projections of Fire Weather Index in the Mediterranean using statistical downscaling. Clim. Change 120, 229–247. 
-2. Benestad RE, Hanssen-Bauer I, Chen D (2008) Empirical-Statistical Downscaling, 1st edn. World
+2. Benestad, R.E. (2001). A comparison between two empirical downscaling strategies, Int J Climatol, 21, 16451668.
+3. Benestad RE, Hanssen-Bauer I, Chen D (2008) Empirical-Statistical Downscaling, 1st edn. World
 Scientific Publishing, Singapore
-3. Cubasch U, von Storch H, Waszkewitz J, Zorita E (1996) Estimates of climate change in Southern
+4. Cubasch U, von Storch H, Waszkewitz J, Zorita E (1996) Estimates of climate change in Southern
 Europe derived from dynamical climate model output. Clim. Res. 7:129–149
-4. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical downscaling techniques for their robust application under climate change conditions. J. Clim. 26, 171–188.
-5. Lorenz E (1969) Atmospheric predictability as revealed by naturally occurring analogues. J. Atmos.
+5. Gutiérrez J., San-Martín D., Brands S., Manzanas R., Herrera S. (2012). Reassessing statistical downscaling techniques for their robust application under climate change conditions. J Clim 26, 171–188.
+6. Gutiérrez, J.M., Cofiño, A.S., Cano, R. and Rodríguez, M.A. (2004). Clustering Methods for Statistical Downscaling in Short-Range Weather Forecasts, Monthly Weather Review, 132, 2169–2183
+7. Johansson, K.E., Barnston, A., Saha, S. and van den Dool, H. (1998). On the Level and Origin of Seasonal Forecast Skill in Northern Europe, J Atmos Sci, 55, 103–127
+8. Lorenz E (1969) Atmospheric predictability as revealed by naturally occurring analogues. J. Atmos.
 Sci. 26:636–646
 
