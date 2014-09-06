@@ -12,8 +12,8 @@
  2. Extension for seasonal forecast data (dealing with lead month and members): The workhorse for loading seasonal forecast data is the `loadECOMS` function from the [ecomsUDG.Raccess](http://meteo.unican.es/ecoms-udg/RPackage) package. Please refer to the [ECOMS-UDG wiki](https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples) for worked examples.
 3. Statistical Downscaling Methods
  1. [Bias Correction and Model Output Statistics (MOS)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
-    1. Demo tutorial
-    2. Practice for hands-on trainning
+    1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_demo)
+    2. [Practice for hands-on trainning](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
  2. [Perfect Prog Downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
     2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
