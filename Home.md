@@ -14,7 +14,7 @@
  1. [Bias Correction and Model Output Statistics (MOS)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. Demo tutorial
     2. Practice for hands-on trainning
- 2. [Perfect Prog Downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Analog-example#demo-downscaling-of-minimum-daily-winter-temperature-for-a-gsn-station-near-madrid-spain)
+ 2. [Perfect Prog Downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
     2. Practice for hands-on trainning
 
