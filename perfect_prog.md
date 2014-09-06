@@ -7,3 +7,25 @@ The so called _perfect prognosis_ approach (_aka_ perfect prog) is based on the 
 3. The large–scale predictors must be realistically reproduced by the global climate model. For instance, predictors generally fulfilling these conditions for downscaling precipitation are sea–level pressure, humidity and geopotential.
 
 There is a wide variety of methods and techniques used in the context of perfect prog downscaling. A popular method widely used for its relative simplicity if the analogs approach. This is the only available method so far in **downscaleR**, but many more currently under develpment will be available in future releases.
+
+
+## Analog method
+
+The analog method was introduced in the field of atmospheric science by Lorenz (1969). It is a simple and powerful downscaling technique which assumes that similar (or analog) atmospheric patterns **_X_** over a given region lead to similar local meteorological outcomes **_Y_**_s_ for a particular location or set of locations _s_. In this example, **_Y_** = {_tasmin_} (i.e. minimum -daily- surface temperature); note that boldface is used for vectors. 
+
+This assumption provides a simple algorithm to downscale the local occurrence of the variables of interest **_Y_**_si_ from a given atmospheric pattern **X**_i_ (e.g. from the _i-th_ daily projection of a GCM). The local occurrence is estimated from the historical daily occurrences **Y**_s_**_a_**_(i)_ in a set of "analog dates" _**a**(i)_ within a calibration period (1991–2000 in this example). Under the _perfect prognosis_ approach, the atmospheric patterns in the calibration period are built using a reanalysis dataset and, hence, the analog dates correspond to those historical days with atmospheric reanalysis patterns closest to **_X_**_i_.
+
+In particular, in [this example](https://github.com/SantanderMetGroup/downscaleR/wiki/Analog-example) we apply the deterministic nearest neighbor method (e.g. Cubasch _et al._ 1996; Gutiérrez _et al._ 2013; Bedia _et al._ 2013), by which only the closest analog (in the sense of the Euclidean distance) is considered. Then, **_Y_**_si_ = **Y**_sa(i)_ and, hence, both the spatial and inter-variable (or physical) dependence structure of the observational data is preserved in the downscaled series. However, other approaches are possible, as for instance the random selection of one neighbour from the _k_-nearest, where _k_ is a user-defined number of closest neighbours to be retained, or the assignation of their mean value (see the function's help for more details).
+
+***
+
+# References
+1. Bedia, J., Herrera, S., Martín, D.S., Koutsias, N., Gutiérrez, J.M. (2013). Robust projections of Fire Weather Index in the Mediterranean using statistical downscaling. Clim. Change 120, 229–247. 
+2. Benestad RE, Hanssen-Bauer I, Chen D (2008) Empirical-Statistical Downscaling, 1st edn. World
+Scientific Publishing, Singapore
+3. Cubasch U, von Storch H, Waszkewitz J, Zorita E (1996) Estimates of climate change in Southern
+Europe derived from dynamical climate model output. Clim. Res. 7:129–149
+4. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical downscaling techniques for their robust application under climate change conditions. J. Clim. 26, 171–188.
+5. Lorenz E (1969) Atmospheric predictability as revealed by naturally occurring analogues. J. Atmos.
+Sci. 26:636–646
+
