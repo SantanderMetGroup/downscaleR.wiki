@@ -6,7 +6,7 @@ The so called _perfect prognosis_ approach (_aka_ perfect prog) is based on the 
 2. The links between predictors and predictands should be temporally stable/stationary and
 3. The large–scale predictors must be realistically reproduced by the global climate model. For instance, predictors generally fulfilling these conditions for downscaling precipitation are sea–level pressure, humidity and geopotential.
 
-There is a wide variety of methods and techniques used in the context of perfect prog downscaling. A popular method widely used for its relative simplicity if the analogs approach. This is the only available method so far in **downscaleR**, but many more currently under develpment will be available in future releases.
+There is a wide variety of methods and techniques used in the context of perfect prog downscaling. A popular method widely used for its relative simplicity if the analogs approach. This is the only available method so far in **downscaleR**, but many more currently under development will be available in future releases.
 
 
 ## Analog method
