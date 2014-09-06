@@ -99,9 +99,7 @@ test <- loadMultiField(ncep, vars = c("tas","psl"), lonLim = c(-11,5), latLim = 
 
 ### 3.4. Principal Components and EOFs
 
-It is a standard practice in atmospheric science to apply principal component analysis (PCA, _a.k.a._ EOF analysis) to the predictors, eliminating the large amount of redundant information while minimizing the loss of variability, being therefore an efficient technique for reduction of data dimensionality (see e.g. Benestad 2008 for some worked examples).
-
-Thus, instead of using the raw multifield loaded as predictor (which is also possible), we will perform a previous PCA on it. In this example, we will retain the PCs explaining the 99% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
+It is a standard practice in atmospheric science to apply principal component analysis (PCA, _a.k.a._ EOF analysis) to the predictors, eliminating the large amount of redundant information while minimizing the loss of variability, being therefore an efficient technique for reduction of data dimensionality. Thus, instead of using the raw multifield loaded as predictor (which is also possible), we will perform a previous PCA on it. In this example, we will retain the PCs explaining the 99% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
 
 ```R
 pca.pred <- prinComp(pred, v.exp = .99)
@@ -173,15 +171,10 @@ par(mfrow=c(1,1))
 ![Fig3:validation](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_analogs/validation.png)
 
 
+***
 
-## 4. References
-1. Bedia, J., Herrera, S., Martín, D.S., Koutsias, N., Gutiérrez, J.M. (2013). Robust projections of Fire Weather Index in the Mediterranean using statistical downscaling. Clim. Change 120, 229–247. 
-2. Benestad RE, Hanssen-Bauer I, Chen D (2008) Empirical-Statistical Downscaling, 1st edn. World
-Scientific Publishing, Singapore
-3. Cubasch U, von Storch H, Waszkewitz J, Zorita E (1996) Estimates of climate change in Southern
-Europe derived from dynamical climate model output. Clim. Res. 7:129–149
-4. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical downscaling techniques for their robust application under climate change conditions. J. Clim. 26, 171–188.
-5. Lorenz E (1969) Atmospheric predictability as revealed by naturally occurring analogues. J. Atmos.
-Sci. 26:636–646
+## References
+
+1. Gutiérrez J, San-Martín D, Brands S, Manzanas R, Herrera S (2012) Reassessing statistical downscaling techniques for their robust application under climate change conditions. J. Clim. 26, 171–188.
 
 
