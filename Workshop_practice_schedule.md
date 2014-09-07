@@ -7,7 +7,7 @@
 
 This is the schedule of the demos and practices to be held during the workshop. The R packages used for each practice in the second part of the course are indicated in boldface in parenthesis.
 
-### An introduction to R for climate data analysis 
+### PART I. An introduction to R for climate data analysis 
 
     | Monday 8     | Tuesday 9   |
 --- | ------------ | ----------- |
@@ -16,7 +16,7 @@ AFTERNOON | [PRACTICE: using a climate data object](http://meteo.unican.es/work/
 
 ***
 
-### Hands-on training on data access, bias correction and statistical downscaling
+### PART II. Hands-on training on data access, bias correction and statistical downscaling
 
      | Wednesday 10 | Thursday 11 | Friday 12 |
 ---- | ------------ | ----------- | ----------|
