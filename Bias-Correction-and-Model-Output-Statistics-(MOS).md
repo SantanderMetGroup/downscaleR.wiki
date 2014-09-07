@@ -4,11 +4,11 @@ This section describes two approaches used to post-processing the direct output 
 
 In the [downscaleR R-package](https://github.com/SantanderMetGroup/downscaleR/), the user can find the main bias correction techniques used in the literature (delta method, qq-map, etc...) and other recently published (ISI-MIP). For a more detailed description, the user is referred to the main publications describing these techniques which are included at the end of this page.
 
-All the bias correction methods implemented in downscaleR are included in the functions [biasCorrection](https://github.com/SantanderMetGroup/downscaleR/blob/master/R/biasCorrection.R) and [isimip](https://github.com/SantanderMetGroup/downscaleR/blob/master/R/isimip.R). These two functions work directly with the object obtained loading [Observations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data) and/or [Simulations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets) with the downscaleR or the [ECOMS-UDG R-access](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) packages. In particular, these are the inputs of these functions:
+All the bias correction methods implemented in downscaleR are included in the functions [biasCorrection](https://github.com/SantanderMetGroup/downscaleR/blob/master/R/biasCorrection.R) and [isimip](https://github.com/SantanderMetGroup/downscaleR/blob/master/R/isimip.R). These two functions work directly with the object obtained loading [Observations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data) and/or [Simulations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets) with the downscaleR or the [ECOMS-UDG R-access](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) packages. In particular, these are the arguments of these functions:
 
-* **obs**: A field or station data containing the observed climate data for the training period
-* **pred**: A field containing the simulated climate by the model for the same variable as _obs_ for the training period.
-* **sim**: A field containing the simulated climate for the variables used in _pred_, but considering the test period.
+* `obs`: A field or station data containing the observed climate data for the training period
+* `pred`: A field containing the simulated climate by the model for the same variable as `obs` for the training period.
+* `sim`: A field containing the simulated climate for the variables used in `pred`, but considering the test period.
 
 The methods available are qq-map (quantile-quantile mapping), delta, unbiasing, scaling, Piani (only for precipitation) and ISI-MIP. Dealing with precipitation, a frequency adaptation is implemented to alleviate the problem that arise when the dry day frequency in the raw model output is larger than in the observations, which would lead to a strong positive bias after the correction when using q-q map ([Wilcke et al. 2013](http://link.springer.com/article/10.1007%2Fs10584-013-0845-x)). More often the model overestimates the light precipitation frequency (drizzling-effect), which is caught by the qq-map automatically.
 
