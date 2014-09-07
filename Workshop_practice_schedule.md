@@ -2,9 +2,21 @@
 ### SPECS Seasonal forecasting and downscaling hands-on training workshop
 (Santander, Spain, 8-12 Sep 2014)
 
+
 # Demos and Practices schedule
 
-This is the schedule of the demos and practices to be held during the workshop. The R packages used for each practice are indicated in boldface in parenthesis.
+This is the schedule of the demos and practices to be held during the workshop. The R packages used for each practice in the second part of the course are indicated in boldface in parenthesis.
+
+### An introduction to R for climate data analysis 
+
+    | Monday 8     | Tuesday 9   |
+--- | ------------ | ----------- |
+MORNING   | Quick R start Manual                   | DEMO: Introduction to R objects |
+AFTERNOON | [PRACTICE: using a climate data object](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo1.html)  | PRACTICE: Weather generators    |
+
+***
+
+### Hands-on training on data access, bias correction and statistical downscaling
 
      | Wednesday 10 | Thursday 11 | Friday 12 |
 ---- | ------------ | ----------- | ----------|
