@@ -2,6 +2,8 @@ This section describes two approaches used to post-processing the direct output 
 
 ## Bias Correction:
 
+Bias correction techniques —which directly work with the predicted and observed PDFs/CDFs and, thus, do not preserve the temporal correspondence between predictors and predictands— have became popular in the last decade due to their straightforward application. However, several limiting problems have been recently identified for these methods White and Toumi (2013); Maraun (2013). To avoid stationarity, bias correction techniques conditioned on weather types have been recently introduced, showing that they are more sensitive to possible shifts in the large-scale circulation (Wetterhall et al., 2012).
+
 In the [downscaleR R-package](https://github.com/SantanderMetGroup/downscaleR/), the user can find the main bias correction techniques used in the literature (delta method, qq-map, etc...) and other recently published (ISI-MIP). For a more detailed description, the user is referred to the main publications describing these techniques which are included at the end of this page.
 
 All the bias correction methods implemented in downscaleR are included in the functions [biasCorrection](https://github.com/SantanderMetGroup/downscaleR/blob/master/R/biasCorrection.R) and [isimip](https://github.com/SantanderMetGroup/downscaleR/blob/master/R/isimip.R). These two functions work directly with the object obtained loading [Observations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data) and/or [Simulations](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets) with the downscaleR or the [ECOMS-UDG R-access](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) packages. In particular, these are the arguments of these functions:
@@ -69,3 +71,7 @@ sim <- isimip(obs, prd, sim, pr.threshold = 1)
 2. A. Amengual, V. Homar, R. Romero, S. Alonso, and C. Ramis (2012) A Statistical Adjustment of Regional Climate Model Outputs to Local Scales: Application to Platja de Palma, Spain. J. Climate, 25, 939–957. doi: http://dx.doi.org/10.1175/JCLI-D-10-05024.1 
 3. C. Piani, J. O. Haerter and E. Coppola (2009) Statistical bias correction for daily precipitation in regional climate models over Europe, Theoretical and Applied Climatology, 99 (1-2), 187-192, doi: 10.1007/s00704-009-0134-9
 4. S. Hempel, K. Frieler, L. Warszawski, J. Schewe, and F. Piontek (2013) A trend-preserving bias correction – the ISI-MIP approach. Earth Syst. Dynam., 4, 219–236, doi:10.5194/esd-4-219-2013
+5. White, R. H. and Toumi, R. (2013) The limitations of bias correcting regional climate model inputs, Geophysical Research Letters, 40, 29072912, doi:10.1002/grl.50612, http://onlinelibrary.wiley.com/doi/10.1002/
+grl.50612/abstract.
+6. Maraun, D. (2013) Bias Correction, Quantile Mapping, and Downscaling: Revisiting the Inflation Issue, Journal of Climate, 26, 2137–2143, doi:10.1175/JCLI-D-12-00821.1, http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-12-00821.1.
+7. Wetterhall, F., Pappenberger, F., He, Y., Freer, J. and Cloke, H.L. (2012) Conditioning model output statistics of regional climate model precipitation on circulation patterns, Nonlin. Processes Geophys., 19, 623–633, doi:10.5194/npg-19-623-2012, http://www.nonlin-processes-geophys.net/19/623/2012/.
