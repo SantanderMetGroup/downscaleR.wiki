@@ -23,7 +23,7 @@ AFTERNOON | [PRACTICE: using a climate data object](http://meteo.unican.es/work/
 MORNING| <ol><li>[DEMO: Creation of a dataset (**downscaleR)**](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating-a-dataset)</li><li>[DEMO: Accessing ECOMS-UDG datasets (**ecomsUDG.Raccess**)](http://meteo.unican.es/ecoms-udg/RPackage/Examples)</li> |  [DEMO: Bias correction (**downscaleR**)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_demo) | <ol><li>[DEMO: perfect-prog downscaling (**downscaleR**)](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)</li><li>[PRACTICE: forecast downscaling (**downscaleR** + **ecomsUDG.Raccess**)](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)</li></ol>|
 AFTERNOON| PRACTICE: Drift analysis (**ecomsUDG.Raccess**)| [PRACTICE: bias correction (**downscaleR** + **ecomsUDG.Raccess**)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice) | <ol><li> DEMO: perfect-prog downscaling (**esd**)</li><li>PRACTICE: forecast downscaling (**esd**)</li></ol>|
 
-<!---
+
 ## Internet connection details
 
 There is a special user and password created for the SPECS training course.
@@ -31,7 +31,7 @@ There is a special user and password created for the SPECS training course.
 * Password: SPECS2645
 
 Please follow [this link](https://sdei.unican.es/Paginas/servicios/red_acceso/wifi_eng_guest.aspx) for login instructions.
--->
+
 
 
 
