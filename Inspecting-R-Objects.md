@@ -49,7 +49,7 @@ require(sp)
 xy <- expand.grid(ref$xyCoords$x, ref$xyCoords$y)
 # This step ensures regularity of the CFS grid, which is not perfectly regular:
 xy.coords <- coordinates(SpatialPoints(xy))	
-df <- cbind(data.frame(xy.coords), as.vector(t(ref.field)))
+df <- cbind.data.frame(xy.coords), as.vector(t(ref.field)))
 names(df) <- c("x","y","ref.field")
 coordinates(df) <- c(1,2)
 gridded(df) <- TRUE
