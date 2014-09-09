@@ -31,7 +31,6 @@ plotMeanField(ref)
 
 Now we can convert the mean field to an _sp_ object using the grid coordinates:
 
-<!---
 ```R
 require(sp)
 xy <- expand.grid(ref$xyCoords$x, ref$xyCoords$y)
@@ -42,8 +41,8 @@ names(df) <- c("x","y","ref.field")
 coordinates(df) <- c(1,2)
 gridded(df) <- TRUE
 ``` 
--->
 
+<!---
 ```R
 require(sp)
 xy <- expand.grid(ref$xyCoords$x, ref$xyCoords$y)
@@ -54,7 +53,7 @@ names(df) <- c("x","y","ref.field")
 coordinates(df) <- c(1,2)
 gridded(df) <- TRUE
 ``` 
-
+-->
 
 
 
