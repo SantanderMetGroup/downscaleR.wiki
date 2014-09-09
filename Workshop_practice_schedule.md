@@ -11,7 +11,7 @@ This is the schedule of the demos and practices to be held during the workshop. 
 
     | Monday 8     | Tuesday 9   |
 --- | ------------ | ----------- |
-MORNING   | [Quick R start Manual](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_manual.pdf)     | DEMO: Introduction to R objects |
+MORNING   | [Quick R start Manual](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_manual.pdf)     | [DEMO: Introduction to R objects](https://github.com/SantanderMetGroup/downscaleR/wiki/Inspecting-R-Objects) |
 AFTERNOON | [PRACTICE: using a climate data object](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo1.html)  | [PRACTICE: Weather generators](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo2_WG.html)   |
 
 ***
