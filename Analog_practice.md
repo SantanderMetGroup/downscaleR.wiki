@@ -1,4 +1,4 @@
-# PRACTICE: Downscaling 2-month ahead System4 hindcast predictions for maximum summer temperature in a set of GSN station in the Iberian Peninsula
+# PRACTICE: Downscaling lead-month 2 System4 hindcast predictions for maximum summer temperature in a set of GSN station in the Iberian Peninsula
 
 ## Learning goals:
 The goal of this practice is to become familiar with the classical data handling steps involved in typical downscaling exercises, in particular:
