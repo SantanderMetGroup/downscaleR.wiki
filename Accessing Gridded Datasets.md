@@ -1,9 +1,10 @@
 ## Table of Contents:
-* Obtaining an overview of the dataset
-* Loading Gridded data
-* Dealing with several grids
-  * Loading multifields
-  * Creating a multifield from existing fields
+* [Obtaining an overview of the dataset](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#obtaining-an-overview-of-the-dataset)
+* [Loading Gridded data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#loading-gridded-data)
+)
+* [Dealing with several grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#dealing-with-several-grids)
+  * [Loading multifields](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#dealing-with-several-grids##loading-multifields)
+  * [Creating a multifield from existing fields](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets#dealing-with-several-grids##creating-a-multifield-from-existing-fields)
 
 ***
 
