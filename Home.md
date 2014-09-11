@@ -10,6 +10,7 @@
 2. Model Data (reanalysis and seasonal forecasts) and other gridded datasets
  1. [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
  2. Extension for seasonal forecast data (dealing with lead month and members): The workhorse for loading seasonal forecast data is the `loadECOMS` function from the [ecomsUDG.Raccess](http://meteo.unican.es/ecoms-udg/RPackage) package. Please refer to the [ECOMS-UDG wiki](https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples) for worked examples.
+ 3. Visualizing and validating seasonal forecast [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
 3. Statistical Downscaling Methods
  1. [Bias Correction and Model Output Statistics (MOS)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Demo tutorial](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo3_BC.html)
