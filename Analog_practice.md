@@ -1,10 +1,10 @@
 # PRACTICE: Downscaling lead-month 2 System4 hindcast predictions for maximum summer temperature in a set of GSN station in the Iberian Peninsula
 
 ## Learning goals:
-The goal of this practice is to become familiar with the classical data handling steps involved in typical downscaling exercises, in particular:
- * Loading data of various types from local and remote locations using the downscaleR and ecomsUDG.Raccess tools to this aim
- * Application of a downscaling method (analogs)
- * Manipulation of climate data classes in downscaleR: creation of multifields, pre-processing of predictors, EOF analysis, re-gridding...
+The goal of this practice is to get familiar with the classical data handling steps involved in typical downscaling exercises, in particular:
+ * Loading data of various types from local and remote locations using the `downscaleR` and `ecomsUDG.Raccess` tools to this aim
+ * Application of a _perfect-prog_ downscaling method (analogs)
+ * Manipulation of climate data classes in `downscaleR`: creation of multifields, pre-processing of predictors, EOF analysis, re-gridding...
  * Visualization of the downscaled forecast skill and basic assessment of the quality of the predictions
 
 
