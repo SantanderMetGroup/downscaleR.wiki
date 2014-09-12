@@ -48,7 +48,6 @@ title("Mean maximum temperature summer (JJA)")
 
 2- Load the predictors from the ECOMS User Data Gateway, considering again the domain of analysis, the target season and the calibration period. Explore the returned objects and make a visualization of each field.
 
-<!---
 ```R
 library(ecomsUDG.Raccess) # Load the ecomsUDG.Raccess package
 loginECOMS_UDG("user", "password") # Login with your personal username and password
@@ -61,29 +60,24 @@ plotMeanField(tas.ncep)
 par(mfrow = c(1,1))
 # Note the different grids of temperature and pressure!
 ```
--->
 
 ![Fig2-p:predictor_fields](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/fields_predictors.png)
 
 3- Join the predictors loaded to create a multifield. Note that their grids have different resolution, so prior to multifield creation you will need to perform a re-gridding...
 
-<!---
 ```R
 psl.ncep2 <- interpGridData(psl.ncep, getGrid(tas.ncep))
 mf <- makeMultiField(psl.ncep2, tas.ncep)
 plotMeanField(mf)
 ```
--->
 
 ![Fig3-p:predictor_multifield](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/multifield_predictors.png)
 
 4- Perform the PCA on the calibration data (remember: retain just the first 10 PCs).
  
-<!---
 ```R
 pred.pca <- prinComp(mf, n.eofs = 10)
 ```
->--
 
 5- Load the test data. Make a visualization of the predictors and create a multifield using the same grid as the predictors.
 
@@ -95,7 +89,6 @@ plotMeanField(psl.s4, multi.member = TRUE)
 ```
 ![Fig4-p:multimember_psl](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/psl_multimember.png)
 
-<!---
 ```R
 # Regridding to match predictors grid
 psl.s4.2 <- interpGridData(psl.s4, new.grid = getGrid(mf))
@@ -103,27 +96,19 @@ tas.s4.2 <- interpGridData(tas.s4, new.grid = getGrid(mf))
 # Multifield creation
 mf.test <- makeMultiField(psl.s4.2, tas.s4.2)
 ```
--->
-
 6- Perform the downscaling (remember: method M1c).
 
-<!---
 ```R
 an <- analogs(obs = obs, pred = pred.pca, sim = mf.test, n.neigh = 15, sel.fun = "random")
 ```
--->
-
 7- Load the validation data.
 
-<!---
 ```R
 val <- loadStationData(dataset = gsn, var = "tmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 2001:2010, tz = "GMT")
 ```
--->
 
 8- Visualize the downscaled forecast skill using the ```tercileValidation``` function.
 
-<!---
 ```R
 # This is a plot that performs the mean of all stations
 tercileValidation(an, obs = val
@@ -131,7 +116,6 @@ tercileValidation(an, obs = val
 tercileValidation(an, obs = val, stationId = "SP000008181")
 title("Barcelona")
 ```
--->
 
 ![Fig5-p:cofinogram_bcn](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_bcn.png)
 
@@ -141,27 +125,22 @@ The next steps are optional once the previous steps have been accomplished.
 
 9- Load the gridded observational dataset WFDEI and visualize it.
 
-<!---
 ```R
 gridded.obs <- loadECOMS(dataset = "WFDEI", var = "tasmax", lonLim = c(-11,5), latLim = c(35,46), season = 6:8, years = 1991:2000)
 plotMeanField(gridded.obs)
 ```
--->
 
 ![Fig6-p:tasmax_wfdei](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/tasmax_wfdei.png)
 
 
 10- Do the downscaling using the same predictors as before, and applying the method **M1a** of the reference paper (Table 3).
 
-<!---
 ```R
 an.wfdei <- analogs(obs = gridded.obs, pred = pred.pca, sim = mf.test, n.neigh = 1)
 ```
--->
 
 11- Visualize the skill of the downscaled forecast. 
 
-<!---
 ```R
 tercileValidation(an.wfdei, gridded.val)
 ```
@@ -179,11 +158,9 @@ tercileValidation(S4.forecast.raw, gridded.val)
 
 
 ![Fig8-p:cg2](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/cg_2.png)
--->
 
 13- Calculate the mean bias of the downscaled output with regard to the validation data. Do it for each member sepparately and then plot a map of the mean multimember bias.
 
-<!---
 ```R
 # Spatial mean of the observations, used as the reference
 attr(gridded.val$Data, "dimensions") # returns the following vector: "time" "lat"  "lon" 
@@ -208,11 +185,9 @@ mean.bias <- sapply(1:length(bias.list), function(x) mean(bias.list[[x]], na.rm 
 # Plot of mean bias by members
 barplot(mean.bias, names.arg = names(bias.list), las = 2, main = "Mean bias of different members", ylab = "deg-C")
 ```
--->
 
 ![Fig9-p:barplot](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/barplot_bias.png)
 
-<!---
 ```R
 # Now the spatial mean bias is computed by binding all members along a new dimension
 require(abind) # used to bind data arrays along selected dimensions
@@ -224,6 +199,5 @@ image.plot(gridded.val$xyCoords$x, gridded.val$xyCoords$y, mean.spatial.bias, as
 world(add = TRUE)
 title("Mean multimember hindcast bias")
 ```
--->
 
 ![Fig10-p:biasmap](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/bias_map2.png)
