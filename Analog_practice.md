@@ -28,7 +28,6 @@ During the practice we will perform analog downscaling of the System4 seasonal f
 
 1- Load all the GSN stations within the domain of analysis for the calibration period and the target season using the appropriate arguments of the `loadStationData` function. Explore the structure of the object returned and retrieve some key information like the station names and their codes, their altitude... Also, plot the annual time series for both stations (Note: you don't need to replicate exactly the example plot below).
 
-<!---
 ```R
 # Load station data
 gsn <- file.path(find.package("downscaleR"), "datasets/observations/GSN_Iberia")
@@ -44,8 +43,6 @@ for (i in 2:ncol(plot.data)) {
 legend("bottom", colnames(plot.data), col = 1:6, pch = 21, ncol = 2)
 title("Mean maximum temperature summer (JJA)")
 ```
--->
-
 ![Fig1-p:ts_tasmax](http://www.meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/PRACTICE_analogs/tasmax_annual_series.png)
 
 
