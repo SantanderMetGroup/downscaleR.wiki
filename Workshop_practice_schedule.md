@@ -21,7 +21,19 @@ AFTERNOON | [PRACTICE: using a climate data object](http://meteo.unican.es/work/
      | Wednesday 10 | Thursday 11 | Friday 12 |
 ---- | ------------ | ----------- | ----------|
 MORNING| <ol><li>[DEMO: Creation of a dataset (**downscaleR)**](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating-a-dataset)</li><li>[DEMO: Accessing ECOMS-UDG datasets (**ecomsUDG.Raccess**)](http://meteo.unican.es/ecoms-udg/RPackage/Examples)</li> <li>[DEMO: Validating and Visualizing ECOMS-UDG datasets (**ecomsUDG.Raccess**)](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)</li> |  [DEMO: Bias correction (**downscaleR**)](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo3_BC.html)  | <ol><li>[DEMO: perfect-prog downscaling (**downscaleR**)](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)</li><li>[PRACTICE: forecast downscaling (**downscaleR** + **ecomsUDG.Raccess**)](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)</li></ol>|
-AFTERNOON| PRACTICE: Drift analysis (**ecomsUDG.Raccess**)| [PRACTICE: bias correction (**downscaleR** + **ecomsUDG.Raccess**)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice) | <ol><li> DEMO: perfect-prog downscaling (**esd**)</li><li>PRACTICE: forecast downscaling (**esd**)</li></ol>|
+AFTERNOON| PRACTICE: Drift analysis (**ecomsUDG.Raccess**)| [PRACTICE: bias correction (**downscaleR** + **ecomsUDG.Raccess**)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice) | <ol><li> DEMO: [perfect-prog downscaling](http://meteo.unican.es/work/downscaler/aux/esd_data/specs-example.R) (**esd**)</li><li>PRACTICE: [forecast downscaling](http://meteo.unican.es/work/downscaler/aux/esd_data/specs-exercise.R) (**esd**)</li></ol>|
+
+## `esd` auxiliary R data
+
+To load the example R datasets:
+
+```R
+load(url("http://meteo.unican.es/work/downscaler/aux/esd_data/es.rda"), verbose = TRUE)
+load(url("http://meteo.unican.es/work/downscaler/aux/esd_data/Pr.spain.rda"), verbose = TRUE)
+load(url("http://meteo.unican.es/work/downscaler/aux/esd_data/slp.ncep.rda"), verbose = TRUE)
+load(url("http://meteo.unican.es/work/downscaler/aux/esd_data/SST.rda"), verbose = TRUE)
+load(url("http://meteo.unican.es/work/downscaler/aux/esd_data/Tx.spain.rda"), verbose = TRUE)
+```
 
 ***
 [Link to the ECOMS-UDG wiki](http://meteo.unican.es/ecoms-udg)
