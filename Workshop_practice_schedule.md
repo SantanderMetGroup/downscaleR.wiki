@@ -43,15 +43,7 @@ load(url("http://meteo.unican.es/work/downscaler/aux/esd_data/Tx.spain.rda"), ve
 [Link to the ECOMS-UDG wiki](http://meteo.unican.es/ecoms-udg)
 ***
 
-## Internet connection details
 
-There is a special user and password created for the SPECS training course.
-* Username: SPECS
-* Password: SPECS2645
-
-Please follow [this link](https://sdei.unican.es/Paginas/servicios/red_acceso/wifi_eng_guest.aspx) for login instructions.
-
-Due to the problems with the UNICAN-i Wi-Fi, we have installed another Wi-Fi named _**SPECS**_. The password of this network is _**SPECS2645**_. Then, we can use one of the three Wi-Fi available: UNICAN-i, eduroam or SPECS.
 
 
 
