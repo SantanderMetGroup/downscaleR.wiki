@@ -6,8 +6,8 @@ devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable",
                            "SantanderMetGroup/downscaleR@stable",
                            "SantanderMetGroup/ecomsUDG.Raccess@stable"))
 require(ecomsUDG.Raccess)
-library(verification)
-library(RColorBrewer)
+require(verification)
+require(RColorBrewer)
 
 loginECOMS_UDG('username', 'password')
 
