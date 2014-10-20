@@ -36,7 +36,10 @@ obs <- loadECOMS(dataset = "WFDEI", var=var,
 obs <- interpGridData(obs, new.grid = getGrid(prd), method = "nearest")
 ```
 
-### Tercile plot
+### Tercile plot*
+
+*This function is already integrated in `downscaleR`
+
 
 ```R
 tercileValidation(prd, obs = obs)
