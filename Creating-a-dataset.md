@@ -12,11 +12,11 @@ An NcML document is an XML document that uses NcML, and defines a dataset. The p
 
 In `downscaleR`, the NcML representation of a dataset will be often referred to simply as a "dataset".
 
-Extended examples on how to create/modify NcML datasets can be accessed at [the NcML tutorial](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/ncml/Tutorial.html) and [the NcML cookbox](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/ncml/Cookbook.html)  
+Extended examples on how to create/modify NcML datasets can be accessed at [the NcML tutorial](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/ncml/Tutorial.html) and [the NcML cookbook](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/ncml/Cookbook.html)  
 
 ## Creation of a dataset using downscaleR
 
-In many occasion, climate data (reanalysis, GCM, gridded observations) are stored as collections of netCDF files living in a directory with or without subdirectories. This may contain just one file per variable (as in this example), or more complex configurations such as several files per variable, partitioned by time periods, or one subdirectory per variable. All these situations are automatically handled by the function `makeAggregatedDataset`.
+In many occasions, climate data (reanalysis, GCM, gridded observations) are stored as collections of netCDF files living in a directory with or without subdirectories. This may contain just one file per variable (as in this example), or more complex configurations such as several files per variable, partitioned by time periods, or one subdirectory per variable. All these situations are automatically handled by the function `makeAggregatedDataset`.
 
 With the `downscaleR` installation, there is a built-in netCDF dataset that serves as a first example:
 
@@ -46,7 +46,7 @@ makeAggregatedDataset(source.dir = dir, ncml.file = "/home/user/temp/ncml_test.n
 Use 'dataInventory' to obtain a description of the dataset
 ```
 
-The new dataset has been created in the destination indicated in the `ncml.file` argument. Now, it is possible to make an inventory or load any or all the variables, as indicated in the section [Accessing Gridded Datasets](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets). For instance:
+The new dataset has been created in the destination given by the `ncml.file` argument. Now, it is possible to make an inventory or load any or all the variables, as indicated in the section [Accessing Gridded Datasets](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets). For instance:
 
 ```R
 di <- dataInventory(dataset = "/home/user/temp/ncml_test.ncml")
