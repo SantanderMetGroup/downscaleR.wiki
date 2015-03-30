@@ -15,15 +15,15 @@ The bias correction methods implemented in downscaleR are included in the functi
 This is the simplest bias correction method, which consists on adding the mean change signal to the observations (delta method). This method corresponds to case g=1 and f=0 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable but it is preferable not to apply it to bounded variables (e.g. precipitation, wind speed, etc.) because values out of range could be obtained.
 
 ```R
-# We estimate the unbiased simulation: Delta Method
+# Applying the Delta Method
 sim <- biasCorrection (obs, pred, sim, method = "delta")
 ```
 
 * **Unbiasing**
-This method is very similar to the delta method but, in this case, the correction consist on adding to the simulation the mean diference between the observations and the simulation in the train period. This method is preferably applicable to unbounded variables (e.g. temperature).
+This method is similar to the above Delta Method but, in this case, the correction (mean difference between the observations and the model output) is added to the model output series. Similarly to the previous case, this method is applicable to unbounded variables (e.g. temperature).
 
 ```R
-# We estimate the unbiased simulation: Unbiasing
+# Applying the Unbiasing method
 sim <- biasCorrection (obs, pred, sim, method = "unbiasing")
 ```
 * **Scaling**
