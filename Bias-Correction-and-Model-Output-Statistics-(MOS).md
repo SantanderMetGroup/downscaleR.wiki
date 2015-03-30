@@ -23,21 +23,21 @@ sim <- biasCorrection (obs, pred, sim, method = "delta")
 This method is similar to the above Delta Method but, in this case, the correction (mean difference between the observations and the model output) is added to the model output series. Similarly to the previous case, this method is applicable to unbounded variables (e.g. temperature).
 
 ```R
-# Applying the Unbiasing method
+# Applying the Unbias method
 sim <- biasCorrection (obs, pred, sim, method = "unbiasing")
 ```
 * **Scaling**
 This method consists on scaling the simulation by the quotient of the mean observed and simulated in the train period. This method is preferably applicable to variables with a lower bound, such as precipitation, because it preserves the frequency also. 
 
 ```R
-# We estimate the unbiased simulation: Scaling
+# Applying the Scaling method
 sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1)
 ```
 * **Quantile-Quantile Mapping (qqmap)**
-This is a very extended bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantiles. This is equivalent to f=g=1 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable.
+This is the most popular bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantiles. This is equivalent to f=g=1 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable.
 
 ```R
-# We estimate the unbiased simulation: QQ-Map
+# Applying the quantile-quantile (QQ-Map) method
 # Temperature or other variable
 sim <- biasCorrection (obs, pred, sim, method = "qqmap") 
 # In the case of precipitation we should include the threshold considered of wet/dry days
@@ -48,15 +48,15 @@ sim <- biasCorrection (obs, pred, sim, method = "qqmap", pr.threshold = 1)
 This method is based on the initial assumption that both observed and simulated intensity distributions are well approximated by the gamma distribution, therefore is a parametric q-q map that uses the theorical instead of the empirical distribution. It is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9). It is only applicable to precipitation.
 
 ```R
-# We estimate the unbiased simulation: Piani et al. 2010
+# Applying the Piani method
 sim <- biasCorrection (obs, prd, sim, method = "piani", pr.threshold = 1)
 ```
 
-* **ISI-MIP**
+* **The multi-variable ISI-MIP method**
 Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-219-2013.pdf) proposed a new bias correction methodology within the ISI-MIP Project, the first Inter-Sectoral Impact Model Intercomparison Project, funded by the German Federal Ministry of Education and Research (BMBF). This method has been developed to preserve the change signal (trend, climate change signal, etc.) and can be applied to several variables (precipitation, mean, maximum and minimum temperature, windspeed and eastward/northward components, radiation, pressure and humidity). The main difference with the rest of bias correction methods shown previously is that the ISI-MIP method includes dependencies between some variables. That is, to correct some of the variables (maximum/minimum temperatures and eastward/northward wind components) others are needed (mean temperature and windspeed). Then, this method can not be included in the biasCorrection function and we should use the isimip function.
 
 ```R
-# We estimate the unbiased simulation: ISI-MIP
+# Applying the ISI-MIP method
 # Temperature or other variable:
 sim <- isimip(obs, prd, sim)
 # In the case of precipitation we should include the threshold considered of wet/dry days:
