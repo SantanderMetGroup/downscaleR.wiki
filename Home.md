@@ -14,11 +14,11 @@
  1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)
  2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)
  [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
-4. Statistical Downscaling Methods
- 1. [Bias Correction and Model Output Statistics (MOS)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
-    1. [Demo tutorial](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo3_BC.html)
+4. Statistical Downscaling 
+ 1. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
+    1. [Bias Correction Methods in a cross-validation framework](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo3_BC.html)
     2. [Practice for hands-on trainning](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
- 2. [Perfect Prog Downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
+ 2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
     2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
 
