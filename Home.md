@@ -16,7 +16,7 @@
  [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
 4. Statistical Downscaling 
  1. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
-    1. [Bias Correction Methods in a cross-validation framework](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo3_BC.html)
+    1. [Bias Correction Methods in a cross-validation framework](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_bias_correction_methods.html)
     2. [Practice for hands-on trainning](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
  2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
