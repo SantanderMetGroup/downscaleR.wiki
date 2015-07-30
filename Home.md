@@ -4,7 +4,7 @@
 
 **downscaleR** provides a framework for climate data access and handling. These are the main characteristics of the downcaleR's climate data format:
 
-1. Model Data (reanalysis and seasonal forecasts) and other gridded datasets
+1. Model Data (reanalysis and seasonal forecasts)
  1. [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
  2. Access to seasonal forecast data (dealing with lead month and members) for a number of hindcasts (NCEP CFSv2, etc.) is provided in the [ecomsUDG.Raccess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) package.
 2. Observations (station and gridded data)
