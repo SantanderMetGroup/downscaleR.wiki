@@ -9,7 +9,7 @@
  2. [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
 2. Model Data (reanalysis and seasonal forecasts) and other gridded datasets
  1. [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
- 2. An extension for seasonal forecast data (dealing with lead month and members) is provided in the [ecomsUDG.Raccess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) package.
+ 2. An extension to access seasonal forecast data (dealing with lead month and members) for a number of hindcasts (NCEP CFSv2, etc.) is provided in the [ecomsUDG.Raccess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) package.
 3. Visualizing and validating seasonal forecasts
  1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)
  2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)
