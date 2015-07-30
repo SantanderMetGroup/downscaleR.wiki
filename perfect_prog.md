@@ -15,6 +15,12 @@ This assumption provides a simple algorithm to downscale the local occurrence of
 
 In particular, in [this demo](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo#1-aim-of-this-demo) we apply the deterministic nearest neighbor method (e.g. Cubasch _et al._ 1996; Gutiérrez _et al._ 2013; Bedia _et al._ 2013), by which only the closest analog (in the sense of the Euclidean distance) is considered. Then, **_Y_**_si_ = **Y**_sa(i)_ and, hence, both the spatial and inter-variable (or physical) dependence structure of the observational data is preserved in the downscaled series. However, other approaches are possible, as for instance the random selection of one neighbour from the _k_-nearest, where _k_ is a user-defined number of closest neighbours to be retained, or the assignation of their mean value (see the function's help for more details).
 
+## Linear Regression
+
+## Generalized Linear Regression
+
+## Conditioning to weather types
+
 ***
 
 # References
