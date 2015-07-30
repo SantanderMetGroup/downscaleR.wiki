@@ -25,9 +25,10 @@
     2. [Application to Seasonal Forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
  2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. Simple application of the analog method
-    2. Simple application of linear and generalized linear regression
-    3. Conditioning to weather types
-    4. Application to Seasonal Forecasts
+    2. Simple application of linear regression
+    3. Simple application of Generalized Linear Regression (GLM)
+    4. Conditioning to Weather Types
+    5. Application to Seasonal Forecasts
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
     2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
 
