@@ -20,10 +20,14 @@
  [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
 5. Statistical Downscaling Methods (SDMs)
  1. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
-    1. [Simple applications of the techniques](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_bias_correction_methods.html)
-    1. Working with a moving window (introducing seasonality)
+    1. [Simple application of the methods](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_bias_correction_methods.html)
+        1. Working with a moving window (introducing seasonality)
     2. [Application to Seasonal Forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
  2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
+    1. Simple application of the analog method
+    2. Simple application of linear and generalized linear regression
+    3. Conditioning to weather types
+    4. Application to Seasonal Forecasts
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
     2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
 
