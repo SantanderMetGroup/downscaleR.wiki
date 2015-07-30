@@ -4,20 +4,25 @@
 
 **downscaleR** provides a framework for climate data access and handling. These are the main characteristics of the downcaleR's climate data format:
 
-1. Weather station data
- 1. [Standard ASCII Stations Data Format](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
+1. Observations (station and gridded data)
+ 1. [Standard (ASCII) format for station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
  2. [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
+ 3. Accessing and loading gridded datasets
 2. Model Data (reanalysis and seasonal forecasts) and other gridded datasets
  1. [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
- 2. An extension to access seasonal forecast data (dealing with lead month and members) for a number of hindcasts (NCEP CFSv2, etc.) is provided in the [ecomsUDG.Raccess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) package.
-3. Visualizing and validating seasonal forecasts
+ 2. Access to seasonal forecast data (dealing with lead month and members) for a number of hindcasts (NCEP CFSv2, etc.) is provided in the [ecomsUDG.Raccess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) package.
+3. Standard data transformation
+ 1. Principal Components (and EOFs)
+ 2. Clustering with k-means
+4. Visualizing and validating seasonal forecasts
  1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)
  2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)
  [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
-4. Statistical Downscaling 
+5. Statistical Downscaling Methods (SDMs)
  1. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
-    1. [Bias Correction Methods in a cross-validation framework](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_bias_correction_methods.html)
-    2. [Practice for hands-on trainning](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
+    1. [Simple applications of the techniques](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_bias_correction_methods.html)
+    1. Working with a moving window (introducing seasonality)
+    2. [Application to Seasonal Forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
  2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
     2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
