@@ -23,7 +23,7 @@
     2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
 
 ***
-![](http://www.meteo.unican.es/files/logos/logo_specs.png) The development of this package has been supported by the SPECS project (***) and was used in the [SPECS HANDS-ON TRAINING SCHOOL](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) (10-12 Sep 2014).
+![](http://www.meteo.unican.es/files/logos/logo_specs.png) The development of this package has been supported by the SPECS project (***) and was used in the [SPECS hands-on training school on seasonal forecasting and downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) held in Santander (Spain), from 10-12 September 2014.
 
 <!---
 * [Validation of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Validation) (DOLO?)
