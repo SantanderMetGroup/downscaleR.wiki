@@ -10,7 +10,7 @@
 2. Observations (station and gridded data)
  1. [Standard (ASCII) format for station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
  2. [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
- 3. Accessing and loading gridded datasets
+ 3. Accessing and loading gridded data
 3. [Standard data transformation] (https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
  1. Principal Components (and EOFs)
  2. Clustering with k-means
