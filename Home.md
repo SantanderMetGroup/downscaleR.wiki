@@ -5,14 +5,14 @@
 **downscaleR** provides a framework for climate data access and handling. These are the main characteristics of the downcaleR's climate data format:
 
 1. Model Data (reanalysis and seasonal forecasts)
- 1. [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
+ 1. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDaccessingGridData.html)
  2. Access to seasonal forecast data (dealing with lead month and members) for a number of hindcasts (NCEP CFSv2, etc.) is provided in the [ecomsUDG.Raccess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) package.
 2. Observations (station and gridded data)
- 1. [Standard (ASCII) format for station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
- 2. [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
- 3. Accessing and loading grid data
-3. [Standard data transformation] (https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
- 1. Principal Components (and EOFs)
+ 1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html)
+ 2. [Accessing and loading station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OaccessingLoadingStationData.html)
+ 3. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OaccessingGridData.html)
+3. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
+ 1. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTprinCompEOF.html)
  2. Clustering with k-means
 4. Visualizing and validating seasonal forecasts
  1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)
@@ -24,13 +24,12 @@
         1. [Working with a moving window (introducing seasonality)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BSexampleOfMovingWindow.html)
     2. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BCseasonalForecast.html)
  2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
-    1. Simple application of the analog method
+    1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimleApplicationAnalogs.html) 
     2. Simple application of linear regression
     3. Simple application of Generalized Linear Regression (GLM)
     4. Conditioning to Weather Types
-    5. Application to Seasonal Forecasts
-    1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
-    2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
+    5. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimleApplicationAnalogs.html) 
+   
 
 ***
 ![](http://www.meteo.unican.es/files/logos/logo_specs.png) The development of this package has been supported by the SPECS project (***) and was used in the [SPECS hands-on training school on seasonal forecasting and downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) held in Santander (Spain), from 10-12 September 2014.
