@@ -19,19 +19,16 @@ This is the simplest bias correction method, which consists on adding the mean c
 sim <- biasCorrection (obs, pred, sim, method = "delta")
 ```
 
-* **Unbiasing**
-This method is similar to the above Delta Method but, in this case, the correction (mean difference between the observations and the model output) is added to the model output series. Similarly to the previous case, this method is applicable to unbounded variables (e.g. temperature).
+***Scaling**
+This method is very similar to the delta method but, in this case, the correction consist on scaling the simulation with the difference (`scaling.type = "additive"`) or quotient (`scaling.type = "multiplicative"`) between the mean of the observations and the simulation in the train period. The *additive* version is preferably applicable to unbounded variables (e.g. temperature) and the *multiplicative* to variables with a lower bound (e.g. precipitation, because it also preserves the frequency). 
 
-```R
-# Applying the Unbias method
-sim <- biasCorrection (obs, pred, sim, method = "unbiasing")
-```
-* **Scaling**
-This method consists on scaling the simulation by the quotient of the mean observed and simulated in the train period. This method is preferably applicable to variables with a lower bound, such as precipitation, because it preserves the frequency also. 
+See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/npg-19-623-2012.html) for a comparison with more sophisticated methods considering the scaling method as a benchmark. 
 
 ```R
 # Applying the Scaling method
-sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1)
+sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1, scaling.type = "additive")
+sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1, scaling.type = "multiplicative")
+
 ```
 * **Quantile-Quantile Mapping (qqmap)**
 This is the most popular bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantiles. This is equivalent to f=g=1 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable.
