@@ -19,7 +19,7 @@ This is the simplest bias correction method, which consists on adding the mean c
 sim <- biasCorrection (obs, pred, sim, method = "delta")
 ```
 
-***Scaling**
+* **Scaling**
 This method is very similar to the delta method but, in this case, the correction consist on scaling the simulation with the difference (`scaling.type = "additive"`) or quotient (`scaling.type = "multiplicative"`) between the mean of the observations and the simulation in the train period. The *additive* version is preferably applicable to unbounded variables (e.g. temperature) and the *multiplicative* to variables with a lower bound (e.g. precipitation, because it also preserves the frequency). 
 
 See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/npg-19-623-2012.html) for a comparison with more sophisticated methods considering the scaling method as a benchmark. 
@@ -30,24 +30,34 @@ sim1 <- biasCorrection (obs, pred, sim, method = "scaling", scaling.type = "addi
 sim2 <- biasCorrection (obs, pred, sim, method = "scaling", scaling.type = "multiplicative", pr.threshold = 1)
 
 ```
-* **Quantile-Quantile Mapping (qqmap)**
+* **Empirical Quantile Mapping (eQM)**
 This is the most popular bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantiles. This is equivalent to f=g=1 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable.
 
 ```R
-# Applying the quantile-quantile (QQ-Map) method
+# Applying the quantile-quantile (eQM) method
 # Temperature or other variable
-sim <- biasCorrection (obs, pred, sim, method = "qqmap") 
+sim <- biasCorrection (obs, pred, sim, method = "eqm") 
 # In the case of precipitation we should include the threshold considered of wet/dry days
-sim <- biasCorrection (obs, pred, sim, method = "qqmap", pr.threshold = 1)
+sim <- biasCorrection (obs, pred, sim, method = "eqm", pr.threshold = 1)
 ```
 
-* **Piani**
+* **Parametric Quantile Mapping: gamma distribution (gQM)**
 This method is based on the initial assumption that both observed and simulated intensity distributions are well approximated by the gamma distribution, therefore is a parametric q-q map that uses the theorical instead of the empirical distribution. It is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9). It is only applicable to precipitation.
 
 ```R
-# Applying the Piani method
-sim <- biasCorrection (obs, prd, sim, method = "piani", pr.threshold = 1)
+# Applying the gQM method
+sim <- biasCorrection (obs, prd, sim, method = "gqm", pr.threshold = 1)
 ```
+
+* **Parametric Quantile Mapping: gamma and Generalized Pareto Distribution (gpQM)**
+This method was proposed by [Gutjahr and Heinemann 2013](http://link.springer.com/article/10.1007/s00704-013-0834-z). It is also a parametric quantile mapping based on a gamma and Generalized Pareto Distribution (GPD). By default, the threshold above which the GPD is fitted is the 95th percentile of the observed and the predicted wet-day distribution, respectively. The user can specify a different threshold by modifying the parameter theta, by giving the observational (predicted) threshold in the first (second) row and Nnodes columns.
+
+```R
+# Applying the gpQM method
+sim <- biasCorrection (obs, prd, sim, method = "gpqm", pr.threshold = 1)
+```
+
+
 
 * **The multi-variable ISI-MIP method**
 Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-219-2013.pdf) proposed a new bias correction methodology within the ISI-MIP Project, the first Inter-Sectoral Impact Model Intercomparison Project, funded by the German Federal Ministry of Education and Research (BMBF). This method has been developed to preserve the change signal (trend, climate change signal, etc.) and can be applied to several variables (precipitation, mean, maximum and minimum temperature, windspeed and eastward/northward components, radiation, pressure and humidity). The main difference with the rest of bias correction methods shown previously is that the ISI-MIP method includes dependencies between some variables. That is, to correct some of the variables (maximum/minimum temperatures and eastward/northward wind components) others are needed (mean temperature and windspeed). Then, this method can not be included in the biasCorrection function and we should use the isimip function.
