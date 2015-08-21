@@ -26,8 +26,8 @@ See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/
 
 ```R
 # Applying the Scaling method
-sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1, scaling.type = "additive")
-sim <- biasCorrection (obs, pred, sim, method = "scaling", pr.threshold = 1, scaling.type = "multiplicative")
+sim1 <- biasCorrection (obs, pred, sim, method = "scaling", scaling.type = "additive", pr.threshold = 1)
+sim2 <- biasCorrection (obs, pred, sim, method = "scaling", scaling.type = "multiplicative", pr.threshold = 1)
 
 ```
 * **Quantile-Quantile Mapping (qqmap)**
