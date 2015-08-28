@@ -24,11 +24,11 @@
         1. [Working with a moving window (introducing seasonality)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BSexampleOfMovingWindow.html)
     2. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BCseasonalForecast.html)
  2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
-    1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimleApplicationAnalogs.html) 
+    1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimpleApplicationAnalogs.html) 
     2. Simple application of linear regression
     3. Simple application of Generalized Linear Regression (GLM)
     4. Conditioning to Weather Types
-    5. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimleApplicationAnalogs.html) 
+    5. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPapplycationSeasonalForecast.html) 
    
 
 ***
