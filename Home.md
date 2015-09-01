@@ -18,11 +18,11 @@ This wiki provides an up-to-date description of the package functionalities, wit
  3. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTprinCompEOF.html)
  4. Clustering and Weather Types
 4. Visualizing and validating seasonal forecasts
-<!--
- 1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)
+
+ <!--1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)-->
  2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)
  [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
--->
+
 5. Statistical Downscaling Methods (SDMs)
  1. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BCSimpleApplication_station.html)
