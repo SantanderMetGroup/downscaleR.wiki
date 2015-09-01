@@ -20,7 +20,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
 4. Visualizing and validating seasonal forecasts
 
  <!--1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)-->
- 2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)
+ <!--2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)-->
  [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
 
 5. Statistical Downscaling Methods (SDMs)
