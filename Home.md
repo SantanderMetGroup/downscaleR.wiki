@@ -2,12 +2,9 @@
 
 **downscaleR** is an R package for climate data access and analysis, with a special focus on empirical-statistical downscaling of daily data.  Although this package has been essentially conceived for seasonal forecasting, most of its functionality can be also applied in the framework of climate change studies. The functionalities of **downscaleR** are enhanced by the [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package which allows to remotely access data from several state-of-the-art climate observations, reanalysis and seasonal forecasting databases stored at the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg) (take a look at the current [ECOMS-UDG catalog](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/listofvariables)).
 
-The recommended installation procedure is to use the `install_github` command from the devtools R package. 
-```R
-￼devtools::install_github(c("SantanderMetGroup/downscaleR.java","SantanderMetGroup/downscaleR"))
-```
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
+0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
 1. Model Data (reanalysis and seasonal forecasts)
  1. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDaccessingGridData.html)
  2. Access to seasonal forecast data (dealing with lead month and members) for a number of hindcasts (NCEP CFSv2, etc.) is provided in the [ecomsUDG.Raccess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) package.
