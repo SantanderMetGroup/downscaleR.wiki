@@ -1,6 +1,6 @@
 # What is downscaleR?
 
-**downscaleR** is a R package for climate data access and analysis, with a special focus on empirical-statistical downscaling of daily forecast data. **downscaleR** is also the basis of the [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package for remote access to several climate databases stored at the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg), including various state-of-the-art seasonal forecasts. Although this package has been essentially conceived for seasonal forecasting, most of its functionality can be also applied in the framework of climate change studies.
+**downscaleR** is a R package for climate data access and analysis, with a special focus on empirical-statistical downscaling of daily data. **downscaleR** is also the basis of the [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package for remote access to several climate databases stored at the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg), including various state-of-the-art seasonal forecasts. Although this package has been essentially conceived for seasonal forecasting, most of its functionality can be also applied in the framework of climate change studies.
 
 **downscaleR** provides a framework for climate data access and handling. These are the main characteristics of the downcaleR's climate data format:
 
