@@ -14,7 +14,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
  3. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OaccessingGridData.html)
 3. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
  1. [Subsetting](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTsubsetting.html)
- 2. Regridding and interpolation
+ 2. [Regridding and interpolation](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTregridding.html)
  3. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTprinCompEOF.html)
  4. Clustering and Weather Types
 4. Visualizing and validating seasonal forecasts
