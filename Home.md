@@ -36,7 +36,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
  2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimpleApplicationAnalogs.html) 
     2. Simple application of linear regression
-    3. Simple application of Generalized Linear Regression (GLM)
+    3. [Simple application of Generalized Linear Regression (GLM)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimpleApplicationGlm.html) 
     4. Conditioning to Weather Types
     5. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPapplycationSeasonalForecast.html) 
    
