@@ -1,34 +1,48 @@
-# What is downscaleR?
+# downscaleR: An R package for Statistical Downscaling
 
-**downscaleR** is a R package for climate data access and analysis, with a special focus on empirical-statistical downscaling of daily forecast data. **downscaleR** is also the basis of the [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package for remote access to several climate databases stored at the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg), including various state-of-the-art seasonal forecasts. Although this package has been essentially conceived for seasonal forecasting, most of its functionality can be also applied in the framework of climate change studies.
+**downscaleR** is an R package for climate data access and analysis, with a special focus on empirical-statistical downscaling of daily data.  Although this package has been essentially conceived for seasonal forecasting, most of its functionality can be also applied in the framework of climate change studies. 
 
-**downscaleR** provides a framework for climate data access and handling. These are the main characteristics of the downcaleR's climate data format:
+A special emphasis has been done on easing data access, responding to the particular needs of the statistical downscaling community, but also to other climate data users from different disciplines, in a most efficient way. On the one hand, data access can be performed either locally or remotely in a user-transparent way, shifting from the classical file-oriented philosophy to the dataset-driven data access, enormously simplifying the data gathering process while providing the maximum flexibility regarding file structure and formats. On the other hand, a special focus has been done on data homogenization. 
 
-1. Weather station data
- 1. [Standard ASCII Stations Data Format](https://github.com/SantanderMetGroup/downscaleR/wiki/Observation-Data-format)
- 2. [Accessing and loading station data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Station-Data)
-2. Model Data (reanalysis and seasonal forecasts) and other gridded datasets
- 1. [Accessing and loading grid data](https://github.com/SantanderMetGroup/downscaleR/wiki/Accessing-Gridded-Datasets)
- 2. Extension for seasonal forecast data (dealing with lead month and members): The workhorse for loading seasonal forecast data is the `loadECOMS` function from the [ecomsUDG.Raccess](http://meteo.unican.es/ecoms-udg/RPackage) package. Please refer to the [ECOMS-UDG wiki](https://meteo.unican.es/trac/wiki/EcomsUdg/RPackage/Examples) for worked examples.
-3. Visualizing and validating seasonal forecasts
- 1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)
- 2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)
- [DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)
-4. Statistical Downscaling Methods
- 1. [Bias Correction and Model Output Statistics (MOS)](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
-    1. [Demo tutorial](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_demo3_BC.html)
-    2. [Practice for hands-on trainning](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias_Correction_practice)
- 2. [Perfect Prog Downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
-    1. [Demo tutorial](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo)
-    2. [Practice for hands-on training](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_practice)
+The functionalities of **downscaleR** are enhanced by the [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package which allows to remotely access data from several state-of-the-art climate observations, reanalysis and seasonal forecasting databases stored at the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg) (take a look at the current [ECOMS-UDG catalog](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/listofvariables)).
+
+This wiki provides an up-to-date description of the package functionalities, with some worked examples:
+
+0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
+1. Model Data (reanalysis and seasonal forecasts)
+ 1. [Dataset definition](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDdatasetDefinition.html)
+ 2. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDaccessingGridData.html)
+ 3. [Access to remote datasets from ECOMS-UDG](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) (requires [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package).
+2. Observations (station and gridded data)
+ 1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html)
+ 2. [Accessing and loading station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OaccessingLoadingStationData.html)
+ 3. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OaccessingGridData.html)
+3. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
+ 1. [Subsetting](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTsubsetting.html)
+ 2. [Regridding and interpolation](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTregridding.html)
+ 3. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTprinCompEOF.html)
+ 4. Clustering and Weather Types
+4. Visualizing and validating seasonal forecasts
+
+ <!--1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)-->
+ <!--2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)-->
+ <!--[DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)-->
+
+5. Statistical Downscaling Methods (SDMs)
+ 1. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
+    1. [Simple application of the methods](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BCSimpleApplication_station.html)
+        1. [Working with a moving window (introducing seasonality)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BSexampleOfMovingWindow.html)
+    2. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/BCseasonalForecast.html)
+ 2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
+    1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimpleApplicationAnalogs.html) 
+    2. Simple application of linear regression
+    3. [Simple application of Generalized Linear Regression (GLM)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPsimpleApplicationGlm.html) 
+    4. Conditioning to Weather Types
+    5. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/PPapplycationSeasonalForecast.html) 
+   
 
 ***
-
-![](http://www.meteo.unican.es/files/logos/logo_specs.png)
-### [SPECS HANDS-ON TRAINING SCHOOL](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) (10-12 Sep 2014)
-
-
-
+![](http://www.meteo.unican.es/files/logos/logo_specs.png) The development of this package has been supported by the [SPECS](http://specs-fp7.eu) project (Grant Agreement 308378) and was used in the [SPECS hands-on training school on seasonal forecasting and downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) held in Santander (Spain), from 10-12 September 2014.
 
 <!---
 * [Validation of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Validation) (DOLO?)

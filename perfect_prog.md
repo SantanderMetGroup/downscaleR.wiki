@@ -6,13 +6,6 @@ The so called _perfect prognosis_ approach (_aka_ perfect prog) is based on the 
 2. The links between predictors and predictands should be temporally stable/stationary and
 3. The large–scale predictors must be realistically reproduced by the global climate model. For instance, predictors generally fulfilling these conditions for downscaling precipitation are sea–level pressure, humidity and geopotential.
 
-### EOF analysis
-
-It is common practice the application of data dimensionality techniques like principal component (EOF, empirical orthogonal functions) analysis. The use of EOFs ([see the example](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo#34-principal-components-and-eofs)) provides a number of advantages against the use of the raw predictors alone (Benestad, 2001; Gutiérrez et al., 2013), since it prevents from problems related to the multicollinearity of the spatial fields and also allows to filter-out high frequency variability which may not be properly linked to the local scale. Moreover, the typical spatial scale considered for the predictor fields vary according to the particular timescale. Large scale quasi hemispheric-like patterns are considered for monthly-seasonal timescales, whereas smaller domains (a few thousands of kilometres) are typically considered for daily applications (see, e.g. the analysis in Gutiérrez et al., 2004). Moreover, in the former case, ocean-derived variables (mainly SST) and climate oscillation indices (e.g. ENSO, NAO, AO, etc.) are additionally considered as predictors in some applications (see, e.g. Johansson et al., 1998). In **downscaleR**, the PCA/EOF analysis is undertaken by the `prinComp` function and related methods (`fieldFromPCs`, `plotEOF`...).
-
-
-There is a wide variety of methods and techniques used in the context of perfect prog downscaling. A popular method widely used for its relative simplicity if the analogs approach. This is the only available method so far in **downscaleR**, but many more currently under development will be available in future releases.
-
 
 ## Analog method
 
@@ -21,6 +14,12 @@ The analog method was introduced in the field of atmospheric science by Lorenz (
 This assumption provides a simple algorithm to downscale the local occurrence of the variables of interest **_Y_**_si_ from a given atmospheric pattern **X**_i_ (e.g. from the _i-th_ daily projection of a GCM). The local occurrence is estimated from the historical daily occurrences **Y**_s_**_a_**_(i)_ in a set of "analog dates" _**a**(i)_ within a calibration period (1991–2000 in this example). Under the _perfect prognosis_ approach, the atmospheric patterns in the calibration period are built using a reanalysis dataset and, hence, the analog dates correspond to those historical days with atmospheric reanalysis patterns closest to **_X_**_i_.
 
 In particular, in [this demo](https://github.com/SantanderMetGroup/downscaleR/wiki/analog_demo#1-aim-of-this-demo) we apply the deterministic nearest neighbor method (e.g. Cubasch _et al._ 1996; Gutiérrez _et al._ 2013; Bedia _et al._ 2013), by which only the closest analog (in the sense of the Euclidean distance) is considered. Then, **_Y_**_si_ = **Y**_sa(i)_ and, hence, both the spatial and inter-variable (or physical) dependence structure of the observational data is preserved in the downscaled series. However, other approaches are possible, as for instance the random selection of one neighbour from the _k_-nearest, where _k_ is a user-defined number of closest neighbours to be retained, or the assignation of their mean value (see the function's help for more details).
+
+## Linear Regression
+
+## Generalized Linear Regression
+
+## Conditioning to weather types
 
 ***
 
