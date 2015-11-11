@@ -1,0 +1,1 @@
+[easyVerification](https://github.com/MeteoSwiss/easyVerification/blob/master/inst/doc/ecoms_forecast_verification.pdf)
