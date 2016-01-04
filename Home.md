@@ -12,7 +12,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
 1. Observations and Model Data (reanalysis and seasonal forecasts)
  1. [Model Dataset definition](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDdatasetDefinition.html)
  2. Observations (station and gridded data)
-    2.1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html)
+    1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html)
  3. [Accessing and loading (local and remote) data with package loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)
 
  
