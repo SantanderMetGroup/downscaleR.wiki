@@ -11,7 +11,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
 1. Model Data (reanalysis and seasonal forecasts)
  1. [Dataset definition](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDdatasetDefinition.html)
- 2. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDaccessingGridData.html)
+ 2. [Accessing and loading (local and remote) data with package loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)
  3. [Access to remote datasets from ECOMS-UDG](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) (requires [ecomsUDG.Raccess](https://github.com/SantanderMetGroup/ecomsUDG.Raccess) package).
 2. Observations (station and gridded data)
  1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html)
