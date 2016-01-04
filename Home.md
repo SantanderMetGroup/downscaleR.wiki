@@ -18,7 +18,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
  2. [Accessing and loading station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OaccessingLoadingStationData.html)
  3. [Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OaccessingGridData.html)
 3. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
- 1. [Time aggregation]()
+ 1. [Time aggregation](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTtimeAggregation.html)
  2. [Subsetting](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTsubsetting.html)
  3. [Regridding and interpolation](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTregridding.html)
  4. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/SDTprinCompEOF.html)
