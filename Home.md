@@ -42,6 +42,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
    
 
 ***
+
 ![](http://www.meteo.unican.es/files/logos/logo_specs.png) The development of this package has been supported by the [SPECS](http://specs-fp7.eu) project (Grant Agreement 308378) and was used in the [SPECS hands-on training school on seasonal forecasting and downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) held in Santander (Spain), from 10-12 September 2014.
 
 <!---
