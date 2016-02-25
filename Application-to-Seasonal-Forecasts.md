@@ -6,7 +6,7 @@ The goal of this practice is to apply and analyze the bias correction techniques
 
 We will bias correct the seasonal forecasting data from the System4 model of 15 members using as reference the E-OBS gridded observation data. The corresponding available R objects in downscaleR are `EOBS_Iberia_tas` and `S4_Iberia_tas` for the train period 1991-2000 (observed period) and `S4_Iberia_tas_fut` for the test period 2001-2010 (non-observed period). All of them contain daily mean temperature for the winter season (type `help(EOBS_Iberia_tas)`, `help(S4_Iberia_tas)` and `help(S4_Iberia_tas_fut)` for more information).
 
-Given that downscaleR is part of a bundle of R packages developed by the SantanderMetGroup, the R data objects available with this package have been previously loaded with packages from the same bundle, these are `loadeR` and `loader.ECOMS`, the last is an extension of `loadeR` for seasonal forecasting data access and manipulation. 
+Given that downscaleR is part of a bundle of R packages developed by the [SantanderMetGroup](http://meteo.unican.es/en/main), the R data objects available with this package have been previously loaded with packages from the same bundle, these are [`loadeR`](https://github.com/SantanderMetGroup/loadeR) and [`loader.ECOMS`](https://github.com/SantanderMetGroup/loadeR.ECOMS), the last is an extension of `loadeR` for seasonal forecasting data access and manipulation. 
 
 
 ```{r}
