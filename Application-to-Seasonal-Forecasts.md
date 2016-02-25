@@ -1,0 +1,115 @@
+
+The goal of this practice is to apply and analyze the bias correction techniques shown in the previous demonstration ([3.1. Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)) to calibrate the direct output of the seasonal forecasting. 
+
+
+### Data
+
+We will bias correct the seasonal forecasting data from the System4 model of 15 members using as reference the E-OBS gridded observation data. The corresponding available R objects in downscaleR are `EOBS_Iberia_tas` and `S4_Iberia_tas` for the train period 1991-2000 (observed period) and `S4_Iberia_tas_fut` for the test period 2001-2010 (non-observed period). All of them contain daily mean temperature for the winter season (type `help(EOBS_Iberia_tas)`, `help(S4_Iberia_tas)` and `help(S4_Iberia_tas_fut)` for more information).
+
+Given that downscaleR is part of a bundle of R packages developed by the SantanderMetGroup, the R data objects available with this package have been previously loaded with packages from the same bundle, these are `loadeR` and `loader.ECOMS`, the last is an extension of `loadeR` for seasonal forecasting data access and manipulation. 
+
+
+```{r}
+# observation
+data(EOBS_Iberia_tas)
+obs <- EOBS_Iberia_tas
+
+# predictor
+data(S4_Iberia_tas)
+pred <- S4_Iberia_tas
+
+# predictor in the test period
+data(S4_Iberia_tas_fut)
+pred <- S4_Iberia_tas_fut
+```
+
+```r
+plotMeanField(obs)
+```
+
+Function `plotMeanField` let us to draw all the members of system4 data in the same figure. 
+
+```r
+plotMeanField(pred, multi.member = T)
+```
+### Bias correction applied to a observed period
+
+To attain spatial coherence before bias correcting, we will downgrade the native resolution of the observations to the hindcast (system4) resolution.
+
+```{r}
+obs <- interpData(obj = obs, new.Coordinates = getGrid(pred))
+
+```
+
+Next the eQM method of bias correction is applied using the function `biasCorrection` in downscaleR. In this particular example we illustrate an in-sample calibration approach (i.e., the bias correction parameters are estimated with all available data). Other approaches to account for the sampling error in these estimates may incorporate out-of-sample calibration. Note that out-of-sample strategies will be less prone to generate artificial skill due to overfitting. The definition of different periods for calibration and simulation can be specified through the arguments 'pred' and 'sim' respectively, that in this example (in-sample calibration) correspond to the same object. The consideration of the joint distribution of all members (important to preserve the multimember spread) is indicated through the argument `multi.member = TRUE`.
+
+```{r}
+cal <- biasCorrection(obs = obs,
+                               pred = pred,
+                               sim = pred,
+                               method = "eqm",
+                               multi.member = TRUE)
+
+```
+
+
+```{r}
+loc <- c(-5, 42)
+quickDiagnostics(obs, pred, cal, location = loc)
+```
+
+
+```{r}
+par(mfrow = c(1,3))
+plotMeanField(obs)
+plotMeanField(pred)
+plotMeanField(cal)
+```
+
+
+
+
+#Bias correction applied to a non-observed period
+
+Next the `eQM` and `scaling` methods of bias correction are applied, using different periods for calibration and simulation.
+
+
+```{r}
+# In the case of the temperature these are two of the bias correction methods available:
+cal1 <- biasCorrection(obs, pred, pred_fut, method = "scaling", 
+                       scaling.type = "multiplicative")
+cal2 <- biasCorrection(obs, pred, pred_fut, method = "eqm")
+# This is a plot that performs the mean of all stations
+tercileValidation(pred, obs = obs)# Raw skill
+```
+
+In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function `polygon` of the graphics package, including the multi-method mean  (scaling and eqm) for the corrected forecast (black line) and the direct output (red line). Next, an example for the last member considered (9) is shown.
+
+```{r}
+spatialMeanSim <- apply(pred_fut$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
+spatialMean <- matrix(data = NA, ncol = 2, nrow = length(spatialMeanSim))
+spatialMean[,1] <- apply(cal1$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
+spatialMean[,2] <- apply(cal2$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
+ens.mean <- rowMeans(spatialMean)
+dates <- as.POSIXlt(pred$Dates$start, tz="GMT")
+dates.test <- as.POSIXlt(pred_fut$Dates$start, tz="GMT")
+
+par(mfrow = c(1,1))
+plot(dates.test, ens.mean, ylim = range(spatialMean), ty = 'l', 
+     ylab = "Spatial Mean", xlab = "time")
+polygon(x = c(dates.test, rev(dates.test)), 
+        y = c(apply(spatialMean, MARGIN = 1, FUN = min, na.rm = TRUE), 
+              rev(apply(spatialMean, MARGIN = 1, FUN = max, na.rm = TRUE))), 
+        border = "transparent", col = rgb(0,0,1,.3))
+lines(dates.test, spatialMeanSim, col = "red")
+
+```
+
+***
+
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
+
+```{r}
+print(sessionInfo())
+
+```
