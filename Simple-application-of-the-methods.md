@@ -59,7 +59,7 @@ plotMeanField(pred)
 points(obs$xyCoords[,1], obs$xyCoords[,2],  cex = 2, pch = 17)
 ```
 
-![](http:/meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1.png)
 
 ###Bias correction methods
 
