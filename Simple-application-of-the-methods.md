@@ -56,7 +56,7 @@ Next the NCEP grid (pred) and the Igueldo station (obs) is plotted with `plotMea
 
 ```r
 plotMeanField(pred)
-points(obs$xyCoords[,1], obs$xyCoords[,2],  cex = 2, pch = 17, add = T)
+points(obs$xyCoords[,1], obs$xyCoords[,2],  cex = 2, pch = 17)
 ```
 
 ###Bias correction methods
