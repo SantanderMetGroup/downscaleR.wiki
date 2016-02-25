@@ -59,6 +59,8 @@ plotMeanField(pred)
 points(obs$xyCoords[,1], obs$xyCoords[,2],  cex = 2, pch = 17)
 ```
 
+![](http:/meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1)
+
 ###Bias correction methods
 
 The bias correction methods implemented can be classified into scaling- and distributional-based methods. The former ones consist of using an additive or multiplicative scaling factors (e.g. delta and scaling) to correct the model simulations. The latter methods are the so-called quantile mapping techniques that adjust empirically (eQM) or parametrically (gQM and gpQM) some features of the probability distribution function. 
