@@ -1,25 +1,10 @@
----
-title: 'Bias correction: simple application of the methods'
-author: '[downscaleR](https://github.com/SantanderMetGroup/downscaleR/wiki) package
-  for statistical downscaling, [Santander MetGroup](http://www.meteo.unican.es)'
-date: "Last update 11/08/2015"
-output:
-  html_document:
-    highlight: textmate
-    mathjax: https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML
-    number_sections: yes
-    theme: spacelab
-    toc: yes
-    toc_depth: 4
-  pdf_document:
-    fig_width: 5
-    highlight: default
-    number_sections: yes
-    toc: yes
-Extension: raw_tex
----
 
-***
+This is a worked example of the application of several bias correction methods. In order to show the way in which each method operates, in the next examples the correction is applied considering the same period for the train and test data (1991-2000), however, usually RCM or GCM are used for test.
+
+The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
+
+Instead of a single station, the observations might be multiple stations or gridded data. 
+
 
 ```r
 # If we have not installed the "devtools" library we should do it:
@@ -29,13 +14,6 @@ Extension: raw_tex
 # devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR@stable"))
 library(downscaleR)
 ```
-
-
-This is a worked example of the application of several bias correction methods. In order to show the way in which each method operates, in the next examples the correction is applied considering the same period for the train and test data (1991-2000), however, usually RCM or GCM are used for test.
-
-The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
-
-Instead of a single station, the observations might be multiple stations or gridded data. 
 
 #Data
 
@@ -74,7 +52,7 @@ pred.t <- NCEP_Iberia_tas
 ```
 
 
-Next the NCEP grid (pred) ant the Igueldo station (obs) is plotted with `plotMeanField`.
+Next the NCEP grid (pred) and the Igueldo station (obs) is plotted with `plotMeanField`.
 
 ```r
 plotMeanField(pred)
