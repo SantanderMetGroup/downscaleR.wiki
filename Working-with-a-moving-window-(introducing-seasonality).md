@@ -69,14 +69,21 @@ quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```r
 quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow2.png)
 
 WITH WINDOW:
 
 ```r
 quickDiagnostics(obs = obs, sim = pred, downscaled = wcal, location = loc)
+```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow3.png)
+
+
+```r
 quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = wcal.t, location = loc)
 ```
 
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow4.png)
 
 
 #### gQM
@@ -98,6 +105,7 @@ WITHOUT WINDOW:
 ```r
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow5.png)
 
 WITH WINDOW:
 
@@ -105,6 +113,7 @@ WITH WINDOW:
 quickDiagnostics(obs = obs, sim = pred, downscaled = wcal, location = loc)
 ```
 
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow6.png)
 
 
 
