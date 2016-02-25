@@ -15,11 +15,11 @@ Instead of a single station, the observations might be multiple stations or grid
 library(downscaleR)
 ```
 
-#Data
+###Data
 
 With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `loadeR` package (an R package for climate data access and manipulation) that can be installed also from its [GitHub repository](https://github.com/SantanderMetGroup/loadeR) (for more information go to the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)).
 
-##Observations
+####Observations
 
 In this example we will bias correct winter precipitation and mean temperature for the Igueldo station, using as observations data from the VALUE_ECA&D dataset, considering the period 1991-2000 (type `help(VALUE_Igueldo_tp)` and `help(VALUE_Igueldo_tas)`).
 
@@ -35,7 +35,7 @@ obs.t <- VALUE_Igueldo_tas
 
 ```
 
-##Predictors
+####Predictors
 
 
 **NCEP reanalysis** model data will be used as predictos and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
@@ -59,7 +59,7 @@ plotMeanField(pred)
 points(obs$xyCoords[,1], obs$xyCoords[,2],  cex = 2, pch = 17, add = T)
 ```
 
-#Bias correction methods
+###Bias correction methods
 
 The bias correction methods implemented can be classified into scaling- and distributional-based methods. The former ones consist of using an additive or multiplicative scaling factors (e.g. delta and scaling) to correct the model simulations. The latter methods are the so-called quantile mapping techniques that adjust empirically (eQM) or parametrically (gQM and gpQM) some features of the probability distribution function. 
 
@@ -82,7 +82,7 @@ The available properties to define the methods are:
 -theta (only for method 'gpqm'): upper threshold (and lower for the left tail of the distributions, if needed) above which values are fitted to a Generalized Pareto Distribution (GPD). Values below this threshold are fitted to a gamma (normal) distribution. By default, 'theta' is the 95th percentile (5th percentile for the left tail). 
 
 
-## Delta
+#### Delta
 
 This method consists on adding to the observations the mean change signal (delta method). It is applicable to any kind of variable but it is preferable to avoid it for bounded variables
 (e.g. precipitation, wind speed, etc.) because values out of the variable range could be obtained (e.g. negative wind speeds...).
@@ -116,7 +116,7 @@ quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
 ```
 
 
-## Scaling
+#### Scaling
 
 This method is very similar to the delta method but, in this case, the correction consist on scaling the simulation with the difference (`scaling.type = "additive"`) or quotient (`scaling.type = "multiplicative"`) between the mean of the observations and the simulation in the train period. The *additive* version is preferably applicable to unbounded variables (e.g. temperature) and the *multiplicative* to variables with a lower bound (e.g. precipitation, because it also preserves the frequency). 
 
@@ -138,7 +138,7 @@ quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
 ```
 
 
-## eQM
+#### eQM
 
 The empirical quantile mapping is a very extended bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantile.
 
@@ -157,7 +157,7 @@ quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
 
 
 
-## gQM
+#### gQM
 
 This parametric quantile mapping is based on the initial assumption that both observed and simulated intensity distributions are well approximated by the gamma distribution, therefore it uses the theorical instead of the empirical distribution. It is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9). It is only applicable to precipitation. 
 
@@ -173,7 +173,7 @@ quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 
 
 
-## gpQM
+#### gpQM
 
 This method was proposed by  [Gutjahr and Heinemann 2013](http://link.springer.com/article/10.1007/s00704-013-0834-z). It is also a parametric quantile mapping based on a gamma and Generalized Pareto Distribution (GPD). By default, the threshold above which the GPD is fitted is the 95th percentile of the observed and the predicted wet-day distribution, respectively. The user can specify a different threshold by modifying the parameter theta, by giving the observational (predicted) threshold in the first (second) row and Nnodes columns. 
 
