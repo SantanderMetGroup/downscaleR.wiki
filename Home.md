@@ -9,31 +9,18 @@ The functionalities of **downscaleR** are enhanced by the [ecomsUDG.Raccess](htt
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
-1. Observations and Model Data (reanalysis and seasonal forecasts)
- 1. [Model Dataset definition](http://meteo.unican.es/work/downscaler/wiki/html/MDdatasetDefinition.html)
- 2. Observations (station and gridded data)
-    1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/html/OformatStationData.html)
- 3. [Accessing and loading (local and remote) data with package loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)
-
- 
-3. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
+1. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
  1. [Time aggregation](http://meteo.unican.es/work/downscaler/wiki/html/SDTtimeAggregation.html)
  2. [Subsetting](http://meteo.unican.es/work/downscaler/wiki/html/SDTsubsetting.html)
  3. [Regridding and interpolation](http://meteo.unican.es/work/downscaler/wiki/html/SDTregridding.html)
  4. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/html/SDTprinCompEOF.html)
  5. Clustering and Weather Types
-4. Visualizing and validating seasonal forecasts
 
- <!--1. [Visualization](https://github.com/SantanderMetGroup/downscaleR/wiki/Visualization)-->
- <!--2. [Verification](https://github.com/SantanderMetGroup/downscaleR/wiki/Verification)-->
- <!--[DEMO: Tercile - Plot](http://meteo.unican.es/work/downscaler/GitHubWiki_downscaleR/WORKSHOP_SPECS/DEMO_R_intro/R_practice_BC.html)-->
-
-5. Statistical Downscaling Methods (SDMs)
- 1. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
+2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](http://meteo.unican.es/work/downscaler/wiki/html/BCSimpleApplication_station.html)
         1. [Working with a moving window (introducing seasonality)](http://meteo.unican.es/work/downscaler/wiki/html/BSexampleOfMovingWindow.html)
     2. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/html/BCseasonalForecast.html)
- 2. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
+3. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationAnalogs.html) 
     2. Simple application of linear regression
     3. [Simple application of Generalized Linear Regression (GLM)](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationGlm.html) 
