@@ -1,3 +1,4 @@
+
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
 1. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
  1. [Time aggregation](http://meteo.unican.es/work/downscaler/wiki/html/SDTtimeAggregation.html)
@@ -8,11 +9,12 @@
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
         1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working with a moving window (introducing seasonality))
-    2. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/html/BCseasonalForecast.html)
+    2. [Application to Seasonal Forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Application-to-Seasonal-Forecasts)
 3. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationAnalogs.html) 
     2. Simple application of linear regression
     3. [Simple application of Generalized Linear Regression (GLM)](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationGlm.html) 
     4. Conditioning to Weather Types
     5. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/html/PPapplycationSeasonalForecast.html) 
+   
    
