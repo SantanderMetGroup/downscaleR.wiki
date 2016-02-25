@@ -113,13 +113,15 @@ loc <- c(x,y)
 ```
 
 ```r
+# precipitation
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
 
-![Precipitation](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods2.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods2.png)
 
 
 ```r
+# temperature
 quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods3.png)
@@ -142,12 +144,14 @@ scaling.type = "additive")
 ```
 
 ```r
+# precipitation
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods4.png)
 
 
 ```r
+# temperature
 quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
 ```
 
@@ -166,11 +170,13 @@ cal.t <- biasCorrection (obs = obs.t, pred = pred.t, sim = pred.t, method = "eqm
 ```
 
 ```r
+# precipitation
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods6.png)
 
 ```r
+# temperature
 quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods7.png)
@@ -189,6 +195,7 @@ cal <- biasCorrection (obs = obs, pred = pred, sim = pred, method = "gqm")
 ```
 
 ```r
+# precipitation
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods8.png)
@@ -206,6 +213,7 @@ cal <- biasCorrection (obs = obs, pred = pred, sim = pred, method = "gpqm", thet
 ```
 
 ```r
+# precipitation
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
 
