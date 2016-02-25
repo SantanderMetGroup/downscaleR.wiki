@@ -38,7 +38,7 @@ plotMeanField(pred, multi.member = T)
 
 ### Bias correction applied to a observed period
 
-To attain spatial coherence before bias correcting, we will downgrade the native resolution of the observations to the hindcast (system4) resolution.
+To attain spatial coherence before bias correcting, we will downgrade the native resolution of the observations to the hindcast (system4) resolution with function `interpData`.
 
 ```{r}
 obs <- interpData(obj = obs, new.Coordinates = getGrid(pred))
@@ -55,7 +55,7 @@ cal <- biasCorrection(obs = obs,
                                multi.member = TRUE)
 
 ```
-
+Once we have calibrated the simulation for the test period, we can validate the result against the observational reference. This can be easily done for a selected location with function `quickDiagnostics`, that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
 ```{r}
 loc <- c(-5, 42)
@@ -63,6 +63,7 @@ quickDiagnostics(obs, pred, cal, location = loc)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts3.png)
 
+We can also plot the different grids and compare the spatial pattern.
 
 ```{r}
 par(mfrow = c(1,3))
@@ -75,9 +76,9 @@ plotMeanField(cal)
 
 
 
-#Bias correction applied to a non-observed period
+### Bias correction applied to a non-observed period
 
-Next the "eQM" and "scaling" methods of bias correction are applied, using different periods for calibration and simulation.
+Next the "eqm" and "scaling" methods of bias correction are applied, using different periods for calibration and simulation.
 
 
 ```{r}
@@ -90,7 +91,7 @@ tercileValidation(pred, obs = obs)# Raw skill
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts5.png)
 
-In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function `polygon` of the graphics package, including the multi-method mean  (scaling and eqm) for the corrected forecast (black line) and the direct output (red line). Next, an example for the last member considered (9) is shown.
+In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function `polygon` of the graphics package, including the multi-method mean  (scaling and eqm) for the corrected forecast (black line) and the direct output (red line). Next, an example for the last member considered (5) is shown.
 
 ```{r}
 spatialMeanSim <- apply(pred_fut$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
