@@ -17,7 +17,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
  5. Clustering and Weather Types
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
-        1. [Working with a moving window (introducing seasonality)](http://meteo.unican.es/work/downscaler/wiki/html/BSexampleOfMovingWindow.html)
+        1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working with a moving window (introducing seasonality))
     2. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/html/BCseasonalForecast.html)
 3. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationAnalogs.html) 
