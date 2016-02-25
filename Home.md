@@ -15,7 +15,6 @@ This wiki provides an up-to-date description of the package functionalities, wit
  3. [Regridding and interpolation](http://meteo.unican.es/work/downscaler/wiki/html/SDTregridding.html)
  4. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/html/SDTprinCompEOF.html)
  5. Clustering and Weather Types
-
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](http://meteo.unican.es/work/downscaler/wiki/html/BCSimpleApplication_station.html)
         1. [Working with a moving window (introducing seasonality)](http://meteo.unican.es/work/downscaler/wiki/html/BSexampleOfMovingWindow.html)
