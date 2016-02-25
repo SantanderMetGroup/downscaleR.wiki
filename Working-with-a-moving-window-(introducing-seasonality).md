@@ -27,9 +27,9 @@ pred.t <- NCEP_Iberia_tas
 ```
 
 
-#Bias correction
+###Bias correction
 
-## eQM
+#### eQM
 
 ```r
 
@@ -75,7 +75,7 @@ quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = wcal.t, location = loc)
 
 
 
-## gQM
+#### gQM
 
 ```r
 
