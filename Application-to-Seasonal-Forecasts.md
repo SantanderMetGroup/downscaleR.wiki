@@ -33,6 +33,9 @@ Function `plotMeanField` let us to draw all the members of system4 data in the s
 ```r
 plotMeanField(pred, multi.member = T)
 ```
+
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts2.png)
+
 ### Bias correction applied to a observed period
 
 To attain spatial coherence before bias correcting, we will downgrade the native resolution of the observations to the hindcast (system4) resolution.
@@ -58,6 +61,7 @@ cal <- biasCorrection(obs = obs,
 loc <- c(-5, 42)
 quickDiagnostics(obs, pred, cal, location = loc)
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts3.png)
 
 
 ```{r}
@@ -66,6 +70,7 @@ plotMeanField(obs)
 plotMeanField(pred)
 plotMeanField(cal)
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts4.png)
 
 
 
@@ -83,6 +88,7 @@ cal2 <- biasCorrection(obs, pred, pred_fut, method = "eqm")
 # This is a plot that performs the mean of all stations
 tercileValidation(pred, obs = obs)# Raw skill
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts5.png)
 
 In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function `polygon` of the graphics package, including the multi-method mean  (scaling and eqm) for the corrected forecast (black line) and the direct output (red line). Next, an example for the last member considered (9) is shown.
 
@@ -105,6 +111,7 @@ polygon(x = c(dates.test, rev(dates.test)),
 lines(dates.test, spatialMeanSim, col = "red")
 
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts6.png)
 
 ***
 
