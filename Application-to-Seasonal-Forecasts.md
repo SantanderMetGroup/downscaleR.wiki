@@ -20,12 +20,13 @@ pred <- S4_Iberia_tas
 
 # predictor in the test period
 data(S4_Iberia_tas_fut)
-pred <- S4_Iberia_tas_fut
+pred_fut <- S4_Iberia_tas_fut
 ```
 
 ```r
 plotMeanField(obs)
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts1.png)
 
 Function `plotMeanField` let us to draw all the members of system4 data in the same figure. 
 
