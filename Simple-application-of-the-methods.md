@@ -38,7 +38,7 @@ obs.t <- VALUE_Igueldo_tas
 ####Predictors
 
 
-**NCEP reanalysis** model data will be used as predictos and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
+NCEP reanalysis model data will be used as predictos and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
 
 ```r
 # precipitation
