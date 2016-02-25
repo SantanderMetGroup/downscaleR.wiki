@@ -64,7 +64,7 @@ WITHOUT WINDOW:
 ```r
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
-![](htto://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow1)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow1)
 
 ```r
 quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
