@@ -116,7 +116,7 @@ loc <- c(x,y)
 quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods2.png)
+![Precipitation](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods2.png)
 
 
 ```r
