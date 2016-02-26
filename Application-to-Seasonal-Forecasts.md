@@ -38,6 +38,13 @@ plotMeanField(pred, multi.member = T)
 
 ### Bias correction applied to a observed period
 
+To attain spatial coherence before bias correcting, we will downgrade the native resolution of the observations to the hindcast resolution.
+
+```r
+obs <- interpData(obj = obs, new.Coordinates = getGrid(pred))
+
+```
+
 Next the "eqm" method of bias correction is applied using the function `biasCorrection` in downscaleR. In this particular example we illustrate an in-sample calibration approach (i.e., the bias correction parameters are estimated with all available data). Other approaches to account for the sampling error in these estimates may incorporate out-of-sample calibration. Note that out-of-sample strategies will be less prone to generate artificial skill due to overfitting. The definition of different periods for calibration and simulation can be specified through the arguments 'pred' and 'sim' respectively, that in this example (in-sample calibration) correspond to the same object. The consideration of the joint distribution of all members (important to preserve the multimember spread) is indicated through the argument `multi.member = TRUE`.
 
 ```{r}
