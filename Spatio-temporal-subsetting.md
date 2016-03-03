@@ -50,14 +50,14 @@ data(NCEP_Iberia_tas)
 plotMeanField(NCEP_Iberia_tas)
 ```
 
-![](http://meteo.unican.es/work/downscaleR/wiki/figs/Manipulation2.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation2.png)
 
 ```r
 sub.geo <- subsetField(NCEP_Iberia_tas, lonLim = c(-1, 3), latLim = c(39,43))
 plotMeanField(sub.geo)
 
 ```
-![](http://meteo.unican.es/work/downscaleR/wiki/figs/Manipulation3.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation3.png)
 
 `subsetField` can be applied to a *multigrid*:
 
@@ -69,7 +69,7 @@ multi <- makeMultiField(NCEP_Iberia_tas, NCEP_Iberia_tp)
 plotMeanField(multi)
 ```
 
-![](http://meteo.unican.es/work/downscaleR/wiki/figs/Manipulation4.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation4.png)
 
 ```r
 sub.geo.multi <- subsetField(multi, lonLim = c(-1, 3), latLim = c(39,43))
@@ -77,7 +77,7 @@ plotMeanField(sub.geo.multi)
 
 ```
 
-![](http://meteo.unican.es/work/downscaleR/wiki/figs/Manipulation5.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation5.png)
 
 #### Grid from a multigrid:
 
@@ -87,13 +87,13 @@ sub.field <- subsetField(multi, var = "tp")
 plotMeanField(sub.field)
 
 ```
-![](http://meteo.unican.es/work/downscaleR/wiki/figs/Manipulation6.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation6.png)
 
 If the data is multimember, function `subsetFied` can also be applied to select some members.
 
 ***
 
-[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaler/wiki)
 
 
 ```r
