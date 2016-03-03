@@ -140,37 +140,13 @@ plotMeanGrid(PtoG)
 
 Function `timeAggregation` in `downscaleR` performs data transformation to the desired time scale ("daily", "monthly" or "annual") by specifying an aggregation function. In this example, daily precipitation data is loaded and the annual accumulated precipitation (sum of the daily precipitation) is obtained:
 
-* Download NCEP (model data) datasets:
 ```r
-dir.create("mydirectory")
-download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz",
-              destfile = "mydirectory/Iberia_NCEP.tar.gz")
-# Extract files from the tar.gz file
-untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
-# Path to the NCEP ncml file.
-ncep <- "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
-
-```
-* Loading precipitation for the period 1991-2000:
-
-```r
-tp <- loadGridData(ncep, 
-                   var = "tp", 
-                   lonLim = c(-12,10), 
-                   latLim = c(33,47),
-                   years = 1991:2000,
-                   dictionary = TRUE)
-
-## [2016-02-18 10:47:47] Defining homogeneization parameters for variable "tp"
-## [2016-02-18 10:47:47] Defining geo-location parameters
-## [2016-02-18 10:47:47] Defining time selection parameters
-## [2016-02-18 10:47:48] Retrieving data subset ...
-## [2016-02-18 10:47:48] Done
+data(NCEP_Iberia_tp)
 ```
 * Obtaining the annual accumulated precipitation:
 
 ```r
-tp_annual <- timeAggregation(tp, aggr.d = "sum", aggr.m = "sum", aggr.y = "sum")
+tp_annual <- timeAggregation(NCEP_Iberia_tp, aggr.d = "sum", aggr.m = "sum", aggr.y = "sum")
 
 ## Data is not sub-daily: aggr.d will be ignored
 ## Applying sum monthly aggregation function
@@ -184,7 +160,7 @@ tp_annual <- timeAggregation(tp, aggr.d = "sum", aggr.m = "sum", aggr.y = "sum")
 The message returned by the function reports that the input data is not sub-dalily, thus we could omit the `aggr.d` argument:
 
 ```r
-tp_annual <- timeAggregation(tp, aggr.m = "sum", aggr.y = "sum")
+tp_annual <- timeAggregation(NCEP_Iberia_tp, aggr.m = "sum", aggr.y = "sum")
 
 ## Applying sum monthly aggregation function
 ## [2016-02-18 10:47:48] Aggregating...
@@ -197,7 +173,7 @@ tp_annual <- timeAggregation(tp, aggr.m = "sum", aggr.y = "sum")
 Note that the aggregation is done by steps, this is, data is first monthly aggregated and then annually. However, `timeAggregation` allows the direct aggregation of daily data into annual data:
 
 ```r
-tp_annual <- timeAggregation(tp, aggr.y = "sum")
+tp_annual <- timeAggregation(NCEP_Iberia_tp, aggr.y = "sum")
 
 ## Applying sum annual aggregation function
 ## [2016-02-18 10:47:49] Aggregating...
@@ -206,7 +182,7 @@ tp_annual <- timeAggregation(tp, aggr.y = "sum")
 
 To obtain monthly data, argument `aggr.y` is omitted:
 ```r
-tp_monthly <- timeAggregation(tp, aggr.m = "sum")
+tp_monthly <- timeAggregation(NCEP_Iberia_tp, aggr.m = "sum")
 
 ## Applying sum monthly aggregation function
 ## [2016-02-18 10:47:49] Aggregating...
@@ -225,7 +201,7 @@ tp_annual <- timeAggregation(tp_monthly, aggr.y = "sum")
 ```r
 # Plots of the daily and annual precipitation
 par(mfrow = c(1,2))
-plotMeanGrid(tp)
+plotMeanGrid(NCEP_Iberia_tp)
 plotMeanGrid(tp_annual)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation14.png)
