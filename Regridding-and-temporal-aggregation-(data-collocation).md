@@ -13,10 +13,10 @@ plotMeanGrid(NCEP_Iberia_tas)
 
 Station data:
 ```r
-data(VALUE_tas)
+data(VALUE_Iberia_tas)
 
-x <- getCoordinates(VALUE_tas)$x
-y <- getCoordinates(VALUE_tas)$y
+x <- getCoordinates(VALUE_Iberia_tas)$x
+y <- getCoordinates(VALUE_Iberia_tas)$y
 plot(x,y, pch = 10, col = "blue")
 
 library(fields)
@@ -103,17 +103,17 @@ plotMeanGrid(GtoG.new)
 #### From grid to points
 
 ```r
-new.Coordinates <- list(x = obs$xyCoords[,1], y = obs$xyCoords[,2])
+new.Coordinates <- list(x = VALUE_Iberia_tas$xyCoords[,1], y = VALUE_Iberia_tas$xyCoords[,2])
 attr(new.Coordinates,"type") <- "location"
 
-t1000.djf.new <- interpData(t1000.djf, new.Coordinates = new.Coordinates, method = "bilinear")
+GtoP <- interpData(NCEP_Iberia_tas, new.Coordinates = new.Coordinates, method = "bilinear")
 
 ## [2016-02-18 10:47:46] Performing bilinear interpolation... may take a while
 ## [2016-02-18 10:47:47] Done
 
-x <- getCoordinates(t1000.djf.new)$x
-y <- getCoordinates(t1000.djf.new)$y
-plot(x,y,  pch = 10, col = "blue")
+x <- getCoordinates(GtoP)$x
+y <- getCoordinates(GtoP)$y
+plot(x, y,  pch = 10, col = "blue")
 
 library(fields)
 world(add=TRUE)
@@ -125,13 +125,13 @@ world(add=TRUE)
 #### From points to grid
 
 ```r
-new.Coordinates <- list(x = t1000.djf$xyCoords$x, y = t1000.djf$xyCoords$y)
+new.Coordinates <- list(x = NCEP_Iberia_tas$xyCoords$x, y = NCEP_Iberia_tas$xyCoords$y)
 # or...
-new.Coordinates <- getGrid(t1000.djf)
+new.Coordinates <- getGrid(NCEP_Iberia_tas)
 
-t1000.djf.new <- interpData(obs, new.Coordinates = new.Coordinates, method = "bilinear")
+PtoG <- interpData(VALUE_Iberia_tas, new.Coordinates = new.Coordinates, method = "bilinear")
 
-plotMeanGrid(t1000.djf.new)
+plotMeanGrid(PtoG)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation13.png)
