@@ -10,7 +10,7 @@ range(NCEP_Iberia_tas$Dates)
 ```
 
 ```r
-sub.time <- subsetField(NCEP_Iberia_tas, years = 1995:1998)
+sub.time <- subsetGrid(NCEP_Iberia_tas, years = 1995:1998)
 range(sub.time$Dates)
 
 ## [1] "1994-12-01 GMT" "1998-03-01 GMT"
@@ -47,33 +47,33 @@ str(sub.time)
 ```r
 
 data(NCEP_Iberia_tas)
-plotMeanField(NCEP_Iberia_tas)
+plotMeanGrid(NCEP_Iberia_tas)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation2.png)
 
 ```r
-sub.geo <- subsetField(NCEP_Iberia_tas, lonLim = c(-1, 3), latLim = c(39,43))
-plotMeanField(sub.geo)
+sub.geo <- subsetGrid(NCEP_Iberia_tas, lonLim = c(-1, 3), latLim = c(39,43))
+plotMeanGrid(sub.geo)
 
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation3.png)
 
-`subsetField` can be applied to a *multigrid*:
+`subsetGrid` can be applied to a *multigrid*:
 
 ```r
 data(NCEP_Iberia_tp)
 
-multi <- makeMultiField(NCEP_Iberia_tas, NCEP_Iberia_tp)
+multi <- makeMultiGrid(NCEP_Iberia_tas, NCEP_Iberia_tp)
 
-plotMeanField(multi)
+plotMeanGrid(multi)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation4.png)
 
 ```r
-sub.geo.multi <- subsetField(multi, lonLim = c(-1, 3), latLim = c(39,43))
-plotMeanField(sub.geo.multi)
+sub.geo.multi <- subsetGrid(multi, lonLim = c(-1, 3), latLim = c(39,43))
+plotMeanGrid(sub.geo.multi)
 
 ```
 
@@ -83,8 +83,8 @@ plotMeanField(sub.geo.multi)
 
 ```r
 
-sub.field <- subsetField(multi, var = "tp")
-plotMeanField(sub.field)
+sub.Grid <- subsetGrid(multi, var = "tp")
+plotMeanGrid(sub.Grid)
 
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation6.png)
