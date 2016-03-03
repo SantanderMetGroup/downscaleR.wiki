@@ -7,7 +7,7 @@ A special emphasis has been done on easing data access, responding to the partic
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
-1. [Standard data manipulation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
+1. Standard data manipulation
  1. [Creating multi-grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating multi-grids)
  2. [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
  3. [Regridding and temporal aggregation (data collocation)](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding and temporal aggregation (data collocation))
