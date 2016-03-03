@@ -24,30 +24,32 @@ pred <- makeMultiGrid(NCEP_Iberia_tas, NCEP_Iberia_tp)
 # This is how the multifield looks like:
 plotMeanField(pred)
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation15.png)
 
 #Principal Components and EOFs
 
-Here, a PCA is performed to the *multifield* previously loaded. In this example, we will retain the PCs explaining the 99% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
+Here, a PCA is performed to the *multifield* previously loaded. In this example, we will retain the PCs explaining the 90% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
 
 ```r
-pca.pred <- prinComp(pred, v.exp = .99)
+pca.pred <- prinComp(pred, v.exp = .90)
 
+## [2016-03-03 15:32:45] Performing PC analysis on 2 variables plus their combination...
+## [2016-03-03 15:32:45] Done
 ```
 
 The main spatial modes after the PCA can be visually inspected using the `plotEOF` function. For instance, for sea-level pressure these are all the EOFs obtained:
 
 ```r
-plotEOF(pca.pred, "psl")
+plotEOF(pca.pred, "tp")
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation16.png)
 
-
-In this example, we will retain the PCs explaining the 90\% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type \texttt{help("prinComp")} for details). The main spatial modes after the PCA can be visually inspected using the plotEOF function. For instance, for sea-level pressure these are all the EOFs obtained:
-
-The main spatial modes after the PCA can be visually inspected using the \texttt{plotEOF} function. For instance, for sea-level pressure these are two of the EOFs obtained:
+And these are only the first two EOFs:
 
 ```r
-plotEOF(pcaNCEP, "psl", n.eofs = 2)
+plotEOF(pca.pred, "tp", n.eofs = 2)
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation17.png)
 
 ***
 
