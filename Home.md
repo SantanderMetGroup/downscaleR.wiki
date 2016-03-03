@@ -8,9 +8,9 @@ This wiki provides an up-to-date description of the package functionalities, wit
 
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
 1. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
- 1. [Time aggregation](http://meteo.unican.es/work/downscaler/wiki/html/SDTtimeAggregation.html)
- 2. [Subsetting](http://meteo.unican.es/work/downscaler/wiki/html/SDTsubsetting.html)
- 3. [Regridding and interpolation](http://meteo.unican.es/work/downscaler/wiki/html/SDTregridding.html)
+ 1. [Creating multi-grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating multi-grids)
+ 2. [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
+ 3. [Regridding and temporal aggregation (data collocation)](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding and temporal aggregation (data collocation))
  4. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/html/SDTprinCompEOF.html)
  5. Clustering and Weather Types
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
