@@ -10,15 +10,11 @@ There is a wide variety of methods and techniques used in the context of perfect
 
 It is a standard practice in atmospheric science to apply principal component analysis (PCA, *a.k.a.* EOF analysis) to the predictors, eliminating the large amount of redundant information while minimizing the loss of variability, being therefore an efficient technique for reduction of data dimensionality. 
 
+In this example, two different variables, are merged forming a multigrid with `makeMultiGrid`.
 
 ```r
 data(NCEP_Iberia_tp)
 data(NCEP_Iberia_tas)
-```
-
-Two different variables, are merged forming a multigrid with `makeMultiGrid`.
-
-```r
 pred <- makeMultiGrid(NCEP_Iberia_tas, NCEP_Iberia_tp)
 
 # This is how the multifield looks like:
