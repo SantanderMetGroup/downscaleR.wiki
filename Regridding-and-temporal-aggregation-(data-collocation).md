@@ -1,64 +1,22 @@
 
 ### Regridding and interpolation
 
-Function `interpData` in `downscaleR` performs interpolation of a gridded or points dataset into a new user-defined spatial pattern using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset and point (station) data from the VALUE ECA\&D observational dataset (see previous section for more information about these datasets).
+Function `interpData` in `downscaleR` performs interpolation of a gridded or points dataset into a new user-defined spatial pattern using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset and point (station) data from the VALUE ECA\&D observational dataset.
 
 Grid data:
 ```r
+data(NCEP_Iberia_tas)
 
-# Download NCEP (model data) datasets
-dir.create("mydirectory")
-download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz",
-              destfile = "mydirectory/Iberia_NCEP.tar.gz")
-# Extract files from the tar.gz file
-untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
-# Path to the NCEP ncml file.
-ncep <- "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
-
-```
-```r
-# Load air temperature at 1000 mb isobaric pressure level for boreal winter (DJF) 1991-2000
-t1000.djf <- loadGridData(ncep, 
-                          var = "ta@1000", 
-                          lonLim = c(-12,10), 
-                          latLim = c(33,47), 
-                          season = c(12,1,2), 
-                          years = 1991:2000,
-                          dictionary = TRUE)
-
-## [2016-02-18 10:47:27] Defining homogeneization parameters for variable "ta"
-## [2016-02-18 10:47:27] Defining geo-location parameters
-## [2016-02-18 10:47:27] Defining time selection parameters
-## [2016-02-18 10:47:28] Retrieving data subset ...
-## [2016-02-18 10:47:28] Done
-```
-
-```r
-plotMeanGrid(t1000.djf)
+plotMeanGrid(NCEP_Iberia_tas)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation7.png)
 
 Station data:
 ```r
-download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
-              destfile = "mydirectory/VALUE_ECA_86_v2.tar.gz")
-# Extract files from the tar.gz file
-untar("mydirectory/VALUE_ECA_86_v2.tar.gz", exdir = "mydirectory")
-# Data inventory
-value <- "mydirectory/VALUE_ECA_86_v2"
+data(VALUE_tas)
 
-```
-
-```r
-obs <- loadStationData(dataset = value, var= "tmean", lonLim = c(-12,10), latLim = c(33,47), 
-                       season = c(12,1,2), years = 1991:2000)
-
-## [2016-02-18 10:47:30] Loading data ...
-## [2016-02-18 10:47:30] Retrieving metadata ...
-## [2016-02-18 10:47:30] Done.
-
-x <- getCoordinates(obs)$x
-y <- getCoordinates(obs)$y
+x <- getCoordinates(VALUE_tas)$x
+y <- getCoordinates(VALUE_tas)$y
 plot(x,y, pch = 10, col = "blue")
 
 library(fields)
@@ -71,14 +29,14 @@ world(add=TRUE)
 ```r
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
 # in both X and Y axes
-t1000.djf.05 <- interpData(t1000.djf, 
+GtoG <- interpData(NCEP_Iberia_tas, 
                            new.Coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
                            method = "bilinear")
 
 ## [2016-02-18 10:47:31] Performing bilinear interpolation... may take a while
 ## [2016-02-18 10:47:31] Done
 
-plotMeanGrid(t1000.djf.05)
+plotMeanGrid(GtoG)
 
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation9.png)
@@ -86,13 +44,13 @@ plotMeanGrid(t1000.djf.05)
 Note that new attributes "interpolation", "resX" and "resY" indicate that the original data have been interpolated:
 
 ```r
-attributes(t1000.djf.05$xyCoords)
+attributes(GtoG$xyCoords)
 
 ## $names
 ## [1] "x" "y"
 ## 
 ## $projection
-## [1] "LatLonProjection"
+## [1] "+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs +towgs84=0,0,0"
 ## 
 ## $resX
 ## [1] 0.5
@@ -107,16 +65,14 @@ attributes(t1000.djf.05$xyCoords)
 We could use `method = "nearest"` to perform the nearest neighbour interpolation in all the cases of this worked example, for instance:
 
 ```r
-t1000.djf.05 <- interpData(t1000.djf, 
+GtoG <- interpData(NCEP_Iberia_tas, 
                            new.Coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
                            method = "nearest")
-
-
 
 ## [2016-02-18 10:47:32] Performing nearest interpolation... may take a while
 ## [2016-02-18 10:47:44] Done
 
-plotMeanGrid(t1000.djf.05)
+plotMeanGrid(GtoG)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation10.png)
@@ -127,18 +83,18 @@ The `new.Coordinates`argument can be filled with an existing grid of other loade
 data(tp_forecast)
 par(mfrow = c(1,3))
 plotMeanGrid(tp_forecast)
-plotMeanGrid(t1000.djf)
+plotMeanGrid(NCEP_Iberia_tas)
 
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
 # in both X and Y axes
 new.Coordinates <- getGrid(tp_forecast)
-t1000.djf.new <- interpData(t1000.djf, new.Coordinates = new.Coordinates,
- method = "bilinear")
+GtoG.new <- interpData(NCEP_Iberia_tas, new.Coordinates = new.Coordinates,
+                            method = "bilinear")
 
 ## [2016-02-18 10:47:45] Performing bilinear interpolation... may take a while
 ## [2016-02-18 10:47:45] Done
 
-plotMeanGrid(t1000.djf.new)
+plotMeanGrid(GtoG.new)
 
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation11.png)
