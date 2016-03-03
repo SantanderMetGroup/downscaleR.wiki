@@ -1,10 +1,9 @@
-
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
-1. [Standard data transformation](https://github.com/SantanderMetGroup/downscaleR/wiki/dataTransformation)
- 1. [Time aggregation](http://meteo.unican.es/work/downscaler/wiki/html/SDTtimeAggregation.html)
- 2. [Subsetting](http://meteo.unican.es/work/downscaler/wiki/html/SDTsubsetting.html)
- 3. [Regridding and interpolation](http://meteo.unican.es/work/downscaler/wiki/html/SDTregridding.html)
- 4. [Principal Components (and EOFs)](http://meteo.unican.es/work/downscaler/wiki/html/SDTprinCompEOF.html)
+1. Standard data manipulation
+ 1. [Creating multi-grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating multi-grids)
+ 2. [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
+ 3. [Regridding and temporal aggregation (data collocation)](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding and temporal aggregation (data collocation))
+ 4. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/downscaleR/wiki/Principal Components (and EOFs))
  5. Clustering and Weather Types
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
@@ -16,5 +15,4 @@
     3. [Simple application of Generalized Linear Regression (GLM)](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationGlm.html) 
     4. Conditioning to Weather Types
     5. [Application to Seasonal Forecasts](http://meteo.unican.es/work/downscaler/wiki/html/PPapplycationSeasonalForecast.html) 
-   
    
