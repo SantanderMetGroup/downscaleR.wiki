@@ -12,26 +12,26 @@ Given that downscaleR is part of a bundle of R packages developed by the [Santan
 ```{r}
 # observation
 data(EOBS_Iberia_tas)
-obs <- EOBS_Iberia_tas
+y <- EOBS_Iberia_tas
 
 # predictor
 data(S4_Iberia_tas)
-pred <- S4_Iberia_tas
+x <- S4_Iberia_tas
 
 # predictor in the test period
 data(S4_Iberia_tas_fut)
-pred_fut <- S4_Iberia_tas_fut
+newdata <- S4_Iberia_tas_fut
 ```
 
 ```r
-plotMeanField(obs)
+plotMeanGrid(y)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts1.png)
 
 Function `plotMeanField` let us to draw all the members of system4 data in the same figure. 
 
 ```r
-plotMeanField(pred, multi.member = T)
+plotMeanGrid(x, multi.member = T)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts2.png)
