@@ -27,36 +27,36 @@ In this example we will bias correct winter precipitation and mean temperature f
 ```r
 # precipitation
 data(VALUE_Igueldo_tp)
-obs <- VALUE_Igueldo_tp
+y <- VALUE_Igueldo_tp
 
 # temperature
 data(VALUE_Igueldo_tas)
-obs.t <- VALUE_Igueldo_tas
+y.t <- VALUE_Igueldo_tas
 
 ```
 
 ####Predictors
 
 
-NCEP reanalysis model data will be used as predictos and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
+NCEP reanalysis model data will be used as predictors and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
 
 ```r
 # precipitation
 data(NCEP_Iberia_tp)
-pred <- NCEP_Iberia_tp
+x <- NCEP_Iberia_tp
 
 # temperature
 data(NCEP_Iberia_tas)
-pred.t <- NCEP_Iberia_tas
+x.t <- NCEP_Iberia_tas
 
 ```
 
 
-Next the NCEP grid (pred) and the Igueldo station (obs) is plotted with `plotMeanField`.
+Next the NCEP grid (x) and the Igueldo station (y) is plotted with `plotMeanGrid`.
 
 ```r
-plotMeanField(pred)
-points(obs$xyCoords[,1], obs$xyCoords[,2],  cex = 2, pch = 17)
+plotMeanGrid(x)
+points(y$xyCoords[,1], y$xyCoords[,2],  cex = 2, pch = 17)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1.png)
@@ -90,12 +90,12 @@ This method consists on adding to the observations the mean change signal (delta
 (e.g. precipitation, wind speed, etc.) because values out of the variable range could be obtained (e.g. negative wind speeds...).
 
 ```r
-cal <- biasCorrection (obs = obs, pred = pred, sim = pred, method = "delta")
+cal <- biasCorrection(y = y, x = x, newdata = x, method = "delta")
 ```
 
 
 ```r
-cal.t <- biasCorrection (obs = obs.t, pred = pred.t, sim = pred.t, method = "delta")
+cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "delta")
 ```
 
 
@@ -104,17 +104,8 @@ Once we have calibrated the simulation for the test period, we can validate the 
 
 
 ```r
-# grid cell corresponding to the SAN SEBASTIAN - IGUELDO station
-
-x <- cal$xyCoords$x[findInterval(x = obs$xyCoords[1], vec = cal$xyCoords$x)]
-y <- cal$xyCoords$y[findInterval(x = obs$xyCoords[2], vec = cal$xyCoords$y)]
-
-loc <- c(x,y)
-```
-
-```r
 # precipitation
-quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
+quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods2.png)
@@ -122,7 +113,7 @@ quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
 
 ```r
 # temperature
-quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods3.png)
 
@@ -135,24 +126,24 @@ See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/
 
 ```r
 #For precipitation
-cal <- biasCorrection (obs = obs, pred = pred, sim = pred, method = "scaling", 
-scaling.type = "multiplicative")
+cal <- biasCorrection (y = y, x = x, newdata = x, method = "scaling", 
+                       scaling.type = "multiplicative")
 #For temperature
-cal.t <- biasCorrection (obs = obs.t, pred = pred.t, sim = pred.t, method = "scaling",
-scaling.type = "additive")
+cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "scaling",
+                         scaling.type = "additive")
 
 ```
 
 ```r
 # precipitation
-quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
+quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods4.png)
 
 
 ```r
 # temperature
-quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods5.png)
@@ -165,19 +156,19 @@ The empirical quantile mapping is a very extended bias correction method which c
 
 ```r
 
-cal <- biasCorrection (obs = obs, pred = pred, sim = pred, method = "eqm")
-cal.t <- biasCorrection (obs = obs.t, pred = pred.t, sim = pred.t, method = "eqm")
+cal <- biasCorrection (y = y, x = x, newdata = x, method = "eqm")
+cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm")
 ```
 
 ```r
 # precipitation
-quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
+quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods6.png)
 
 ```r
 # temperature
-quickDiagnostics(obs = obs.t, sim = pred.t, downscaled = cal.t, location = loc)
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods7.png)
 
@@ -190,13 +181,13 @@ This parametric quantile mapping is based on the initial assumption that both ob
 
 ```r
 
-cal <- biasCorrection (obs = obs, pred = pred, sim = pred, method = "gqm")
+cal <- biasCorrection(y = y, x = x, newdata = x, method = "gqm")
 
 ```
 
 ```r
 # precipitation
-quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
+quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods8.png)
 
@@ -209,12 +200,12 @@ This method was proposed by  [Gutjahr and Heinemann 2013](http://link.springer.c
 
 ```r
 
-cal <- biasCorrection (obs = obs, pred = pred, sim = pred, method = "gpqm", theta = .70)
+cal <- biasCorrection (y = y, x = x, newdata = x, method = "gpqm", theta = .70)
 ```
 
 ```r
 # precipitation
-quickDiagnostics(obs = obs, sim = pred, downscaled = cal, location = loc)
+quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods9.png)
