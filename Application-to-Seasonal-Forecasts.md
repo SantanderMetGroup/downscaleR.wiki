@@ -38,30 +38,23 @@ plotMeanGrid(x, multi.member = T)
 
 ### Bias correction applied to a observed period
 
-To attain spatial coherence before bias correcting, we will downgrade the native resolution of the observations to the hindcast resolution.
-
-```r
-obs <- interpData(obj = obs, new.Coordinates = getGrid(pred))
-
-```
-
 Next the "eqm" method of bias correction is applied using the function `biasCorrection` in downscaleR. In this particular example we illustrate an in-sample calibration approach (i.e., the bias correction parameters are estimated with all available data). Other approaches to account for the sampling error in these estimates may incorporate out-of-sample calibration. Note that out-of-sample strategies will be less prone to generate artificial skill due to overfitting. The definition of different periods for calibration and simulation can be specified through the arguments 'pred' and 'sim' respectively, that in this example (in-sample calibration) correspond to the same object. The consideration of the joint distribution of all members (important to preserve the multimember spread) is indicated through the argument `multi.member = TRUE`.
 
 ```{r}
-cal <- biasCorrection(obs = obs,
-                               pred = pred,
-                               sim = pred,
-                               method = "eqm",
-                               multi.member = TRUE)
+cal <- biasCorrection(y = y,
+                      x = x,
+                      newdata = x,
+                      method = "eqm")
 
 ```
 Once we have calibrated the simulation for the test period, we can validate the result against the observational reference. This can be easily done for a selected location with function `quickDiagnostics`, that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
 ```{r}
 loc <- c(-5, 42)
-quickDiagnostics(obs, pred, cal, location = loc)
+quickDiagnostics(y, x, cal, location = loc)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts3.png)
+
 
 We can also plot the different grids and compare the spatial pattern.
 
@@ -74,8 +67,6 @@ plotMeanField(cal)
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts4.png)
 
 
-
-
 ### Bias correction applied to a non-observed period
 
 Next the "eqm" and "scaling" methods of bias correction are applied, using different periods for calibration and simulation.
@@ -83,24 +74,30 @@ Next the "eqm" and "scaling" methods of bias correction are applied, using diffe
 
 ```{r}
 # In the case of the temperature these are two of the bias correction methods available:
-cal1 <- biasCorrection(obs, pred, pred_fut, method = "scaling", 
-                       scaling.type = "multiplicative")
-cal2 <- biasCorrection(obs, pred, pred_fut, method = "eqm")
+cal1 <- biasCorrection(y = y,
+                      x = x,
+                      newdata = newdata,
+                      method = "sacaling",
+                      scaling.type = "multiplicative")
+cal2 <- biasCorrection(y = y,
+                      x = x,
+                      newdata = newdata,
+                      method = "eqm")
 # This is a plot that performs the mean of all stations
-tercileValidation(pred, obs = obs)# Raw skill
+tercileValidation(x, obs = y)# Raw skill
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts5.png)
 
 In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function `polygon` of the graphics package, including the multi-method mean  (scaling and eqm) for the corrected forecast (black line) and the direct output (red line). Next, an example for the last member considered (5) is shown.
 
 ```{r}
-spatialMeanSim <- apply(pred_fut$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
+spatialMeanSim <- apply(newdata$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
 spatialMean <- matrix(data = NA, ncol = 2, nrow = length(spatialMeanSim))
 spatialMean[,1] <- apply(cal1$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
 spatialMean[,2] <- apply(cal2$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
 ens.mean <- rowMeans(spatialMean)
-dates <- as.POSIXlt(pred$Dates$start, tz="GMT")
-dates.test <- as.POSIXlt(pred_fut$Dates$start, tz="GMT")
+dates <- as.POSIXlt(x$Dates$start, tz="GMT")
+dates.test <- as.POSIXlt(newdata$Dates$start, tz="GMT")
 
 par(mfrow = c(1,1))
 plot(dates.test, ens.mean, ylim = range(spatialMean), ty = 'l', 
