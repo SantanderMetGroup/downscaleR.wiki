@@ -60,8 +60,8 @@ We can also plot the different grids and compare the spatial pattern.
 
 ```{r}
 par(mfrow = c(1,3))
-plotMeanGrid(obs)
-plotMeanGrid(pred)
+plotMeanField(y)
+plotMeanField(x)
 plotMeanGrid(cal)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts4.png)
