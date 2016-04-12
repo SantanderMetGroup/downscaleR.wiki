@@ -28,7 +28,7 @@ plotMeanGrid(y)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts1.png)
 
-Function `plotMeanField` let us to draw all the members of system4 data in the same figure. 
+Function `plotMeanGrid` let us to draw all the members of system4 data in the same figure. 
 
 ```r
 plotMeanGrid(x, multi.member = T)
@@ -60,9 +60,9 @@ We can also plot the different grids and compare the spatial pattern.
 
 ```{r}
 par(mfrow = c(1,3))
-plotMeanField(obs)
-plotMeanField(pred)
-plotMeanField(cal)
+plotMeanGrid(obs)
+plotMeanGrid(pred)
+plotMeanGrid(cal)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts4.png)
 
