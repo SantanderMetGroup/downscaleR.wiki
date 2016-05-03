@@ -77,7 +77,7 @@ Next the "eqm" and "scaling" methods of bias correction are applied, using diffe
 cal1 <- biasCorrection(y = y,
                       x = x,
                       newdata = newdata,
-                      method = "sacaling",
+                      method = "scaling",
                       scaling.type = "multiplicative")
 cal2 <- biasCorrection(y = y,
                       x = x,
