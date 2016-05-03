@@ -91,10 +91,19 @@ tercileValidation(x, obs = y)# Raw skill
 In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function `polygon` of the graphics package, including the multi-method mean  (scaling and eqm) for the corrected forecast (black line) and the direct output (red line). Next, an example for the last member considered (5) is shown.
 
 ```{r}
-spatialMeanSim <- apply(newdata$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
+spatialMeanSim <- aggregateGrid(newdata, 
+                                aggr.mem = list(FUN = mean, na.rm = TRUE), 
+                                aggr.lat = list(FUN = mean, na.rm = TRUE), 
+                                aggr.lon = list(FUN = mean, na.rm = TRUE))$Data
 spatialMean <- matrix(data = NA, ncol = 2, nrow = length(spatialMeanSim))
-spatialMean[,1] <- apply(cal1$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
-spatialMean[,2] <- apply(cal2$Data[5,,,], MARGIN = 1, FUN = mean, na.rm = TRUE)
+spatialMean[,1] <- aggregateGrid(cal1, 
+                                 aggr.mem = list(FUN = mean, na.rm = TRUE), 
+                                 aggr.lat = list(FUN = mean, na.rm = TRUE), 
+                                 aggr.lon = list(FUN = mean, na.rm = TRUE))$Data
+spatialMean[,2] <- aggregateGrid(cal2, 
+                                 aggr.mem = list(FUN = mean, na.rm = TRUE), 
+                                 aggr.lat = list(FUN = mean, na.rm = TRUE), 
+                                 aggr.lon = list(FUN = mean, na.rm = TRUE))$Data
 ens.mean <- rowMeans(spatialMean)
 dates <- as.POSIXlt(x$Dates$start, tz="GMT")
 dates.test <- as.POSIXlt(newdata$Dates$start, tz="GMT")
