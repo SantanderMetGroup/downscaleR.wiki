@@ -91,19 +91,25 @@ tercileValidation(x, obs = y)# Raw skill
 In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could draw the plume of the corrected seasonal forecast with the function `polygon` of the graphics package, including the multi-method mean  (scaling and eqm) for the corrected forecast (black line) and the direct output (red line). Next, an example for the last member considered (5) is shown.
 
 ```{r}
-spatialMeanSim <- aggregateGrid(newdata, 
+newdataMean <- aggregateGrid(newdata, 
                                 aggr.mem = list(FUN = mean, na.rm = TRUE), 
                                 aggr.lat = list(FUN = mean, na.rm = TRUE), 
-                                aggr.lon = list(FUN = mean, na.rm = TRUE))$Data
+                                aggr.lon = list(FUN = mean, na.rm = TRUE))
+cal1Mean <- aggregateGrid(cal1, 
+                            aggr.mem = list(FUN = mean, na.rm = TRUE), 
+                            aggr.lat = list(FUN = mean, na.rm = TRUE), 
+                            aggr.lon = list(FUN = mean, na.rm = TRUE))
+cal2Mean <- aggregateGrid(cal2, 
+                            aggr.mem = list(FUN = mean, na.rm = TRUE), 
+                            aggr.lat = list(FUN = mean, na.rm = TRUE), 
+                            aggr.lon = list(FUN = mean, na.rm = TRUE))
+
+newdataMeanData <- newdataMean$Data
+
 spatialMean <- matrix(data = NA, ncol = 2, nrow = length(spatialMeanSim))
-spatialMean[,1] <- aggregateGrid(cal1, 
-                                 aggr.mem = list(FUN = mean, na.rm = TRUE), 
-                                 aggr.lat = list(FUN = mean, na.rm = TRUE), 
-                                 aggr.lon = list(FUN = mean, na.rm = TRUE))$Data
-spatialMean[,2] <- aggregateGrid(cal2, 
-                                 aggr.mem = list(FUN = mean, na.rm = TRUE), 
-                                 aggr.lat = list(FUN = mean, na.rm = TRUE), 
-                                 aggr.lon = list(FUN = mean, na.rm = TRUE))$Data
+spatialMean[,1] <- cal1Mean$Data
+spatialMean[,2] <- cal2Mean$Data
+
 ens.mean <- rowMeans(spatialMean)
 dates <- as.POSIXlt(x$Dates$start, tz="GMT")
 dates.test <- as.POSIXlt(newdata$Dates$start, tz="GMT")
@@ -115,7 +121,7 @@ polygon(x = c(dates.test, rev(dates.test)),
         y = c(apply(spatialMean, MARGIN = 1, FUN = min, na.rm = TRUE), 
               rev(apply(spatialMean, MARGIN = 1, FUN = max, na.rm = TRUE))), 
         border = "transparent", col = rgb(0,0,1,.3))
-lines(dates.test, spatialMeanSim, col = "red")
+lines(dates.test, newdataMeanData, col = "red")
 
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts6.png)
