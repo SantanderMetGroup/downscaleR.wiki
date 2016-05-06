@@ -18,9 +18,10 @@ data(VALUE_Iberia_tas)
 x <- getCoordinates(VALUE_Iberia_tas)$x
 y <- getCoordinates(VALUE_Iberia_tas)$y
 plot(x,y, pch = 10, col = "blue")
+# Load coastline lines for reference
+load(url("http://meteo.unican.es/work/downscaler/aux/wlines.rda"), verbose = TRUE)
+lines(wlines)
 
-library(fields)
-world(add=TRUE)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation8.png)
 
