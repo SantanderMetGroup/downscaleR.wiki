@@ -31,7 +31,7 @@ lines(wlines)
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
 # in both X and Y axes
 GtoG <- interpData(NCEP_Iberia_tas, 
-                           new.Coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
+                           new.coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
                            method = "bilinear")
 
 ## [2016-02-18 10:47:31] Performing bilinear interpolation... may take a while
@@ -67,7 +67,7 @@ We could use `method = "nearest"` to perform the nearest neighbour interpolation
 
 ```r
 GtoG <- interpData(NCEP_Iberia_tas, 
-                           new.Coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
+                           new.coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
                            method = "nearest")
 
 ## [2016-02-18 10:47:32] Performing nearest interpolation... may take a while
@@ -78,7 +78,7 @@ plotMeanGrid(GtoG)
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation10.png)
 
-The `new.Coordinates`argument can be filled with an existing grid of other loaded data. We can use function `getGrid`to extract the coordinates:
+The `new.coordinates`argument can be filled with an existing grid of other loaded data. We can use function `getGrid`to extract the coordinates:
 
 ```r
 data(tp_forecast)
@@ -88,8 +88,8 @@ plotMeanGrid(NCEP_Iberia_tas)
 
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
 # in both X and Y axes
-new.Coordinates <- getGrid(tp_forecast)
-GtoG.new <- interpData(NCEP_Iberia_tas, new.Coordinates = new.Coordinates,
+new.coordinates <- getGrid(tp_forecast)
+GtoG.new <- interpData(NCEP_Iberia_tas, new.coordinates = new.coordinates,
                             method = "bilinear")
 
 ## [2016-02-18 10:47:45] Performing bilinear interpolation... may take a while
@@ -104,10 +104,10 @@ plotMeanGrid(GtoG.new)
 #### From grid to points
 
 ```r
-new.Coordinates <- list(x = VALUE_Iberia_tas$xyCoords[,1], y = VALUE_Iberia_tas$xyCoords[,2])
-attr(new.Coordinates,"type") <- "location"
+new.coordinates <- list(x = VALUE_Iberia_tas$xyCoords[,1], y = VALUE_Iberia_tas$xyCoords[,2])
+attr(new.coordinates,"type") <- "location"
 
-GtoP <- interpData(NCEP_Iberia_tas, new.Coordinates = new.Coordinates, method = "bilinear")
+GtoP <- interpData(NCEP_Iberia_tas, new.coordinates = new.coordinates, method = "bilinear")
 
 ## [2016-02-18 10:47:46] Performing bilinear interpolation... may take a while
 ## [2016-02-18 10:47:47] Done
@@ -126,11 +126,11 @@ world(add=TRUE)
 #### From points to grid
 
 ```r
-new.Coordinates <- list(x = NCEP_Iberia_tas$xyCoords$x, y = NCEP_Iberia_tas$xyCoords$y)
+new.coordinates <- list(x = NCEP_Iberia_tas$xyCoords$x, y = NCEP_Iberia_tas$xyCoords$y)
 # or...
-new.Coordinates <- getGrid(NCEP_Iberia_tas)
+new.coordinates <- getGrid(NCEP_Iberia_tas)
 
-PtoG <- interpData(VALUE_Iberia_tas, new.Coordinates = new.Coordinates, method = "bilinear")
+PtoG <- interpData(VALUE_Iberia_tas, new.coordinates = new.coordinates, method = "bilinear")
 
 plotMeanGrid(PtoG)
 ```
