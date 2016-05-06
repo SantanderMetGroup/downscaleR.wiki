@@ -96,7 +96,7 @@ GtoG.new <- interpData(NCEP_Iberia_tas, new.coordinates = new.coordinates,
 ## [2016-02-18 10:47:45] Done
 
 plotMeanGrid(GtoG.new)
-
+par(mfrow = c(1,1))
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation11.png)
 
