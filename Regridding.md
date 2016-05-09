@@ -102,7 +102,11 @@ GtoG.new <- interpData(NCEP_Iberia_tas, new.coordinates = new.coordinates,
 
 ## [2016-02-18 10:47:45] Performing bilinear interpolation... may take a while
 ## [2016-02-18 10:47:45] Done
+```
 
+The warning messages indicate that the bounding box of the `new.coordinates` definition is outside the boundaries of the input grid bounding box.
+
+```r
 plotMeanGrid(GtoG.new)
 par(mfrow = c(1,1))
 ```
