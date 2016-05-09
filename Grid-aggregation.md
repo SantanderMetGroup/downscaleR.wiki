@@ -96,6 +96,8 @@ plotMeanGrid(tpclim_daily)
 
 ![](http://meteo.unican.es/work/juaco/climatologyDaily.png)
 
+Other climatologies (for instance the monthly or seasonal climatologies of say, accumulated precipitation) can be obtained by combining `aggregateGrid` and `climatology` accordingly. `subsetGrid` may be also used in order to compute monthly values from seasonal time slices...
+
 Note that the time dimension has now length one. The date information plus its attributes defines the climatological period:
 
 ```r
