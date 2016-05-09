@@ -118,3 +118,29 @@ image.plot(mat, col=jet.colors(21), legend.only = TRUE, legend.lab = "DJF precip
 
 ![](http://meteo.unican.es/work/juaco/aggregationLat.png)
 
+In order to obtain a complete spatial aggregation (i.e. a single time series for the whole domain and for each member if any), both `aggr.lon` and `aggr.lat` options are specified. For instance, the spatial mean of the example dataset (mean winter precipitation over the Iberian Peninsula):
+
+```r
+tp_latlonMean <- aggregateGrid(NCEP_Iberia_tp,
+                               aggr.lon = list(FUN = "mean"),
+                               aggr.lat = list(FUN = "mean"))
+```
+
+## Member aggregation
+
+Another typical operation is the aggregation by members, typically the ensemble mean, but also other user-defined functions may be needed, such as a particular percentile, maximum, minimum...
+
+```r
+data("iberia_tasmax")
+# Ensemble mean
+mn <- aggregateGrid(grid = tasmax_forecast, aggr.mem = list("mean", na.rm = TRUE))
+# Ensemble median
+ens90 <- aggregateGrid(grid = tasmax_forecast,
+                       aggr.mem = list("quantile", probs = 0.5, na.rm = TRUE))
+plotMeanGrid(mn)
+```
+
+
+![](http://meteo.unican.es/work/juaco/aggregationMember.png)
+
+
