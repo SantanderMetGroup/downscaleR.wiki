@@ -1,5 +1,5 @@
 
-### Regridding and interpolation
+### Regridding/interpolation
 
 Function `interpData` performs the interpolation of gridded datasets into a new user-defined grid using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset. Note the the same operation can be done on multimember grids. Optionally, parallelization is supported for bilinear interpolation.
 
