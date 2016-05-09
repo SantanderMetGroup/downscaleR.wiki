@@ -40,9 +40,9 @@ cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm")
 
 #WITH WINDOW:
 #For precipitation
-wcal <- biasCorrection (y = y, x = x, newdata = x, method = "eqm", window = c(30, 1))
+wcal <- biasCorrection (y = y, x = x, newdata = x, method = "eqm", window = c(30, 5))
 #For temperature
-wcal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm", window = c(30, 1))
+wcal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm", window = c(30, 5))
 
 ```
 
