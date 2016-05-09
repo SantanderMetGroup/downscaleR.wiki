@@ -1,7 +1,7 @@
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
 1. Standard data manipulation
  1. [Creating multi-grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating multi-grids)
- 2. [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
+ 2. [Grid subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
  3. [Grid aggregation](https://github.com/SantanderMetGroup/downscaleR/wiki/Grid-aggregation)
  4. [Regridding](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding and temporal aggregation (data collocation))
  5. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/downscaleR/wiki/Principal Components (and EOFs))
