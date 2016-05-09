@@ -143,6 +143,7 @@ plotMeanGrid(PtoG)
 
 -->
 
+<!--
 
 ### Time aggregation
 
@@ -214,7 +215,7 @@ plotMeanGrid(tp_annual)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation14.png)
 
-
+-->
 ***
 
 [<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
