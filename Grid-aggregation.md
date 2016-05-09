@@ -83,6 +83,67 @@ getSeason(tp_annual)
 ## [1]  1  2 12
 ```
 
+### Computing climatologies
+
+A particular case of time aggregation is the calculation of climatologies. This is implemented in function `climatology`. For instance, this is the climatology of mean (daily) DJF precipitation in Iberia:
+
+```r
+tpclim_daily <- climatology(NCEP_Iberia_tp, clim.fun = list(FUN = "mean"))
+## [2016-05-09 12:35:22] - Computing climatology...
+## [2016-05-09 12:35:22] - Done.
+plotMeanGrid(tpclim_daily)
+```
+
+![](http://meteo.unican.es/work/juaco/climatologyDaily.png)
+
+Note that the time dimension has now length one. The date information plus its attributes defines the climatological period:
+
+```r
+str(tpclim_daily$Data)
+## num [1, 1, 1:7, 1:9] 2.99 3.11 3.18 3.5 4.16 ...
+##  - attr(*, "dimensions")= chr [1:4] "member" "time" "lat" "lon"
+##  - attr(*, "climatology:fun")= chr "mean"
+
+tpclim_daily$Dates
+## $start
+## [1] "1990-12-01 GMT"
+##
+## $end
+## [1] "2000-03-01 GMT"
+##
+## attr(,"season")
+## [1] 12  1  2
+```
+
+An special attribute indicates that the grid is a climatology, and the type of climatology it represents:
+
+```r
+attr(tpclim_daily$Data, "climatology:fun") 
+## [1] "mean"
+```
+
+When dealing with multi-member grids, the logical argument `by.member` determines whether we want a different climatology for each member, or a single climatology (computed upon the ensemble mean):
+
+```r
+data(tasmax_forecast)
+# by.member set to FALSE
+clim_hindcast <- climatology(tasmax_forecast,
+                             clim.fun = list(FUN = "mean"),
+                             by.member = FALSE)
+str(clim_hindcast$Data)
+## num [1, 1:32, 1:44] 22.3 21.8 21 20.9 21.1 ...
+## - attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
+## - attr(*, "climatology:fun")= chr "mean"
+
+# by.member set to TRUE (the default)
+clim_hindcast_bymember <- climatology(tasmax_forecast,
+                                      clim.fun = list(FUN = "mean"),
+                                      by.member = TRUE)
+str(clim_hindcast_bymember$Data)
+## num [1:9, 1, 1:32, 1:44] 22.2 21.7 21.8 22 22.1 ...
+##  - attr(*, "dimensions")= chr [1:4] "member" "time" "lat" "lon"
+##  - attr(*, "climatology:fun")= chr "mean"
+```
 
 ## Spatial aggregation
 
@@ -131,7 +192,7 @@ tp_latlonMean <- aggregateGrid(NCEP_Iberia_tp,
 Another typical operation is the aggregation by members, typically the ensemble mean, but also other user-defined functions may be needed, such as a particular percentile, maximum, minimum...
 
 ```r
-data("iberia_tasmax")
+data("tasmax_forecast")
 # Ensemble mean
 mn <- aggregateGrid(grid = tasmax_forecast, aggr.mem = list("mean", na.rm = TRUE))
 # Ensemble median
