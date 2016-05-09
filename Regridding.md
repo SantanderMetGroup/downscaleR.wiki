@@ -3,6 +3,12 @@
 
 Function `interpData` performs the interpolation of gridded datasets into a new user-defined grid using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset. Note the the same operation can be done on multimember grids. Optionally, parallelization is supported for bilinear interpolation.
 
+In general, the preferred choice for interpolation is nearest-neighbours, being the default method. If a bilinear interpolation approach is chosen, there are two different algorithm implementations, that can be selected using the argument `bilin.method`:
+* The `"akima"` choice (the default when bilinear method is in use) uses `akima::interp`. Faster, but does not support missing data in the input grid.
+* The `"fields"` option uses the `fields::interp.surface.grid` algorithm implementation. Much slower than `akima`, but able to handle missing data. 
+
+
+
 
 Grid data:
 ```r
@@ -28,7 +34,6 @@ lines(wlines)
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation8.png)
 -->
 
-#### From grid to grid
 
 ```r
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
