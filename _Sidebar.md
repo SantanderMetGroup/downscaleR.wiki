@@ -3,7 +3,7 @@
  1. [Creating multi-grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating multi-grids)
  2. [Grid subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
  3. [Grid aggregation](https://github.com/SantanderMetGroup/downscaleR/wiki/Grid-aggregation)
- 4. [Regridding](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding and temporal aggregation (data collocation))
+ 4. [Regridding](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding)
  5. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/downscaleR/wiki/Principal Components (and EOFs))
  6. Clustering and Weather Types
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
