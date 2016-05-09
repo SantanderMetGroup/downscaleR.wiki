@@ -2,7 +2,9 @@
 
 Grids can be aggregated along any of their dimensions using the function `aggregateGrid`.
 
-The aggregation functions are specified in the form of a named list of the type `FUN = "function", ...`, where `...` stands for further arguments the can be passed to `FUN`. This allows for a flexible definition of aggregation functions, that are internally passed to `tapply` to undertake the aggregation. Note that the name of the function is indicated as a character string. Several examples follow:
+The aggregation functions are specified in the form of a named list of the type `FUN = "function", ...`, where `...` stands for further arguments the can be passed to `FUN`. This allows for a flexible definition of aggregation functions, that are internally passed to `tapply` to undertake the aggregation. Note that the name of the function is indicated as a character string. Parallelization options exist for this function.
+
+Several examples follow:
 
 ## Temporal aggregation
 
@@ -66,4 +68,53 @@ plotMeanGrid(tp_annual)
 par(mfrow = c(1,1))
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation14.png)
+
+In order to preserve the seasonal information in annual aggregations, an special attribute `season` is added to the `Dates` element of the output grid:
+
+```r
+attr(tp_annual$Dates, "season")
+## [1]  1  2 12
+```
+
+This can be retrieved more conveniently using `getSeason`:
+
+```r
+getSeason(tp_annual)
+## [1]  1  2 12
+```
+
+
+## Spatial aggregation
+
+In a similar vein, spatial aggregation is done using the same interface. Two arguments, `aggr.lon` and `aggr.lat` allow special aggregations treating longitude and latitude dimensions separately. For instance, the following request calculates the accumulated winter precipitation averaged by latitude:
+
+```r
+tp_lat <- aggregateGrid(NCEP_Iberia_tp, aggr.lon = list(FUN = "mean"),
+                                        aggr.y = list(FUN = "sum"))
+
+## [2016-05-09 11:27:43] Performing annual aggregation...
+## [2016-05-09 11:27:43] Done.
+## [2016-05-09 11:27:43] - Aggregating lon dimension...
+## [2016-05-09 11:27:43] - Done.
+```
+
+This is a plot summarizing the information:
+
+
+```r
+# jet color palette (see help grDevices::colorRamp), to mimic image.plot
+jet.colors <- colorRampPalette(rev(c("#00007F", "blue", "#007FFF",
+                                 "cyan", "#7FFF7F", "yellow",
+                                 "#FF7F00", "red", "#7F0000")))
+mat <- tp_lat[["Data"]]
+yrs <- substr(tp_lat$Dates$start,1,4) # year label as a character string
+lats <- format(tp_lat$xyCoords$y, digits = 3) # latitude label as a character string (rounded to first decimal)
+
+image(mat, col = jet.colors(21), axes = FALSE, xlab = "year", ylab = "latitude")
+mtext(text = yrs, side = 1, line = 0.3, at = seq(0,1,.1),las = 2)
+mtext(text = lats, side = 2, line=0.3, at = seq(0,1,0.165), las=1)
+image.plot(mat, col=jet.colors(21), legend.only = TRUE, legend.lab = "DJF precip (mm)")
+```
+
+![](http://meteo.unican.es/work/juaco/aggregationLat.png)
 
