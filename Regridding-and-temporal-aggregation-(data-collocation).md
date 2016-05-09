@@ -1,7 +1,8 @@
 
 ### Regridding and interpolation
 
-Function `interpData` in `downscaleR` performs interpolation of a gridded or points dataset into a new user-defined spatial pattern using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset and point (station) data from the VALUE ECA\&D observational dataset.
+Function `interpData` performs the interpolation of gridded datasets into a new user-defined grid using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset. Note the the same operation can be done on multimember grids. Optionally, parallelization is supported for bilinear interpolation.
+
 
 Grid data:
 ```r
@@ -11,6 +12,7 @@ plotMeanGrid(NCEP_Iberia_tas)
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation7.png)
 
+<!--
 Station data:
 ```r
 data(VALUE_Iberia_tas)
@@ -24,6 +26,7 @@ lines(wlines)
 
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation8.png)
+-->
 
 #### From grid to grid
 
@@ -101,6 +104,7 @@ par(mfrow = c(1,1))
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation11.png)
 
 
+<!---
 #### From grid to points
 
 ```r
@@ -136,6 +140,9 @@ plotMeanGrid(PtoG)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation13.png)
+
+-->
+
 
 ### Time aggregation
 
