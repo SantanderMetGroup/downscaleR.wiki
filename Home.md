@@ -9,10 +9,11 @@ This wiki provides an up-to-date description of the package functionalities, wit
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
 1. Standard data manipulation
  1. [Creating multi-grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating multi-grids)
- 2. [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
- 3. [Regridding and temporal aggregation (data collocation)](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding and temporal aggregation (data collocation))
- 4. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/downscaleR/wiki/Principal Components (and EOFs))
- 5. Clustering and Weather Types
+ 2. [Grid subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting)
+ 3. [Grid aggregation](https://github.com/SantanderMetGroup/downscaleR/wiki/Grid-aggregation)
+ 4. [Regridding](https://github.com/SantanderMetGroup/downscaleR/wiki/Regridding and temporal aggregation (data collocation))
+ 5. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/downscaleR/wiki/Principal Components (and EOFs))
+ 6. Clustering and Weather Types
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
         1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working with a moving window (introducing seasonality))
