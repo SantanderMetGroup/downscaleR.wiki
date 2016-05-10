@@ -1,7 +1,7 @@
 
 ### Regridding/interpolation
 
-Function `interpData` performs the interpolation of gridded datasets into a new user-defined grid using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset. Note the the same operation can be done on multimember grids. Optionally, parallelization is supported for bilinear interpolation.
+Function `interpGrid` performs the interpolation of gridded datasets into a new user-defined grid using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset. Note the the same operation can be done on multimember grids. Optionally, parallelization is supported for bilinear interpolation.
 
 In general, the preferred choice for interpolation is nearest-neighbours, being the default method. If a bilinear interpolation approach is chosen, there are two different algorithm implementations, that can be selected using the argument `bilin.method`:
 * The `"akima"` choice (the default when bilinear method is in use) uses `akima::interp`. Faster, but does not support missing data in the input grid.
@@ -38,7 +38,7 @@ lines(wlines)
 ```r
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
 # in both X and Y axes
-GtoG <- interpData(NCEP_Iberia_tas, 
+GtoG <- interpGrid(NCEP_Iberia_tas, 
                            new.coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
                            method = "bilinear")
 
@@ -74,7 +74,7 @@ attributes(GtoG$xyCoords)
 We could use `method = "nearest"` to perform the nearest neighbour interpolation in all the cases of this worked example, for instance:
 
 ```r
-GtoG <- interpData(NCEP_Iberia_tas, 
+GtoG <- interpGrid(NCEP_Iberia_tas, 
                            new.coordinates = list(x = c(-10,5,.5), y = c(36,44,.5)),
                            method = "nearest")
 
@@ -97,7 +97,7 @@ plotMeanGrid(NCEP_Iberia_tas)
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
 # in both X and Y axes
 new.coordinates <- getGrid(tp_forecast)
-GtoG.new <- interpData(NCEP_Iberia_tas, new.coordinates = new.coordinates,
+GtoG.new <- interpGrid(NCEP_Iberia_tas, new.coordinates = new.coordinates,
                             method = "bilinear")
 
 ## [2016-02-18 10:47:45] Performing bilinear interpolation... may take a while
@@ -120,7 +120,7 @@ par(mfrow = c(1,1))
 new.coordinates <- list(x = VALUE_Iberia_tas$xyCoords[,1], y = VALUE_Iberia_tas$xyCoords[,2])
 attr(new.coordinates,"type") <- "location"
 
-GtoP <- interpData(NCEP_Iberia_tas, new.coordinates = new.coordinates, method = "bilinear")
+GtoP <- interpGrid(NCEP_Iberia_tas, new.coordinates = new.coordinates, method = "bilinear")
 
 ## [2016-02-18 10:47:46] Performing bilinear interpolation... may take a while
 ## [2016-02-18 10:47:47] Done
@@ -143,7 +143,7 @@ new.coordinates <- list(x = NCEP_Iberia_tas$xyCoords$x, y = NCEP_Iberia_tas$xyCo
 # or...
 new.coordinates <- getGrid(NCEP_Iberia_tas)
 
-PtoG <- interpData(VALUE_Iberia_tas, new.coordinates = new.coordinates, method = "bilinear")
+PtoG <- interpGrid(VALUE_Iberia_tas, new.coordinates = new.coordinates, method = "bilinear")
 
 plotMeanGrid(PtoG)
 ```
