@@ -34,13 +34,13 @@ x.t <- NCEP_Iberia_tas
 
 #WITHOUT WINDOW:
 #For precipitation
-cal <- biasCorrection (y = y, x = x, newdata = x, method = "eqm")
+cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "eqm")
 #For temperature
 cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm")
 
 #WITH WINDOW:
 #For precipitation
-wcal <- biasCorrection (y = y, x = x, newdata = x, method = "eqm", window = c(30, 5))
+wcal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "eqm", window = c(30, 5))
 #For temperature
 wcal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm", window = c(30, 5))
 
@@ -83,11 +83,11 @@ quickDiagnostics(y.t, x.t, wcal.t, type = "daily", loc = y$xyCoords[1,])
 
 #WITHOUT WINDOW:
 #For precipitation
-cal <- biasCorrection(y = y, x = x, newdata = x, method = "gqm")
+cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "gqm")
 
 #WITH WINDOW:
 #For precipitation
-wcal <- biasCorrection (y = y, x = x, newdata = x, method = "gqm", window = c(30, 1))
+wcal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "gqm", window = c(30, 1))
 
 ```
 
