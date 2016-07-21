@@ -90,7 +90,7 @@ This method consists on adding to the observations the mean change signal (delta
 (e.g. precipitation, wind speed, etc.) because values out of the variable range could be obtained (e.g. negative wind speeds...).
 
 ```r
-cal <- biasCorrection(y = y, x = x, newdata = x, method = "delta")
+cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "delta")
 ```
 
 
@@ -126,7 +126,7 @@ See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/
 
 ```r
 #For precipitation
-cal <- biasCorrection (y = y, x = x, newdata = x, method = "scaling", 
+cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "scaling", 
                        scaling.type = "multiplicative")
 #For temperature
 cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "scaling",
@@ -156,7 +156,7 @@ The empirical quantile mapping is a very extended bias correction method which c
 
 ```r
 
-cal <- biasCorrection (y = y, x = x, newdata = x, method = "eqm")
+cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "eqm")
 cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm")
 ```
 
@@ -181,7 +181,7 @@ This parametric quantile mapping is based on the initial assumption that both ob
 
 ```r
 
-cal <- biasCorrection(y = y, x = x, newdata = x, method = "gqm")
+cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "gqm")
 
 ```
 
@@ -200,7 +200,7 @@ This method was proposed by  [Gutjahr and Heinemann 2013](http://link.springer.c
 
 ```r
 
-cal <- biasCorrection (y = y, x = x, newdata = x, method = "gpqm", theta = .70)
+cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "gpqm", theta = .70)
 ```
 
 ```r
