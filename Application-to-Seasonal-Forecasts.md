@@ -76,7 +76,7 @@ Next the "eqm" and "scaling" methods of bias correction are applied, using diffe
 # In the case of the temperature these are two of the bias correction methods available:
 cal1 <- biasCorrection(y = y,
                       x = x,
-                      newdata = newdata,
+                      newdata = newdata, 
                       method = "scaling",
                       scaling.type = "multiplicative")
 cal2 <- biasCorrection(y = y,
