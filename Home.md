@@ -6,7 +6,7 @@ A special emphasis has been done on easing data manipulation, responding to the 
 
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
-0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
+0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/Installation)
 1. Standard data manipulation
  1. [Creating multi-grids](https://github.com/SantanderMetGroup/downscaleR/wiki/Creating multi-grids)
  2. [Grid subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Grid-subsetting)
