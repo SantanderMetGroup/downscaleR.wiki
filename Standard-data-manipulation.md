@@ -1,4 +1,4 @@
-Manipulation and transformation functions for the data structure used by `downscaleR` are packed in `transformeR`.  
+Manipulation and transformation functions for the data structure used by `downscaleR` are packed in [`transformeR`](https://github.com/SantanderMetGroup/transformeR).  
 
 `transformeR` is a R package for climate data transformation, seamlessly integrated with the [`loadeR` bundle](https://github.com/SantanderMetGroup/loadeR). It allows to easily perform many typical climate data manipulations in a flexible way, including:
 
