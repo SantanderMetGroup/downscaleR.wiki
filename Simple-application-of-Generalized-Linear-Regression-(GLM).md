@@ -13,8 +13,8 @@ value <- "/home/maialen/WORK/LOCAL/downscaler_wiki/data/datasets/VALUE_ECA_86_v2
 ```
 
 
-# Loading Data
-##Observation data
+### Loading Data
+####Observation data
 
 
 The VALUE_ECA&D dataset contains weather data of 86 stations spread over Europe, and is available for download:
@@ -53,7 +53,7 @@ obs <- VALUE_Igueldo_tp
 ```
 
 
-##Model data
+####Model data
 
 
 In this example, the NCEP reanalysis data will be used, that can be accessed and loaded remotely through the **ECOMS User Data Gateway (ECOMS-UDG)** with `loadECOMS` function from package [ecomsUDG.Racess](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) or, as in this case, accessing the *netcdf* files remotely with downscaleR through the corresponding *ncml* file (see section [1.1. Accessing and loading grid data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/MDaccessingGridData.html)). However, in this case, we are going to use a subdomain of the NCEP dataset encompassing the period 1961-2010 for the Iberian Peninsula, which is available in a tar.gz file for download:
@@ -88,7 +88,7 @@ modeldata <- loadMultiField(ncep, vars = c("tas","psl"),
 plotMeanField(modeldata)
 ```
 
-### Subsetting the model data in train and test data
+##### Subsetting the model data in train and test data
 
 In this example, we are using NCEP both for train and test, considering different time periods for each. Next we apply function `subsetField` to the multifield to extract the data corresponding to the train and test periods (1991-2000 and 2001-2010 respectively):
 
@@ -98,7 +98,7 @@ test <- subsetField(field = modeldata, years = 2001:2010)
 ```
 
 
-#Principal Components and EOFs
+###Principal Components and EOFs
 
 It is a standard practice in atmospheric science to apply principal component analysis (PCA, *a.k.a.* EOF analysis) to the predictors, eliminating the large amount of redundant information while minimizing the loss of variability, being therefore an efficient technique for reduction of data dimensionality. Thus, instead of using the raw multifield loaded as predictor (which is also possible), we will perform a previous PCA on it. In this example, we will retain the PCs explaining the 99% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
 
@@ -113,7 +113,7 @@ The main spatial modes after the PCA can be visually inspected using the `plotEO
 plotEOF(pca.pred, "psl")
 ```
 
-# Application of the glm method
+### Application of the glm method
 
 The generalized linear regresion method is applied to the NCEP test data. The arguments follow the order observations > predictors > test data. Further additional arguments control the different options of the glm fitting, for example, the number of PCs to be used (`n.eofs = 15`) (type `help("downscale")` for more details). 
 
