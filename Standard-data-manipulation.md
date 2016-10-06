@@ -12,7 +12,7 @@ Manipulation and transformation functions for the data structure of the objects 
 
 It also contains several buit-in climate datasets and provides parallel computing support and different internal utilities for the R package [`downscaleR`](https://github.com/SantanderMetGroup/downscaleR) for bias correction and statistical downscaling.
 
-For details and worked examples on the use of `transformeR` go to the correspondent [wiki](https://github.com/SantanderMetGroup/transformeR/wiki).  
+For details and worked examples on the use of `transformeR` go to the corresponding [wiki](https://github.com/SantanderMetGroup/transformeR/wiki).  
 
 ***
 **NOTE**: The utilities in `transformeR` were formerly part of `downscaleR` (up to v1.3-4). Since `downscaleR` v2.0-0, these are in `transformeR` and `downscaleR` is strictly aimed to statistical downscaling and bias correction.
