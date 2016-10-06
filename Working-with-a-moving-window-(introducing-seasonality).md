@@ -67,7 +67,7 @@ WITH WINDOW:
 ```r
 quickDiagnostics(y, x, wcal, type = "daily", loc = y$xyCoords[1,])
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow3.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow3.1.png)
 
 
 ```r
