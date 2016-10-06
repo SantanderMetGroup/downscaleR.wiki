@@ -1,6 +1,6 @@
-For the latest stable release, the recommended installation procedure is to use the `install_github` command from the devtools R package. 
+For the latest stable release, the recommended installation procedure is to use the `install_github` command from the devtools R package.  
 ```r
-devtools::install_github("SantanderMetGroup/downscaleR")
+devtools::install_github(c("SantanderMetGroup/transformeR", "SantanderMetGroup/downscaleR"))
 ```
 Alternatively, you can download the sources directly from the [releases tab](https://github.com/SantanderMetGroup/downscaleR/releases)
 
