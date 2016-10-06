@@ -88,7 +88,8 @@ cal2 <- biasCorrection(y = y,
                       newdata = newdata,
                       method = "eqm")
 # This is a plot that performs the mean of all stations
-tercileValidation(x, obs = y)# Raw skill
+library(visualizeR)
+tercilePlot(x, obs = y, color.pal = "ypb")# Raw skill
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts5.png)
 
@@ -110,7 +111,7 @@ cal2Mean <- aggregateGrid(cal2,
 
 newdataMeanData <- newdataMean$Data
 
-spatialMean <- matrix(data = NA, ncol = 2, nrow = length(spatialMeanSim))
+spatialMean <- matrix(data = NA, ncol = 2, nrow = length(newdataMeanData))
 spatialMean[,1] <- cal1Mean$Data
 spatialMean[,2] <- cal2Mean$Data
 
