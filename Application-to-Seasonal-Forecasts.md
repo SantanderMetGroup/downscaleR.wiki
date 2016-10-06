@@ -24,17 +24,21 @@ newdata <- S4_Iberia_tas_fut
 ```
 
 ```r
-plotMeanGrid(y)
+plotClimatology(climatology(y, clim.fun = list(FUN = mean, na.rm = T)), 
+                backdrop.theme = "countries", 
+                scales = list(draw = T))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts1.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts1.1.png)
 
 Function `plotMeanGrid` let us to draw all the members of system4 data in the same figure. 
 
 ```r
-plotMeanGrid(x, multi.member = T)
+plotClimatology(climatology(x, clim.fun = list(FUN = mean, na.rm = T)), 
+                backdrop.theme = "countries", 
+                scales = list(draw = T))
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts2.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/ApplicationToSeasonalForecasts2.1.png)
 
 ### Bias correction applied to a observed period
 
