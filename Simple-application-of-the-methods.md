@@ -52,7 +52,7 @@ x.t <- NCEP_Iberia_tas
 ```
 
 
-Next the NCEP grid (x) and the Igueldo station (y) is plotted with `plotMeanGrid`.
+Next the NCEP grid (x) and the Igueldo station (y) are plotted with `plotMeanGrid`.
 
 ```r
 plotMeanGrid(x)
