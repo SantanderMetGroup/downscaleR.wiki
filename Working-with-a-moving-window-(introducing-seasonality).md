@@ -74,7 +74,7 @@ quickDiagnostics(y, x, wcal, type = "daily", loc = y$xyCoords[1,])
 quickDiagnostics(y.t, x.t, wcal.t, type = "daily", loc = y$xyCoords[1,])
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow4.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow4.1.png)
 
 
 #### gQM
@@ -106,7 +106,7 @@ quickDiagnostics(y, x, wcal, type = "daily", loc = y$xyCoords[1,])
 
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow6.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow6.1.png)
 
 
 
