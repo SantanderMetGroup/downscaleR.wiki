@@ -6,6 +6,7 @@ Users of `downscaleR` are highly encouraged to contribute with new bias correcti
 ###Building the function 
 
 The minimum data required are three vectors, these are objects named `o`, `p` and `s`.
+
 `o` : A vector (e.g. station data) containing the observed climate data for the training period
 `p` : A vector containing the simulated climate by the model for the training period. 
 `s` : A vector containing the simulated climate for the variable used in `p`, but considering the test period.
@@ -32,7 +33,7 @@ scaling <- function(o, p, s, scaling.type){
 ```
 ###Documentation 
 
-Functions must be documented with the format used by package `roxygen2` by writing specially-structured comments preceding each function definition. The following heading in function `scaling` contains the minimum information required and could be use as a template:
+Functions must be documented with the format used by package `roxygen2`, by writing specially-structured comments preceding each function definition. The following heading in function `scaling` contains the minimum information required and could be used as a template:
 
 ```r
 #' @title Scaling method for bias correction
@@ -52,7 +53,7 @@ scaling <- function(o, p, s, scaling.type){
 }
 #end
 ```
-If the new method requires importing a function from another package, please add this information to the heading with `@importFrom` in the following manner:  @importFrom {package} {function 1} {function2} {function...}. For example:
+If the new method requires importing a function from another package, please add this information with `@importFrom` in the following manner:  @importFrom {package} {function 1} {function2} {function...}. For example:
 
 ```r
 #' @importFrom stats pgamma qgamma
