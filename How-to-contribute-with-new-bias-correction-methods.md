@@ -13,6 +13,7 @@ The minimum data required are three vectors, these are objects named `o`, `p` an
 
 `s` : A vector containing the simulated climate for the variable used in `p`, but considering the test period.
 
+
 This is the function for the `delta` method:
 
 ```r
@@ -33,6 +34,7 @@ scaling <- function(o, p, s, scaling.type){
       }
 }
 ```
+
 ###Documentation 
 
 Functions must be documented with the format used by package `roxygen2`, by writing specially-structured comments preceding each function definition. The following heading in function `scaling` contains the minimum information required and could be used as a template:
