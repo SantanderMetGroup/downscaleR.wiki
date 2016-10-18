@@ -35,6 +35,8 @@ scaling <- function(o, p, s, scaling.type){
 }
 ```
 
+Additional arguments are 
+
 ###Documentation 
 
 Functions must be documented with the format used by package `roxygen2`, by writing specially-structured comments preceding each function definition. The following heading in function `scaling` contains the minimum information required and could be used as a template:
