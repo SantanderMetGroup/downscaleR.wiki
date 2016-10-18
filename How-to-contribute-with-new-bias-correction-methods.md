@@ -8,7 +8,9 @@ Users of `downscaleR` are highly encouraged to contribute with new bias correcti
 The minimum data required are three vectors, these are objects named `o`, `p` and `s`.
 
 `o` : A vector (e.g. station data) containing the observed climate data for the training period
+
 `p` : A vector containing the simulated climate by the model for the training period. 
+
 `s` : A vector containing the simulated climate for the variable used in `p`, but considering the test period.
 
 This is the function for the `delta` method:
