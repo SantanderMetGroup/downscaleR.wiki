@@ -35,7 +35,7 @@ scaling <- function(o, p, s, scaling.type){
 }
 ```
 
-Additional arguments are 
+<--!Additional arguments are -->
 
 ###Documentation 
 
