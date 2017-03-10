@@ -1,7 +1,9 @@
 This section describes two approaches used to post-process and calibrate the direct output of the numerical modeling: Bias correction techniques and Model Output Statistics. As a difference with the Perfect Prog approach, these two methodologies correct directly the target variable from the GCM (or RCM) output, e.g. precipitation, using the corresponding local observations at a desired number of stations (or at a regular grid of interpolated observations).
 
 Other packages for bias correction:
+
 https://github.com/pacificclimate/ClimDown
+
 https://cran.r-project.org/web/packages/qmap
 
 ## Bias Correction:
