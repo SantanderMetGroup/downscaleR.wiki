@@ -1,5 +1,9 @@
 This section describes two approaches used to post-process and calibrate the direct output of the numerical modeling: Bias correction techniques and Model Output Statistics. As a difference with the Perfect Prog approach, these two methodologies correct directly the target variable from the GCM (or RCM) output, e.g. precipitation, using the corresponding local observations at a desired number of stations (or at a regular grid of interpolated observations).
 
+Other packages for bias correction:
+https://github.com/pacificclimate/ClimDown
+https://cran.r-project.org/web/packages/qmap
+
 ## Bias Correction:
 
 Bias Correction (BC) techniques work with the predicted and observed PDFs/CDFs and, thus, do not preserve the original  temporal correspondence of the model output. These techniques have became popular in the last decade due to their simplicity and straightforward application; however, several limiting problems have been recently identified for these methods (White and Toumi, 2013; Maraun, 2013). In order to alleviate some of these problems, a number of extensions have been recently published. For instance, to avoid stationarity, BC techniques conditioned on weather types have been recently introduced, showing that they are more sensitive to possible shifts in the large-scale circulation during the projection period (Wetterhall et al., 2012).
