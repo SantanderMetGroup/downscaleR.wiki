@@ -7,7 +7,7 @@ A special emphasis has been done on easing data manipulation, responding to the 
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/Installation)
-1. [Standard data manipulation] (https://github.com/SantanderMetGroup/downscaleR/wiki/Standard data manipulation)
+1. [Standard data manipulation] (https://github.com/SantanderMetGroup/downscaleR/wiki/Standard-data-manipulation)
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
         1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working-with-a-moving-window-(introducing-seasonality))
