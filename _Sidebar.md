@@ -1,9 +1,11 @@
+
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/Installation)
-1. [Standard data manipulation] (https://github.com/SantanderMetGroup/downscaleR/wiki/Standard data manipulation)
+1. [Standard data manipulation](https://github.com/SantanderMetGroup/downscaleR/wiki/Standard-data-manipulation)
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
-        1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working with a moving window (introducing seasonality))
+        1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working-with-a-moving-window-(introducing-seasonality))
     2. [Application to Seasonal Forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Application-to-Seasonal-Forecasts)
+    3. [How to contribute with new bias correction methods](https://github.com/SantanderMetGroup/downscaleR/wiki/How-to-contribute-with-new-bias-correction-methods)
 3. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
     1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationAnalogs.html) 
     2. Simple application of linear regression
