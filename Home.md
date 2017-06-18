@@ -1,4 +1,5 @@
 # downscaleR: An R package for Statistical Downscaling
+## Bedia, J. and Iturbide, M. and Herrera, S. and Manzanas, R. and Gutiérrez, J.M.
 
 **downscaleR** is an R package for climate data analysis, with a special focus on empirical-statistical downscaling of daily data.  Although this package has been essentially conceived for seasonal forecasting, its functionality can be also applied in the framework of climate change studies. 
 
