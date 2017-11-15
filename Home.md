@@ -1,9 +1,10 @@
-# downscaleR: An R package for Statistical Downscaling
-### Bedia, J. and Iturbide, M. and Herrera, S. and Manzanas, R. and Gutiérrez, J.M.
+**downscaleR: An R package for Statistical Downscaling**
 
-**downscaleR** is an R package for empirical-statistical downscaling focusing on daily data and covering the most popular approaches (bias adjustment, Model Output Statistics, Perfect Prognosis) and techniques. This package has been conceived  to work in the framework of both seasonal forecasting and climate change studies. Thus, it considers ensemble members as a basic dimension of the data structure. 
+_Bedia, J., Iturbide, M., Herrera, S., Manzanas, R., Baño, J. and Gutiérrez, J.M._
 
-**downscaleR** is part of the **climate4R** bundle. A special emphasis has been done on easing data manipulation, responding to the particular needs of the statistical downscaling community, but also to other climate data users from different disciplines, in a most efficient way. On the one hand, data access can be performed either locally or remotely in a user-transparent way using the package [**loadeR**](https://github.com/SantanderMetGroup/loadeR/wiki), shifting from the classical file-oriented philosophy to the dataset-driven data access, enormously simplifying the data gathering process while providing the maximum flexibility regarding file structure and formats. On the other hand, a special focus has been done on data homogenization. In turn, `loadeR` is enhanced by the [**loadeR.ECOMS**](https://github.com/SantanderMetGroup/loadeR.ECOMS) package which allows to remotely access data from several state-of-the-art seasonal forecasting databases stored at the [ECOMS User Data Gateway](http://meteo.unican.es/ecoms-udg) (take a look at the current [ECOMS-UDG catalog](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog)).
+**downscaleR** is an R package for empirical-statistical downscaling focusing on daily data and covering the most popular approaches (bias correction, Model Output Statistics, Perfect Prognosis) and techniques. This package has been conceived to work in the framework of both seasonal forecasting and climate change studies. Thus, it considers ensemble members as a basic dimension of the data structure. 
+
+This package is part of the **climate4R bundle**, formed by [loadeR](https://github.com/SantanderMetGroup/loadeR), [transformeR](https://github.com/SantanderMetGroup/transformeR), downscaleR and [visualizeR](https://github.com/SantanderMetGroup/visualizeR).
 
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
@@ -24,7 +25,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
 
 ***
 
-![](http://www.meteo.unican.es/files/logos/logo_specs.png) The development of this package has been supported by the [SPECS](http://specs-fp7.eu) project (Grant Agreement 308378) and was used in the [SPECS hands-on training school on seasonal forecasting and downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) held in Santander (Spain), from 10-12 September 2014.
+The development of this package has been supported by the [SPECS](http://specs-fp7.eu) project (Grant Agreement 308378) and was used in the [SPECS hands-on training school on seasonal forecasting and downscaling](https://github.com/SantanderMetGroup/downscaleR/wiki/Workshop_practice_schedule) held in Santander (Spain), from 10-12 September 2014.
 
 <!---
 * [Validation of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Validation) (DOLO?)
