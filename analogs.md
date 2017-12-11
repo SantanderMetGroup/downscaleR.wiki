@@ -13,7 +13,7 @@ library(downscaleR)
 With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `transformeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of transformeR](https://github.com/SantanderMetGroup/transformeR/wiki)).
 
 ### Observations
-In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID. The data record for this stations ranges from 1982 to 2003.
+In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID. The data record for this stations ranges from 1982-12-01 to 2002-02-28 GMT.
 
 ```r
 # precipitation
@@ -21,20 +21,11 @@ yp.igueldo <- subsetGrid(VALUE_Iberia_pr,station.id = "000234")
 # temperature
 yt.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
 ```
-####Predictors
-
-
-NCEP reanalysis model data will be used as predictors and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
+## Predictors
+The transformeR package has a pre-loaded version of the NCEP reanalysis of the Iberian peninsula for illustrating purposes. This version contains the humidity and temperature at 850hPa, and the sea level pressure (SLP) at the same time period as the VALUE_Iberia data. The predictors used for downscaling both temperature and precipitation are the same.
 
 ```r
-# precipitation
-data(NCEP_Iberia_tp)
-x <- NCEP_Iberia_tp
-
-# temperature
-data(NCEP_Iberia_tas)
-x.t <- NCEP_Iberia_tas
-
+x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_ta850, NCEP_Iberia_psl)
 ```
 
 
