@@ -28,12 +28,9 @@ The transformeR package has a pre-loaded version of the NCEP reanalysis of the I
 x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_ta850, NCEP_Iberia_psl)
 ```
 
-
-Next the NCEP grid (x) and the Igueldo station (y) are plotted with `plotMeanGrid`.
-
+The climatology of the NCEP humidity at 850hPa with the Igueldo location are plotted in the next figure
 ```r
-plotMeanGrid(x)
-points(y$xyCoords[,1], y$xyCoords[,2],  cex = 2, pch = 17)
+points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1.png)
