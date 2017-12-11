@@ -34,7 +34,7 @@ points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 
 Once we have loaded the NCEP variables, we split the data into a train and test set performing a 1 year leave-one-out cross-validation.
 ```r
-indt <- (getShape(x,dimension = "time")-365):getShape(x,dimension = "time")
+indt <- (getShape(x,dimension = "time")-364):getShape(x,dimension = "time")
 indT <- setdiff(1:getShape(x,dimension = "time"),indt)
 xT <- subsetDimension(x,dimension = "time",indices = indT)
 xt <- subsetDimension(x,dimension = "time",indices = indt)
@@ -70,10 +70,10 @@ To downscale we use the functions of the package downscaleR: downscale.train and
 -pool: An integer. Number of auxiliary analogs in case there are NaN or NA in the original analogs.
 
 ```r
-# Precipitation
+# precipitation
 model.p <- downscale.train(gridT.p,singlesite = TRUE, method = "analogs", n.analogs = 1, prediction =  TRUE)
 pred.p  <- downscale.predict(gridt.p, model.p)
-# Temperature
+# temperature
 model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "analogs",n.analogs = 1, prediction =  TRUE)
 pred.t  <- downscale.predict(gridt.t, model.t)
 ```
@@ -84,9 +84,7 @@ cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "delta")
 ```
 
 
-Once we have calibrated the simulation for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
-
-
+Once we have downscaled for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
 ```r
 # precipitation
@@ -101,108 +99,3 @@ quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods3.png)
-
-
-#### Scaling
-
-This method is very similar to the delta method but, in this case, the correction consist on scaling the simulation with the difference (`scaling.type = "additive"`) or quotient (`scaling.type = "multiplicative"`) between the mean of the observations and the simulation in the train period. The *additive* version is preferably applicable to unbounded variables (e.g. temperature) and the *multiplicative* to variables with a lower bound (e.g. precipitation, because it also preserves the frequency). 
-
-See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/npg-19-623-2012.html) for a comparison with more sophisticated methods considering the scaling method as a benchmark. 
-
-```r
-#For precipitation
-cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "scaling", 
-                       scaling.type = "multiplicative")
-#For temperature
-cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "scaling",
-                         scaling.type = "additive")
-
-```
-
-```r
-# precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods4.png)
-
-
-```r
-# temperature
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
-```
-
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods5.png)
-
-
-#### eQM
-
-The empirical quantile mapping is a very extended bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantile.
-
-
-```r
-
-cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "eqm")
-cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm")
-```
-
-```r
-# precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods6.png)
-
-```r
-# temperature
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods7.png)
-
-
-
-
-#### gQM
-
-This parametric quantile mapping is based on the initial assumption that both observed and simulated intensity distributions are well approximated by the gamma distribution, therefore it uses the theorical instead of the empirical distribution. It is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9). It is only applicable to precipitation. 
-
-```r
-
-cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "gqm")
-
-```
-
-```r
-# precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods8.png)
-
-
-
-#### gpQM
-
-This method was proposed by  [Gutjahr and Heinemann 2013](http://link.springer.com/article/10.1007/s00704-013-0834-z). It is also a parametric quantile mapping based on a gamma and Generalized Pareto Distribution (GPD). By default, the threshold above which the GPD is fitted is the 95th percentile of the observed and the predicted wet-day distribution, respectively. The user can specify a different threshold by modifying the parameter theta, by giving the observational (predicted) threshold in the first (second) row and Nnodes columns. 
-
-
-```r
-
-cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "gpqm", theta = .70)
-```
-
-```r
-# precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
-```
-
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods9.png)
-
-
-***
-
-[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
-
-
-
-
-```r
-print(sessionInfo())
-```
