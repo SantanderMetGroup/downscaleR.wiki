@@ -26,6 +26,7 @@ x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_ta850, NCEP_Iberia_psl)
 
 The climatology of the NCEP humidity at 850hPa with the Igueldo location are plotted in the next figure
 ```r
+spatialPlot(climatology(subsetDimension(x,dimension = "var",indices = 1)),backdrop.theme = "coastline")
 points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 ```
 
