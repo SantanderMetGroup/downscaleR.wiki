@@ -16,7 +16,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
     2. [Application to Seasonal Forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Application-to-Seasonal-Forecasts)
     3. [How to contribute with new bias correction methods](https://github.com/SantanderMetGroup/downscaleR/wiki/How-to-contribute-with-new-bias-correction-methods)
 3. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect_prog)
-    1. [Simple application of the analog method](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationAnalogs.html) 
+    1. [Simple application of the analog method](https://github.com/SantanderMetGroup/downscaleR/wiki/analog) 
     2. Simple application of linear regression
     3. [Simple application of Generalized Linear Regression (GLM)](http://meteo.unican.es/work/downscaler/wiki/html/PPsimpleApplicationGlm.html) 
     4. Conditioning to Weather Types
