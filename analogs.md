@@ -20,7 +20,7 @@ In this example we will downscale precipitation and daily mean temperature for t
 y.p <- VALUE_Iberia_pr
 # temperature
 y.t <- VALUE_Iberia_tas
-```r
+```
 ####Predictors
 
 
