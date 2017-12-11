@@ -1,5 +1,5 @@
 ### Introduction of the problem
-This is an example of how to downscale via the analogs method. The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
+This is an example of how to downscale via generalized linear models (GLM). The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
 
 First we call the libraries.
 ```r
@@ -44,20 +44,20 @@ yT.t <- subsetDimension(yt.igueldo,dimension = "time",indices = indT)
 yt.t <- subsetDimension(yt.igueldo,dimension = "time",indices = indt)
 ```
 
+In the example about the analogs method we worked with PCs. For this reason, to illustrate another way to face the problem we will use raw scaled data instead of calculating PCs.
 
-We can project the data into an orthogonal basis which represents the directions of maximum variance, namely the empirical orthogonal functions (EOFs). The new coordinates in this basis are called principal components (PCs). By this procedure, we eliminate redundancy by orthogonalization and we filter noise by compressing data into sub-dimensional space. This is a typical approach in the atmospheric sciences due to the redundancy and irrelevancy nature of the synoptic variables.
 ```r
+xt <- localScaling(xt,base = xT,scale = TRUE)
+xT <- localScaling(xT,scale = TRUE)
 # precipitation
-gridT.p <- prepare_predictors(xT,yT.p,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
+gridT.p <- prepare_predictors(xT,yT.p)
 gridt.p <- prepare_newdata(xt,gridT.p)
 # temperature
-gridT.t <- prepare_predictors(xT,yT.t,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
+gridT.t <- prepare_predictors(xT,yT.t)
 gridt.t <- prepare_newdata(xt,gridT.t)
 ```
-NOTE: wether we would have compressed the data via PCs or not, we should have called the prepare_predictors and prepare_newdata functions anyway. This is because the downscaling function, downscale.train, handle data with an object structure outputted from these functions (type help("downscale.train") for more information). In particular to the analogs method in case no PCs are computed, a previous scaling of the NCEP variables via the localScaling (type help("localScaling")) function would have been necessarily performed in order to operate in the same range, and the calculated distances of the analogs would be then in the same scale.
-
-### Analogs
-To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the analogs. The optional parameters for the analogs method are:
+### Generalized linear models (GLM)
+To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the GLM. The optional parameters for the GLM are:
 -n.analogs: An integer. Number of analogs. Default is 4.
 
 -sel.fun: A string. Select a function to apply to the analogs selected for a given observation. Options are "mean", 
