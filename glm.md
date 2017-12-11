@@ -58,6 +58,7 @@ gridt.t <- prepare_newdata(xt,gridT.t)
 ```
 ### Generalized linear models (GLM)
 To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the GLM. The optional parameters for the GLM are:
+
 -n.analogs: An integer. Number of analogs. Default is 4.
 
 -sel.fun: A string. Select a function to apply to the analogs selected for a given observation. Options are "mean", 
