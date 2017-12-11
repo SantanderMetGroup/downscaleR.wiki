@@ -77,13 +77,6 @@ pred.p  <- downscale.predict(gridt.p, model.p)
 model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "analogs",n.analogs = 1, prediction =  TRUE)
 pred.t  <- downscale.predict(gridt.t, model.t)
 ```
-
-
-```r
-cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "delta")
-```
-
-
 Once we have downscaled for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
 ```r
