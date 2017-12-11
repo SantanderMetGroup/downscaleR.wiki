@@ -49,10 +49,10 @@ We can project the data into an orthogonal basis which represents the directions
 ```r
 # precipitation
 gridT.p <- prepare_predictors(xT,yT.p,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
-gridt.p <- prepare_newdata(xt,gridT)
+gridt.p <- prepare_newdata(xt,gridT.p)
 # temperature
 gridT.t <- prepare_predictors(xT,yT.t,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
-gridt.t <- prepare_newdata(xt,gridT)
+gridt.t <- prepare_newdata(xt,gridT.t)
 ```
 NOTE: wether we would have compressed the data via PCs or not, we should have called the prepare_predictors and prepare_newdata functions anyway. This is because the downscaling function, downscale.train, handle data with an object structure outputted from these functions (type help("downscale.train") for more information). In particular to the analogs method in case no PCs are computed, a previous scaling of the NCEP variables via the localScaling (type help("localScaling")) function would have been necessarily performed in order to operate in the same range, and the calculated distances of the analogs would be then in the same scale.
 
