@@ -1,4 +1,4 @@
-
+### Introduction of the problem
 This is an example of how to downscale via the analogs method. The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
 
 First we call the libraries.
@@ -7,12 +7,8 @@ library(loadeR)
 library(transformeR)
 library(downscaleR)
 ```
-## Predictands
-### Data
-
+### Predictands
 With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `transformeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of transformeR](https://github.com/SantanderMetGroup/transformeR/wiki)).
-
-### Observations
 In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID. The data record for this stations ranges from 1982-12-01 to 2002-02-28 GMT.
 
 ```r
@@ -21,7 +17,7 @@ yp.igueldo <- subsetGrid(VALUE_Iberia_pr,station.id = "000234")
 # temperature
 yt.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
 ```
-## Predictors
+### Predictors
 The transformeR package has a pre-loaded version of the NCEP reanalysis of the Iberian peninsula for illustrating purposes. This version contains the humidity and temperature at 850hPa, and the sea level pressure (SLP) at the same time period as the VALUE_Iberia data. The predictors used for downscaling both temperature and precipitation are the same.
 
 ```r
@@ -35,7 +31,8 @@ points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1.png)
 
-###Bias correction methods
+
+### Analogs
 
 The bias correction methods implemented can be classified into scaling- and distributional-based methods. The former ones consist of using an additive or multiplicative scaling factors (e.g. delta and scaling) to correct the model simulations. The latter methods are the so-called quantile mapping techniques that adjust empirically (eQM) or parametrically (gQM and gpQM) some features of the probability distribution function. 
 
