@@ -37,7 +37,7 @@ Once we have loaded the NCEP variables, we split the data into a train and test 
 ```
 
 
-We can project the data into an orthogonal basis which represents the directions of maximum variance,namely the empirical orthogonal functions (EOFs). The new coordinates in this basis are called principal components (PCs). By this procedure, we eliminate redundancy by orthogonalization and we filter noise by compressing data into sub-dimensional space. This is a typical approach in the atmospheric sciences due to the redundancy and irrelevancy nature of the synoptic variables.
+We can project the data into an orthogonal basis which represents the directions of maximum variance, namely the empirical orthogonal functions (EOFs). The new coordinates in this basis are called principal components (PCs). By this procedure, we eliminate redundancy by orthogonalization and we filter noise by compressing data into sub-dimensional space. This is a typical approach in the atmospheric sciences due to the redundancy and irrelevancy nature of the synoptic variables.
 ```r
 x <- prepare_predictors
 ```
