@@ -7,7 +7,7 @@ library(loadeR)
 library(transformeR)
 library(downscaleR)
 ```
-
+## Predictands
 ### Data
 
 With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `transformeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of transformeR](https://github.com/SantanderMetGroup/transformeR/wiki)).
@@ -17,9 +17,9 @@ In this example we will downscale precipitation and daily mean temperature for t
 
 ```r
 # precipitation
-y.p <- VALUE_Iberia_pr
+yp.igueldo <- subsetGrid(VALUE_Iberia_pr,station.id = "000234")
 # temperature
-y.t <- VALUE_Iberia_tas
+yt.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
 ```
 ####Predictors
 
