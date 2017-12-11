@@ -34,17 +34,24 @@ points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 
 Once we have loaded the NCEP variables, we split the data into a train and test set performing a 1 year leave-one-out cross-validation.
 ```r
-
+indt <- (getShape(x,dimension = "time")-365):getShape(x,dimension = "time")
+indT <- setdiff(1:getShape(x,dimension = "time"),indt)
+xT <- subsetDimension(x,dimension = "time",indices = indT)
+xt <- subsetDimension(x,dimension = "time",indices = indt)
+yT.p <- subsetDimension(yp.igueldo,dimension = "time",indices = indT)
+yt.p <- subsetDimension(yp.igueldo,dimension = "time",indices = indt)
+yT.t <- subsetDimension(yt.igueldo,dimension = "time",indices = indT)
+yt.t <- subsetDimension(yt.igueldo,dimension = "time",indices = indt)
 ```
 
 
 We can project the data into an orthogonal basis which represents the directions of maximum variance, namely the empirical orthogonal functions (EOFs). The new coordinates in this basis are called principal components (PCs). By this procedure, we eliminate redundancy by orthogonalization and we filter noise by compressing data into sub-dimensional space. This is a typical approach in the atmospheric sciences due to the redundancy and irrelevancy nature of the synoptic variables.
 ```r
 # precipitation
-gridT.p <- prepare_predictors(xT,yT,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
+gridT.p <- prepare_predictors(xT,yT.p,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
 gridt.p <- prepare_newdata(xt,gridT)
 # temperature
-gridT.t <- prepare_predictors(xT,yT,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
+gridT.t <- prepare_predictors(xT,yT.t,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
 gridt.t <- prepare_newdata(xt,gridT)
 ```
 NOTE: wether we would have compressed the data via PCs or not, we should have called the prepare_predictors and prepare_newdata functions anyway. This is because the downscaling function, downscale.train, handle data with an object structure outputted from these functions (type help("downscale.train") for more information). In particular to the analogs method in case no PCs are computed, a previous scaling of the NCEP variables via the localScaling (type help("localScaling")) function would have been necessarily performed in order to operate in the same range, and the calculated distances of the analogs would be then in the same scale.
