@@ -10,7 +10,7 @@ library(downscaleR)
 
 ### Data
 
-With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `loadeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)).
+With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `transformeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of transformeR](https://github.com/SantanderMetGroup/transformeR/wiki)).
 
 ### Observations
 In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID. The data record for this stations ranges from 1982 to 2003.
