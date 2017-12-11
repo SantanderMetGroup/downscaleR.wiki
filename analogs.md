@@ -1,40 +1,26 @@
 
-This is a worked example of the application of several bias correction methods. In order to show the way in which each method operates, in the next examples the correction is applied considering the same period for the train and test data (1991-2000), however, usually RCM or GCM are used for test.
+This is an example of how to downscale via the analogs method. The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
 
-The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
-
-Instead of a single station, the observations might be multiple stations or gridded data. 
-
-
+First we call the libraries.
 ```r
-# If we have not installed the "devtools" library we should do it:
-# install.packages("devtools")
-# library(devtools)
-# Installing the downscaleR R-package
-# devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR@stable"))
+library(loadeR)
+library(transformeR)
 library(downscaleR)
 ```
 
-###Data
+### Data
 
-With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `loadeR` package (an R package for climate data access and manipulation) that can be installed also from its [GitHub repository](https://github.com/SantanderMetGroup/loadeR) (for more information go to the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)).
+With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `loadeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)).
 
-####Observations
-
-In this example we will bias correct winter precipitation and mean temperature for the Igueldo station, using as observations data from the VALUE_ECA&D dataset, considering the period 1991-2000 (type `help(VALUE_Igueldo_tp)` and `help(VALUE_Igueldo_tas)`).
-
+### Observations
+In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID. The data record for this stations ranges from 1982 to 2003.
 
 ```r
 # precipitation
-data(VALUE_Igueldo_tp)
-y <- VALUE_Igueldo_tp
-
+y.p <- VALUE_Iberia_pr
 # temperature
-data(VALUE_Igueldo_tas)
-y.t <- VALUE_Igueldo_tas
-
-```
-
+y.t <- VALUE_Iberia_tas
+```r
 ####Predictors
 
 
