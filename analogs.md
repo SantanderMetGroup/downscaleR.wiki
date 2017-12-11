@@ -59,13 +59,23 @@ NOTE: wether we would have compressed the data via PCs or not, we should have ca
 ### Analogs
 To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the analogs. The optional parameters for the analogs method are:
 -n.analogs: An integer. Number of analogs. Default is 4.
--sel.fun: A string. Select a function to apply to the analogs selected for a given observation. Options are "mean", "wmean" (i.e., weighted mean), "max", "min", "median", "prcXX" (i.e., prc85 means the 85th percentile of the analogs values distribution). Default is "mean".
+
+-sel.fun: A string. Select a function to apply to the analogs selected for a given observation. Options are "mean", 
+"wmean" (i.e., weighted mean), "max", "min", "median", "prcXX" (i.e., prc85 means the 85th percentile of the analogs values distribution). Default is "mean".
 
 -window: An integer. Window of days removed when selecting analogs. If window = 7, then 7 days after the observation date and the 7 days before the observation date are removed. Default is 0.
+
 -n.random: An integer. Choose N random analogs among the closest n.analogs. Default is NULL.
+
 -pool: An integer. Number of auxiliary analogs in case there are NaN or NA in the original analogs.
+
 ```r
-cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "delta")
+# Precipitation
+model.p <- downscale.train(gridT.p,singlesite = TRUE, method = "analogs", n.analogs = 1, prediction =  TRUE)
+pred.p  <- downscale.predict(gridt.p, model.p)
+# Temperature
+model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "analogs",n.analogs = 1, prediction =  TRUE)
+pred.t  <- downscale.predict(gridt.t, model.t)
 ```
 
 
