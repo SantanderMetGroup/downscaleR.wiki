@@ -41,18 +41,19 @@ yt.p <- subsetGrid(yp.igueldo,years = 1999:2000)
 yT.t <- subsetGrid(yt.igueldo,years = 1983:1998)
 yt.t <- subsetGrid(yt.igueldo,years = 1999:2000)
 ```
+Typical approaches in the climate sciences are to compress the predictors via some dimensionality reduction technique or to feed the model with raw data but with a previous standardizing of the variables. In this example we will face the problem by using raw data whereas in the genealized linear model we will apply principal component analysis, in order to illustrate both examples: standardize raw data and principal components analysis.
 
-
-We can project the data into an orthogonal basis which represents the directions of maximum variance, namely the empirical orthogonal functions (EOFs). The new coordinates in this basis are called principal components (PCs). By this procedure, we eliminate redundancy by orthogonalization and we filter noise by compressing data into sub-dimensional space. This is a typical approach in the atmospheric sciences due to the redundancy and irrelevancy nature of the synoptic variables.
 ```r
+xt <- localScaling(xt,base = xT,scale = TRUE)
+xT <- localScaling(xT,scale = TRUE)
 # precipitation
-gridT.p <- prepare_predictors(xT,yT.p,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
+gridT.p <- prepare_predictors(xT,yT.p)
 gridt.p <- prepare_newdata(xt,gridT.p)
 # temperature
-gridT.t <- prepare_predictors(xT,yT.t,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
+gridT.t <- prepare_predictors(xT,yT.t)
 gridt.t <- prepare_newdata(xt,gridT.t)
 ```
-NOTE: wether we would have compressed the data via PCs or not, we should have called the prepare_predictors and prepare_newdata functions anyway. This is because the downscaling function, downscale.train, handle data with an object structure outputted from these functions (type help("downscale.train") for more information). In particular to the analogs method in case no PCs are computed, a previous scaling of the NCEP variables via the localScaling (type help("localScaling")) function would have been necessarily performed in order to operate in the same range, and the calculated distances of the analogs would be then in the same scale.
+NOTE: the test set has been scaled with the mean and standard deviation of the train set.
 
 ### Analogs
 To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the analogs. The optional parameters for the analogs method are:
