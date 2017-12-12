@@ -42,16 +42,14 @@ yT.t <- subsetGrid(yt.igueldo,years = 1983:1998)
 yt.t <- subsetGrid(yt.igueldo,years = 1999:2000)
 ```
 
-In the example about the analogs method we worked with PCs. For this reason, to illustrate another way to face the problem we will use raw scaled data instead of calculating PCs.
+In the example about the analogs method we worked with standardize raw data. For this reason, to illustrate another way to face the problem we will compress the information by using principal components and retaining those that explain the 95½ of the variance. By this way, we eliminate both redundancy and irrelevancy, typically present in atmospheric variables.
 
 ```r
-xt <- localScaling(xt,base = xT,scale = TRUE)
-xT <- localScaling(xT,scale = TRUE)
 # precipitation
-gridT.p <- prepare_predictors(xT,yT.p)
+gridT.p <- prepare_predictors(xT,yT.p,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
 gridt.p <- prepare_newdata(xt,gridT.p)
 # temperature
-gridT.t <- prepare_predictors(xT,yT.t)
+gridT.t <- prepare_predictors(xT,yT.t,PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
 gridt.t <- prepare_newdata(xt,gridT.t)
 ```
 ### Generalized linear models (GLM)
