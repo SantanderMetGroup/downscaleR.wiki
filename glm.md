@@ -58,14 +58,31 @@ To downscale we use the functions of the package downscaleR: downscale.train and
 -Family: indicates the family of the generalized linear model. Options are gaussian, binomial, Gamma, inverse.gaussian, poisson, quasi, quasibinomial, quasipoisson.
 For more information about the available parameters please type help("glm.train") or help("downscale.train").
 
+Better downscaling can be attained if we build a model for the ocurrence of precipitation (0 for no rain and 1 for rain) and another for the amount of precipitation, filtering the days where there was no rain by the parameter filt = ">0". The models built are a logistic regression for the ocurrence of precipitation and a gamma family with link logarithmic for the amount of precipitation. 
+
+```r
+# precipitation - ocurrence
+model.ocu <- downscale.train(gridT.p,singlesite = TRUE, method = "GLM", family = "binomial", prediction = TRUE)
+pred.ocu  <- downscale.predict(gridt.p, model.p)
+# precipitation - amount
+model.amo <- downscale.train(gridT.p,singlesite = TRUE, filt = ">0",method = "GLM", family = Gamma(link = "log"), prediction = TRUE)
+pred.amo  <- downscale.predict(gridt.p, model.p)
+```
+The complete serie is the product of the two (ocurrence and amount) downscaled series.
 ```r
 # precipitation
-model.p <- downscale.train(gridT.p,singlesite = TRUE, method = "GLM", family = "binomial", prediction = TRUE)
-pred.p  <- downscale.predict(gridt.p, model.p)
-# temperature
-model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "GLM", family = Gamma(link = "log"), prediction =  TRUE)
-pred.t  <- downscale.predict(gridt.t, model.t)
+pred.p <- yt.p
+pred.p$Data <- pred.ocu$Data * pred.amo$Data
 ```
+
+In the case of the temperature, a normal linear regression model with gaussian family is built.
+```r
+# temperature
+model.t <- downscale.train(gridT.p,singlesite = TRUE, method = "GLM", family = "gaussian", prediction = TRUE)
+pred.t  <- downscale.predict(gridt.p, model.p)
+```
+
+
 Once we have downscaled for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
 For the precipitation
