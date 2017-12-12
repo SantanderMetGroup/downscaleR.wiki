@@ -56,7 +56,7 @@ To downscale we use the functions of the package downscaleR: downscale.train and
 -Fitting: A string indicating the types of objective functions and how to fit the linear model. Options are NULL (simple linear regression), L1 (l1 penalty), L2 (l2 penalty), L1L2 (elastic-net), gLASSO (group lasso).
 
 -Family: indicates the family of the generalized linear model. Options are gaussian, binomial, Gamma, inverse.gaussian, poisson, quasi, quasibinomial, quasipoisson.
-For more information about the available parameters pleas type help("glm.train") or help("downscale.train").
+For more information about the available parameters please type help("glm.train") or help("downscale.train").
 
 ```r
 # precipitation
