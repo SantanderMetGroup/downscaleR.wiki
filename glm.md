@@ -100,3 +100,26 @@ quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 ```
+To evaluate the goodness of a model we can also build a linear model among the predictions and the observations for the test period. The following code compares the prediction and the observation for the chosen station, Igueldo. The parameter r2 serves us as a metric of the goodness of the model.
+
+```r
+# precipitation
+df <- cbind.data.frame("predicted" = pred.p$Data,
+                       "observed" = yt.p$Data)
+plot(df$observed, df$predicted, ylab = "Predicho", xlab = "observado")
+grid()
+modelo.reg <- lm(predicted ~ observed, data = df)
+abline(reg = modelo.reg, col = "red")
+title(pred.t$Metadata$name)
+mtext(paste("r2 =", round(summary(modelo.reg)$adj.r.squared, 2)))
+
+# temperature
+df <- cbind.data.frame("predicted" = pred.t$Data,
+                       "observed" = yt.t$Data)
+plot(df$observed, df$predicted, ylab = "Predicho", xlab = "observado")
+grid()
+modelo.reg <- lm(predicted ~ observed, data = df)
+abline(reg = modelo.reg, col = "red")
+title(pred.t$Metadata$name)
+mtext(paste("r2 =", round(summary(modelo.reg)$adj.r.squared, 2)))
+```
