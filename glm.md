@@ -42,7 +42,7 @@ yT.t <- subsetGrid(yt.igueldo,years = 1983:1998)
 yt.t <- subsetGrid(yt.igueldo,years = 1999:2000)
 ```
 
-In the example about the analogs method we worked with standardize raw data. For this reason, to illustrate another way to face the problem we will compress the information by using principal components and retaining those that explain the 95½ of the variance. By this way, we eliminate both redundancy and irrelevancy, typically present in atmospheric variables.
+In the example about the analogs method we worked with standardize raw data. For this reason, to illustrate another way to face the problem we will compress the information by using principal components and retaining those that explain the 95% of the variance. By this way, we eliminate both redundancy and irrelevancy, typically present in atmospheric variables.
 
 ```r
 # precipitation
