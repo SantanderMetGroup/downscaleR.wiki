@@ -62,14 +62,15 @@ Better downscaling can be attained if we build a model for the ocurrence of prec
 
 ```r
 # precipitation - ocurrence
-y.ocu <- convert2bin(yT.p,threshold = 1)
+y.ocu <- convert2bin(yT.p,threshold = 0.1)
 gridT.p.ocu <- gridT.p
 gridT.p.ocu$y <- y.ocu
 model.ocu <- downscale.train(gridT.p.ocu,singlesite = TRUE, method = "GLM", family = "binomial", prediction = TRUE)
-pred.ocu  <- downscale.predict(gridt.p, model.p)
+pred.ocu  <- downscale.predict(gridt.p, model.ocu)
+pred.ocu <- convert2bin(pred.ocu,ref.obs = y.ocu, ref.pred = model.ocu$pred)
 # precipitation - amount
 model.amo <- downscale.train(gridT.p,singlesite = TRUE, filt = ">0",method = "GLM", family = Gamma(link = "log"), prediction = TRUE)
-pred.amo  <- downscale.predict(gridt.p, model.p)
+pred.amo  <- downscale.predict(gridt.p, model.amo)
 ```
 The complete serie is the product of the two (ocurrence and amount) downscaled series.
 ```r
@@ -82,9 +83,8 @@ In the case of the temperature, a normal linear regression model with gaussian f
 ```r
 # temperature
 model.t <- downscale.train(gridT.p,singlesite = TRUE, method = "GLM", family = "gaussian", prediction = TRUE)
-pred.t  <- downscale.predict(gridt.p, model.p)
+pred.t  <- downscale.predict(gridt.p, model.t)
 ```
-
 
 Once we have downscaled for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
