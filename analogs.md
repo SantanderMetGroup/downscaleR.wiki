@@ -83,6 +83,8 @@ Once we have downscaled for the test period, we can validate the result against 
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
+
+#temperature
 ```
 
 To evaluate the goodness of a model we can also build a linear model among the predictions and the observations for the test period. The following code compares the prediction and the observation for the chosen station, Igueldo. The parameter r2 serves us as a metric of the goodness of the model.
@@ -97,6 +99,7 @@ modelo.reg <- lm(predicted ~ observed, data = df)
 abline(reg = modelo.reg, col = "red")
 title(pred.t$Metadata$name)
 mtext(paste("r2 =", round(summary(modelo.reg)$adj.r.squared, 2)))
+
 # temperature
 df <- cbind.data.frame("predicted" = pred.t$Data,
                        "observed" = yt.t$Data)
