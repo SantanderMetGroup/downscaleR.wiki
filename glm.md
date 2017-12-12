@@ -55,16 +55,9 @@ gridt.t <- prepare_newdata(xt,gridT.t)
 ### Generalized linear models (GLM)
 To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the GLM. The optional parameters for the GLM are:
 
--n.analogs: An integer. Number of analogs. Default is 4.
-
--sel.fun: A string. Select a function to apply to the analogs selected for a given observation. Options are "mean", 
-"wmean" (i.e., weighted mean), "max", "min", "median", "prcXX" (i.e., prc85 means the 85th percentile of the analogs values distribution). Default is "mean".
-
--window: An integer. Window of days removed when selecting analogs. If window = 7, then 7 days after the observation date and the 7 days before the observation date are removed. Default is 0.
-
--n.random: An integer. Choose N random analogs among the closest n.analogs. Default is NULL.
-
--pool: An integer. Number of auxiliary analogs in case there are NaN or NA in the original analogs.
+-Fitting: A string indicating the types of objective functions and how to fit the linear model. Options are NULL (simple linear regression), L1 (l1 penalty), L2 (l2 penalty), L1L2 (elastic-net), gLASSO (group lasso).
+- Family: indicates the family of the generalized linear model. Options are gaussian, binomial, Gamma, inverse.gaussian, poisson, quasi, quasibinomial, quasipoisson.
+For more information about the available parameters pleas type help("glm.train") or help("downscale.train").
 
 ```r
 # precipitation
