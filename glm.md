@@ -62,7 +62,10 @@ Better downscaling can be attained if we build a model for the ocurrence of prec
 
 ```r
 # precipitation - ocurrence
-model.ocu <- downscale.train(gridT.p,singlesite = TRUE, method = "GLM", family = "binomial", prediction = TRUE)
+y.ocu <- convert2bin(yT.p,threshold = 1)
+gridT.p.ocu <- gridT.p
+gridT.p.ocu$y <- y.ocu
+model.ocu <- downscale.train(gridT.p.ocu,singlesite = TRUE, method = "GLM", family = "binomial", prediction = TRUE)
 pred.ocu  <- downscale.predict(gridt.p, model.p)
 # precipitation - amount
 model.amo <- downscale.train(gridT.p,singlesite = TRUE, filt = ">0",method = "GLM", family = Gamma(link = "log"), prediction = TRUE)
