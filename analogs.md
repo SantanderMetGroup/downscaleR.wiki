@@ -74,22 +74,8 @@ pred.p  <- downscale.predict(gridt.p, model.p)
 model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "analogs",n.analogs = 1, prediction =  TRUE)
 pred.t  <- downscale.predict(gridt.t, model.t)
 ```
-Once we have downscaled for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
-For the precipitation
-```r
-# precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
-
-```
-... and for the temperature.
-
-```r
-# temperature
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
-```
-
-To evaluate the goodness of a model we can also build a linear model among the predictions and the observations for the test period. The following code compares the prediction and the observation for the chosen station, Igueldo. The parameter r2 serves us as a metric of the goodness of the model.
+To evaluate the goodness of a model we can build a linear model among the predictions and the observations for the test period. The following code compares the prediction and the observation for the chosen station, Igueldo. The parameter r2 serves us as a metric of the goodness of the model.
 
 ```r
 # precipitation
