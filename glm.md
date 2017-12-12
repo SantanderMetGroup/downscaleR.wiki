@@ -34,14 +34,12 @@ points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 
 Once we have loaded the NCEP variables, we split the data into a train and test set performing a 1 year leave-one-out cross-validation.
 ```r
-indt <- (getShape(x,dimension = "time")-364):getShape(x,dimension = "time")
-indT <- setdiff(1:getShape(x,dimension = "time"),indt)
-xT <- subsetDimension(x,dimension = "time",indices = indT)
-xt <- subsetDimension(x,dimension = "time",indices = indt)
-yT.p <- subsetDimension(yp.igueldo,dimension = "time",indices = indT)
-yt.p <- subsetDimension(yp.igueldo,dimension = "time",indices = indt)
-yT.t <- subsetDimension(yt.igueldo,dimension = "time",indices = indT)
-yt.t <- subsetDimension(yt.igueldo,dimension = "time",indices = indt)
+xT <- subsetGrid(x, years = 1983:1998)
+xt <- subsetGrid(x, years = 1999:2000)
+yT.p <- subsetGrid(yp.igueldo,years = 1983:1998)
+yt.p <- subsetGrid(yp.igueldo,years = 1999:2000)
+yT.t <- subsetGrid(yt.igueldo,years = 1983:1998)
+yt.t <- subsetGrid(yt.igueldo,years = 1999:2000)
 ```
 
 In the example about the analogs method we worked with PCs. For this reason, to illustrate another way to face the problem we will use raw scaled data instead of calculating PCs.
