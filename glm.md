@@ -30,8 +30,6 @@ spatialPlot(climatology(subsetDimension(x,dimension = "var",indices = 1)),backdr
 points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1.png)
-
 Once we have loaded the NCEP variables, we split the data into a train and test set performing a 1 year leave-one-out cross-validation.
 ```r
 xT <- subsetGrid(x, years = 1983:1998)
