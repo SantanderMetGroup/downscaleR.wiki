@@ -9,7 +9,7 @@ library(downscaleR)
 ```
 ### Predictands
 With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `transformeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of transformeR](https://github.com/SantanderMetGroup/transformeR/wiki)).
-In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID = "000234". The data record for this stations ranges from 1982-12-01 to 2002-02-28 GMT.
+In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID = "000234". The data record for this stations ranges from 1982-12-01 to 2002-02-28 GMT and only for the winter season.
 
 ```r
 # precipitation
@@ -29,8 +29,6 @@ The climatology of the NCEP humidity at 850hPa with the Igueldo location are plo
 spatialPlot(climatology(subsetDimension(x,dimension = "var",indices = 1)),backdrop.theme = "coastline")
 points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
 ```
-
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1.png)
 
 Once we have loaded the NCEP variables, we split the data into a train and test set performing a 1 year leave-one-out cross-validation.
 ```r
@@ -78,12 +76,17 @@ pred.t  <- downscale.predict(gridt.t, model.t)
 ```
 Once we have downscaled for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
+For the precipitation
 ```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 
-#temperature
+```
+... and for the temperature.
+
+```r
+# temperature
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 ```
 
 To evaluate the goodness of a model we can also build a linear model among the predictions and the observations for the test period. The following code compares the prediction and the observation for the chosen station, Igueldo. The parameter r2 serves us as a metric of the goodness of the model.
