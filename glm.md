@@ -56,29 +56,29 @@ gridt.t <- prepare_newdata(xt,gridT.t)
 To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the GLM. The optional parameters for the GLM are:
 
 -Fitting: A string indicating the types of objective functions and how to fit the linear model. Options are NULL (simple linear regression), L1 (l1 penalty), L2 (l2 penalty), L1L2 (elastic-net), gLASSO (group lasso).
+
 -Family: indicates the family of the generalized linear model. Options are gaussian, binomial, Gamma, inverse.gaussian, poisson, quasi, quasibinomial, quasipoisson.
 For more information about the available parameters pleas type help("glm.train") or help("downscale.train").
 
 ```r
 # precipitation
-model.p <- downscale.train(gridT.p,singlesite = TRUE, method = "analogs", n.analogs = 1, prediction =  TRUE)
+model.p <- downscale.train(gridT.p,singlesite = TRUE, method = "GLM", family = "binomial", prediction = TRUE)
 pred.p  <- downscale.predict(gridt.p, model.p)
 # temperature
-model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "analogs",n.analogs = 1, prediction =  TRUE)
+model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "GLM", family = Gamma(link = "log"), prediction =  TRUE)
 pred.t  <- downscale.predict(gridt.t, model.t)
 ```
 Once we have downscaled for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
 
+For the precipitation
 ```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
+
 ```
-
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods2.png)
-
+... and for the temperature.
 
 ```r
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods3.png)
