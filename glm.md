@@ -58,7 +58,7 @@ To downscale we use the functions of the package downscaleR: downscale.train and
 -Family: indicates the family of the generalized linear model. Options are gaussian, binomial, Gamma, inverse.gaussian, poisson, quasi, quasibinomial, quasipoisson.
 For more information about the available parameters please type help("glm.train") or help("downscale.train").
 
-Better downscaling can be attained if we build a model for the ocurrence of precipitation (0 for no rain and 1 for rain) and another for the amount of precipitation, filtering the days where there was no rain by the parameter filt = ">0". The models built are a logistic regression for the ocurrence of precipitation and a gamma family with link logarithmic for the amount of precipitation. 
+Better downscaling can be attained if we build a model for the ocurrence of precipitation (0 for no rain and 1 for rain) and another for the amount of precipitation, filtering the days where there was no rain by the parameter filt = ">0". W have considered no rain the days where it rained fewer than 1mm. The models built are a logistic regression for the ocurrence of precipitation and a gamma family with link logarithmic for the amount of precipitation. 
 
 ```r
 # precipitation - ocurrence
