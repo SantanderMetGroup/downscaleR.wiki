@@ -1,6 +1,5 @@
 **downscaleR: An R package for Statistical Downscaling**
 
-_Bedia, J., Iturbide, M., Herrera, S., Manzanas, R., Baño, J. and Gutiérrez, J.M._
 
 **downscaleR** is an R package for empirical-statistical downscaling focusing on daily data and covering the most popular approaches (bias correction, Model Output Statistics, Perfect Prognosis) and techniques. This package has been conceived to work in the framework of both seasonal forecasting and climate change studies. Thus, it considers ensemble members as a basic dimension of the data structure. 
 
