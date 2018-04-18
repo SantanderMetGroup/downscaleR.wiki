@@ -1,24 +1,16 @@
 ## Introduction of the problem
-As we mentioned in the [data transformation section](https://github.com/SantanderMetGroup/downscaleR/wiki/Standard-data-manipulation), `transformeR` is an auxiliar package implementing a number of transformation and post-processing functionalities. Moreover, it provides a number of datasets (observations, reanalysis, climate change projections and seasonal forecasts) which will be used here to illustrate the functionalities of `downscaleR`.
-```r
-data(package = "transformeR")
-```
-This is an example of how to downscale via the analogs method. The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
-
-First we call the libraries.
+As we mentioned in the [data transformation section](https://github.com/SantanderMetGroup/downscaleR/wiki/Standard-data-manipulation), [transformeR](https://github.com/SantanderMetGroup/transformeR/wiki) is an auxiliar package implementing a number of transformation and post-processing functionalities. Moreover, it provides a number of simple datasets (observations, reanalysis, climate change projections and seasonal forecasts, all restricted to a domain covering the Iberian peninsula) which will be used in this wiki to illustrate the functionalities of `downscaleR`.
 ```r
 library(transformeR)
-library(downscaleR)
+data(package = "transformeR")
 ```
-### Predictands
-With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `transformeR` package (an R package for climate data access and manipulation) that can be installed also from its (for more information go to the [wiki of transformeR](https://github.com/SantanderMetGroup/transformeR/wiki)).
-In this example we will downscale precipitation and daily mean temperature for the Igueldo station, which has station ID = "000234". The data record for this stations ranges from 1982-12-01 to 2002-02-28 GMT and only for the winter season.
+In order to illustrate the training and cross-validation of (perfect prog) downscaling methods we will use the `NCEP_Iberia` reanalysis data (including three common large scale predictors `psl`, `tas850`, `hus850`), and the [VALUE](http://www.value-cost.eu) observations data for precipitation (`pr`) and mean temperature (`tas`). The temporal coverage of these datasets is 1982-2002 (only winter data, DJF). To keep the examples as simple as possible, we consider a single station (Igueldo - San Sebastian, Spain; ID = "000234").
 
 ```r
-# precipitation
-yp.igueldo <- subsetGrid(VALUE_Iberia_pr,station.id = "000234")
-# temperature
-yt.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
+library(downscaleR)
+data("VALUE_Iberia_pr","VALUE_Iberia_tas")
+pr.igueldo <- subsetGrid(VALUE_Iberia_pr,station.id = "000234")
+tas.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
 ```
 ### Predictors
 The transformeR package has a pre-loaded version of the NCEP reanalysis of the Iberian peninsula for illustrating purposes. This version contains the humidity and temperature at 850hPa, and the sea level pressure (SLP) at the same time period as the VALUE_Iberia data. The predictors used for downscaling both temperature and precipitation are the same.
