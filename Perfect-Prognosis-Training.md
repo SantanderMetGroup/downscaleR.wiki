@@ -12,7 +12,7 @@ data("VALUE_Iberia_pr","VALUE_Iberia_tas")
 pr.igueldo <- subsetGrid(VALUE_Iberia_pr,station.id = "000234")
 tas.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
 ```
-### Predictors
+## Model Training 
 The transformeR package has a pre-loaded version of the NCEP reanalysis of the Iberian peninsula for illustrating purposes. This version contains the humidity and temperature at 850hPa, and the sea level pressure (SLP) at the same time period as the VALUE_Iberia data. The predictors used for downscaling both temperature and precipitation are the same.
 
 ```r
@@ -94,3 +94,5 @@ abline(reg = modelo.reg, col = "red")
 title(pred.t$Metadata$name)
 mtext(paste("r2 =", round(summary(modelo.reg)$adj.r.squared, 2)))
 ```
+
+## Model cross-validation
