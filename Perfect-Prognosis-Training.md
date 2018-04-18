@@ -1,5 +1,5 @@
 ### Introduction of the problem
-As we mentioned in the data transformation section, `transformeR` is an auxiliar package for `downscaleR` implementing a number of transformation and post-processing functionalities. Moreover, it provides a number of illustrative datasets which will be used in this tutorial to illustrate the functionalities of `downscaleR`.
+As we mentioned in the [data transformation section](https://github.com/SantanderMetGroup/downscaleR/wiki/Standard-data-manipulation), `transformeR` is an auxiliar package for `downscaleR` implementing a number of transformation and post-processing functionalities. Moreover, it provides a number of illustrative datasets which will be used in this tutorial to illustrate the functionalities of `downscaleR`.
 ```r
 data(package = "transformeR")
 ```
