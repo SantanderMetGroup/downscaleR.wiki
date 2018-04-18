@@ -1,4 +1,4 @@
-## Introduction: Predictors and predicatand
+## Introduction: Predictors and predictand
 As we mentioned in the [data transformation section](https://github.com/SantanderMetGroup/downscaleR/wiki/Standard-data-manipulation), [transformeR](https://github.com/SantanderMetGroup/transformeR/wiki) is an auxiliar package implementing a number of transformation and post-processing functionalities. Moreover, it provides a number of simple datasets (observations, reanalysis, climate change projections and seasonal forecasts, all restricted to a domain covering the Iberian peninsula) which will be used in this wiki to illustrate the functionalities of `downscaleR`.
 ```r
 library(transformeR)
@@ -16,6 +16,7 @@ tas.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
 The transformeR package has a pre-loaded version of the NCEP reanalysis of the Iberian peninsula for illustrating purposes. This version contains the humidity and temperature at 850hPa, and the sea level pressure (SLP) at the same time period as the VALUE_Iberia data. The predictors used for downscaling both temperature and precipitation are the same.
 
 ```r
+data("NCEP_Iberia_hus850", "NCEP_Iberia_ta850", "NCEP_Iberia_psl")
 x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_ta850, NCEP_Iberia_psl)
 ```
 
