@@ -4,7 +4,7 @@ As we mentioned in the [data transformation section](https://github.com/Santande
 library(transformeR)
 data(package = "transformeR")
 ```
-In order to illustrate the training and cross-validation of (perfect prog) downscaling methods we will use the `NCEP_Iberia` reanalysis data (including three common large scale predictors `psl`, `tas850`, `hus850`) as predictors, and the [VALUE](http://www.value-cost.eu) observations data for precipitation (`pr`) and mean temperature (`tas`) as predictands. Note that this dataset contains information for 11 stations in the Iberian peninsula; in some cases we will consider a single station (Igueldo - San Sebastian, Spain; ID = "000234") to graphically illustrate the results. The temporal coverage of these datasets is 1982-2002 (only winter data, DJF). 
+In order to illustrate the training and cross-validation of (perfect prog) downscaling methods we will use the `NCEP_Iberia` reanalysis data (including three common large scale predictors `psl`, `tas850`, `hus850`) as predictors, and the [VALUE](http://www.value-cost.eu) observations data for precipitation (`pr`) and mean temperature (`tas`) as predictands. Note that this dataset contains information for 11 stations in the Iberian peninsula; in some cases we will consider a single station (Igueldo - San Sebastian, Spain; ID = "000234") to graphically illustrate the results. The temporal coverage of these datasets is only winter data (DJF, 1983-2002). 
 
 These datasets were loaded with the `loadeR` package and preserve the data structure used in the `climate4R` framework, containing information about the variable (`Variable`), dates (`Dates`), coordinates (`xyCoordS`) and the data (`Data`). 
 ```r
@@ -44,7 +44,7 @@ data <- prepare_predictors(x = x, y = y,
                spatial.predictors = list(v.exp = 0.95),
                local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
 ```
-The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`conf`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. 
+The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`model`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. 
 
 ```r
 analog <- downscale.train(data, method = "analogs", n.analogs = 1)
@@ -58,13 +58,13 @@ temporalPlot(igueldo.2000, pred.2000)
 We could, for instance, split the data in two subsets and separate the last year to test the results.
 ```r
 xT <- subsetGrid(x, years = 1983:1999)
-xt <- subsetGrid(x, years = 2000)
 yT <- subsetGrid(y,years = 1983:1999)
-yt <- subsetGrid(y,years = 2000)
 xy.simple <- prepare_predictors(xT,yT)
-analog <- downscale.train(xy.simple, method = "analogs", n.analogs = 1)
-new <- prepare_newdata(xt,xy.simple)
-pred  <- downscale.predict(new, analog)
+model <- downscale.train(data, method = "analogs", n.analogs = 1)
+xt <- subsetGrid(x, years = 2000:2002)
+newdata <- prepare_newdata(xt,xy.simple)
+pred  <- downscale.predict(newdata, analog)
+yt <- subsetGrid(y,years = 2000:2002)
 ```
 
 ## 3. Model cross-validation
