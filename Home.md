@@ -8,7 +8,7 @@ This package is part of the [climate4R bundle](http://www.meteo.unican.es/climat
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/Installation)
-1. [Standard data manipulation with `transformeR`](https://github.com/SantanderMetGroup/downscaleR/wiki/Standard-data-manipulation)
+1. [Data manipulation with `transformeR`](https://github.com/SantanderMetGroup/downscaleR/wiki/Data-manipulation)
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
         1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working-with-a-moving-window-(introducing-seasonality))
