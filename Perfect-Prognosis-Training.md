@@ -4,14 +4,27 @@ As we mentioned in the [data transformation section](https://github.com/Santande
 library(transformeR)
 data(package = "transformeR")
 ```
-In order to illustrate the training and cross-validation of (perfect prog) downscaling methods we will use the `NCEP_Iberia` reanalysis data (including three common large scale predictors `psl`, `tas850`, `hus850`), and the [VALUE](http://www.value-cost.eu) observations data for precipitation (`pr`) and mean temperature (`tas`). The temporal coverage of these datasets is 1982-2002 (only winter data, DJF). To keep the examples as simple as possible, we consider a single station (Igueldo - San Sebastian, Spain; ID = "000234").
+In order to illustrate the training and cross-validation of (perfect prog) downscaling methods we will use the `NCEP_Iberia` reanalysis data (including three common large scale predictors `psl`, `tas850`, `hus850`) as predictors, and the [VALUE](http://www.value-cost.eu) observations data for precipitation (`pr`) and mean temperature (`tas`) as predictands. Note that this dataset contains information for 11 stations in the Iberian peninsula; in some cases we will consider a single station (Igueldo - San Sebastian, Spain; ID = "000234") to graphically illustrate the results. The temporal coverage of these datasets is 1982-2002 (only winter data, DJF). 
 
+These datasets were loaded with the `loadeR` package and preserve the data structure used in the `climate4R` framework, containing information about the variable (`Variable`), dates (`Dates`), coordinates (`xyCoordS`) and the data (`Data`). 
 ```r
 library(downscaleR)
+# Selecting predictand (y) and predictor (x)
 data("VALUE_Iberia_pr","VALUE_Iberia_tas")
-pr.igueldo <- subsetGrid(VALUE_Iberia_pr,station.id = "000234")
-tas.igueldo <- subsetGrid(VALUE_Iberia_tas,station.id = "000234")
+y <- VALUE_Iberia_tas 
+data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
+x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
 ```
+In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`).
+
+library(downscaleR)
+data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
+
+str(y$Metadata)
+```
+
+
+
 ## 2. Model Training 
 The transformeR package has a pre-loaded version of the NCEP reanalysis of the Iberian peninsula for illustrating purposes. This version contains the humidity and temperature at 850hPa, and the sea level pressure (SLP) at the same time period as the VALUE_Iberia data. The predictors used for downscaling both temperature and precipitation are the same.
 
