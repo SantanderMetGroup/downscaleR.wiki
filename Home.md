@@ -14,7 +14,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
         1. [Working with a moving window (introducing seasonality)](https://github.com/SantanderMetGroup/downscaleR/wiki/Working-with-a-moving-window-(introducing-seasonality))
     2. [Application to Seasonal Forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Application-to-Seasonal-Forecasts)
     3. [How to contribute with new bias correction methods](https://github.com/SantanderMetGroup/downscaleR/wiki/How-to-contribute-with-new-bias-correction-methods)
-3. [Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect-prognosis)
+3. [Downscaling: Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect-prognosis)
     1. [Training and cross-validation](https://github.com/SantanderMetGroup/downscaleR/wiki/training-downscaling-models) 
     2. [Downscaling climate change projections](https://github.com/SantanderMetGroup/downscaleR/wiki/downscaling-projections)
     3. [Downscaling seasonal forecasts](http://meteo.unican.es/work/downscaler/wiki/html/PPapplycationSeasonalForecast.html) 
