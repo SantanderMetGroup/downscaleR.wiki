@@ -14,8 +14,16 @@ data("VALUE_Iberia_pr","VALUE_Iberia_tas")
 y <- VALUE_Iberia_tas 
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
 x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
+xx <- localScaling(x, scale = TRUE, spatial.frame = "field") # standardizing the predictors
 ```
-In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`).
+In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`). The climatology of the predictand and predictors can be easily visualized with the `spatialPlot` function (from the `visualizeR` package).
+
+```r
+library(visualizeR)
+spatialPlot(climatology(y), backdrop.theme = "countries", colorkey=T)
+spatialPlot(climatology(xx), backdrop.theme = "countries")
+```
+
 
 library(downscaleR)
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
