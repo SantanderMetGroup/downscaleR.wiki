@@ -3,7 +3,7 @@ Each method for bias correction in `downscaleR` (e.g. "eqm", "scaling",etc.) is 
 
 Users of `downscaleR` are highly encouraged to contribute with new bias correction methods. In the following, requirements are detailed through examples.
 
-###Building the function 
+## Building the function 
 
 The minimum data required are three vectors, these are objects named `o`, `p` and `s`.
 
@@ -37,7 +37,7 @@ scaling <- function(o, p, s, scaling.type){
 
 <!--Additional arguments are -->
 
-###Documentation 
+## Documentation 
 
 Functions must be documented with the format used by package `roxygen2`, by writing specially-structured comments preceding each function definition. The following heading in function `scaling` contains the minimum information required and could be used as a template:
 
