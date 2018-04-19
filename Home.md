@@ -1,7 +1,6 @@
 **downscaleR: An R package for Statistical Downscaling**
 
-
-**downscaleR** is an R package for empirical-statistical downscaling focusing on daily data and covering the most popular approaches (bias correction, Model Output Statistics, Perfect Prognosis) and techniques. This package has been conceived to work in the framework of both seasonal forecasting and climate change studies. Thus, it considers ensemble members as a basic dimension of the data structure. 
+**downscaleR** is an R package for empirical-statistical downscaling focusing on daily data and covering the most popular approaches (Bias Correction, Model Output Statistics, Perfect Prognosis) and techniques (empirical quantile mapping, analogs, regression, generalized regression, neural networks). This package has been conceived to work in the framework of both seasonal forecasting and climate change studies. Thus, it considers ensemble members as a basic dimension of the data structure. 
 
 This package is part of the [climate4R bundle](http://www.meteo.unican.es/climate4r), formed by `loadeR`, `transformeR`, `downscaleR` and `visualizeR`.
 
