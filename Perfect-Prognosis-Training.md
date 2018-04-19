@@ -23,97 +23,54 @@ library(visualizeR)
 spatialPlot(climatology(y), backdrop.theme = "countries", colorkey=T)
 spatialPlot(climatology(xx), backdrop.theme = "countries")
 ```
+We could also use the functionalities of `transformeR` to select, e.g. a single station (Igueldo) for a particular period (e.g. year 2000) and plot the results.  
 
-
-library(downscaleR)
-data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
-
-str(y$Metadata)
+```r
+igueldo.2000 <- subsetGrid(y,station.id = "000234",years = 2000)
+temporalPlot(igueldo.2000)
 ```
-
-
 
 ## 2. Model Training 
-The transformeR package has a pre-loaded version of the NCEP reanalysis of the Iberian peninsula for illustrating purposes. This version contains the humidity and temperature at 850hPa, and the sea level pressure (SLP) at the same time period as the VALUE_Iberia data. The predictors used for downscaling both temperature and precipitation are the same.
+
+`downscaleR` allows to prepare the specific predictors to be used to train the statistical downscaling model using the function `prepare_predictors`, which allows to define local (from the nearest gridboxes for each station) and/o spatial (PCs from single or combined variables) predictors. Different options are illustrated below:
 
 ```r
-data("NCEP_Iberia_hus850", "NCEP_Iberia_ta850", "NCEP_Iberia_psl")
-x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_ta850, NCEP_Iberia_psl)
+xy.simple <- prepare_predictors(x = x, y = y)
+xy.local <- prepare_predictors(x = x, y = y, 
+               local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))
+xy.pc <- prepare_predictors(x = x, y = y,
+               PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
+xy.full <- prepare_predictors(x = x, y = y, 
+               PCA = list(v.exp = 0.95, which.combine = getVarNames(x)),
+               local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))
 ```
+The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`conf`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. 
 
-The climatology of the NCEP humidity at 850hPa with the Igueldo location are plotted in the next figure
 ```r
-spatialPlot(climatology(subsetDimension(x,dimension = "var",indices = 1)),backdrop.theme = "coastline")
-points(yp.igueldo$xyCoords[,1], yp.igueldo$xyCoords[,2],  cex = 2, pch = 17)
+analog <- downscale.train(xy.simple, method = "analogs", n.analogs = 1)
 ```
-
-Once we have loaded the NCEP variables, we split the data into a train and test set performing a 1 year leave-one-out cross-validation.
+Note that the `analog$pred` preserves the same data structure of the predictand and, therefore, it can be transformed and visualized using the same functions. For instance, we can easily visualize the observations and predictions for the Igueldo station for a particular year (for the sake of visualization simplicity) as follows:
 ```r
-xT <- subsetGrid(x, years = 1983:1998)
-xt <- subsetGrid(x, years = 1999:2000)
-yT.p <- subsetGrid(yp.igueldo,years = 1983:1998)
-yt.p <- subsetGrid(yp.igueldo,years = 1999:2000)
-yT.t <- subsetGrid(yt.igueldo,years = 1983:1998)
-yt.t <- subsetGrid(yt.igueldo,years = 1999:2000)
+igueldo.2000 <- subsetGrid(y,station.id = "000234",years = 2000)
+pred.2000 <- subsetGrid(analog$pred,station.id = "000234",years = 2000)
+temporalPlot(igueldo.2000, pred.2000)
 ```
-Typical approaches in the climate sciences are to compress the predictors via some dimensionality reduction technique or to feed the model with raw data but with a previous standardizing of the variables. In this example we will face the problem by using raw data whereas in the genealized linear model we will apply principal component analysis, in order to illustrate both examples: standardize raw data and principal components analysis.
-
+We could, for instance, split the data in two subsets and separate the last year to test the results.
 ```r
-xt <- localScaling(xt,base = xT,scale = TRUE)
-xT <- localScaling(xT,scale = TRUE)
-# precipitation
-gridT.p <- prepare_predictors(xT,yT.p)
-gridt.p <- prepare_newdata(xt,gridT.p)
-# temperature
-gridT.t <- prepare_predictors(xT,yT.t)
-gridt.t <- prepare_newdata(xt,gridT.t)
-```
-NOTE: the test set has been scaled with the mean and standard deviation of the train set.
-
-### Analogs
-To downscale we use the functions of the package downscaleR: downscale.train and downscale.predict. Among the available methods we have the analogs. The optional parameters for the analogs method are:
--n.analogs: An integer. Number of analogs. Default is 4.
-
--sel.fun: A string. Select a function to apply to the analogs selected for a given observation. Options are "mean", 
-"wmean" (i.e., weighted mean), "max", "min", "median", "prcXX" (i.e., prc85 means the 85th percentile of the analogs values distribution). Default is "mean".
-
--window: An integer. Window of days removed when selecting analogs. If window = 7, then 7 days after the observation date and the 7 days before the observation date are removed. Default is 0.
-
--n.random: An integer. Choose N random analogs among the closest n.analogs. Default is NULL.
-
--pool: An integer. Number of auxiliary analogs in case there are NaN or NA in the original analogs.
-
-```r
-# precipitation
-model.p <- downscale.train(gridT.p,singlesite = TRUE, method = "analogs", n.analogs = 1, prediction =  TRUE)
-pred.p  <- downscale.predict(gridt.p, model.p)
-# temperature
-model.t <- downscale.train(gridT.t,singlesite = TRUE, method = "analogs",n.analogs = 1, prediction =  TRUE)
-pred.t  <- downscale.predict(gridt.t, model.t)
-```
-
-To evaluate the goodness of a model we can build a linear model among the predictions and the observations for the test period. The following code compares the prediction and the observation for the chosen station, Igueldo. The parameter r2 serves us as a metric of the goodness of the model.
-
-```r
-# precipitation
-df <- cbind.data.frame("predicted" = pred.p$Data,
-                       "observed" = yt.p$Data)
-plot(df$observed, df$predicted, ylab = "Predicho", xlab = "observado")
-grid()
-modelo.reg <- lm(predicted ~ observed, data = df)
-abline(reg = modelo.reg, col = "red")
-title(pred.t$Metadata$name)
-mtext(paste("r2 =", round(summary(modelo.reg)$adj.r.squared, 2)))
-
-# temperature
-df <- cbind.data.frame("predicted" = pred.t$Data,
-                       "observed" = yt.t$Data)
-plot(df$observed, df$predicted, ylab = "Predicho", xlab = "observado")
-grid()
-modelo.reg <- lm(predicted ~ observed, data = df)
-abline(reg = modelo.reg, col = "red")
-title(pred.t$Metadata$name)
-mtext(paste("r2 =", round(summary(modelo.reg)$adj.r.squared, 2)))
+xT <- subsetGrid(x, years = 1983:1999)
+xt <- subsetGrid(x, years = 2000)
+yT <- subsetGrid(y,years = 1983:1999)
+yt <- subsetGrid(y,years = 2000)
+xy.simple <- prepare_predictors(xT,yT)
+analog <- downscale.train(xy.simple, method = "analogs", n.analogs = 1)
+new <- prepare_newdata(xt,xy.simple)
+pred  <- downscale.predict(new, analog)
 ```
 
 ## 3. Model cross-validation
+
+```r
+analog.PCA.nn.cv <- downscale.cv(x = x, y = y, scale = TRUE, method = "analogs", n.analogs = 1, folds = 5,
+                                 PCA = list(v.exp = 0.95, which.combine = getVarNames(x)),
+                                 local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))$Data
+```
