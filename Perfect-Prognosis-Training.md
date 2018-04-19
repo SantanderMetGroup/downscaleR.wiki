@@ -35,19 +35,19 @@ temporalPlot(igueldo.2000)
 `downscaleR` allows to prepare the specific predictors to be used to train the statistical downscaling model using the function `prepare_predictors`, which allows to define local (from the nearest gridboxes for each station) and/o spatial (PCs from single or combined variables) predictors. Different options are illustrated below:
 
 ```r
-xy.simple <- prepare_predictors(x = x, y = y)
-xy.local <- prepare_predictors(x = x, y = y, 
-               local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))
-xy.pc <- prepare_predictors(x = x, y = y,
-               PCA = list(v.exp = 0.95, which.combine = getVarNames(x)))
-xy.full <- prepare_predictors(x = x, y = y, 
-               PCA = list(v.exp = 0.95, which.combine = getVarNames(x)),
-               local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))
+data <- prepare_predictors(x = x, y = y)
+data <- prepare_predictors(x = x, y = y, 
+               local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
+data <- prepare_predictors(x = x, y = y,
+               spatial.predictors = list(v.exp = 0.95))
+data <- prepare_predictors(x = x, y = y, 
+               spatial.predictors = list(v.exp = 0.95),
+               local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
 ```
 The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`conf`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. 
 
 ```r
-analog <- downscale.train(xy.simple, method = "analogs", n.analogs = 1)
+analog <- downscale.train(data, method = "analogs", n.analogs = 1)
 ```
 Note that the `analog$pred` preserves the same data structure of the predictand and, therefore, it can be transformed and visualized using the same functions. For instance, we can easily visualize the observations and predictions for the Igueldo station for a particular year (for the sake of visualization simplicity) as follows:
 ```r
