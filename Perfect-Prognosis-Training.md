@@ -55,6 +55,8 @@ igueldo.2000 <- subsetGrid(y,station.id = "000234",years = 2000)
 pred.2000 <- subsetGrid(analog$pred,station.id = "000234",years = 2000)
 temporalPlot(igueldo.2000, pred.2000)
 ```
+## 3. Model prediction
+
 We could, for instance, split the data in two subsets and separate the last year to test the results.
 ```r
 xT <- subsetGrid(x, years = 1983:1999)
@@ -67,7 +69,7 @@ pred  <- downscale.predict(newdata, analog)
 yt <- subsetGrid(y,years = 2000:2002)
 ```
 
-## 3. Model cross-validation
+## 4. Model cross-validation
 
 ```r
 analog.PCA.nn.cv <- downscale.cv(x = x, y = y, scale = TRUE, method = "analogs", n.analogs = 1, folds = 5,
