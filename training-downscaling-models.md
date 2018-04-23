@@ -44,7 +44,7 @@ data <- prepare_predictors(x = x, y = y,
                PCA = list(v.exp = 0.95),
                local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
 ```
-The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`model`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. 
+The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`model`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. In the following example we train a model using the **method of analogs** (see below for additional methods):
 
 ```r
 model <- downscale.train(data, method = "analogs", n.analogs = 1) # The analog method
