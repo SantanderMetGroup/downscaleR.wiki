@@ -55,6 +55,8 @@ igueldo.2000 <- subsetGrid(y,station.id = "000234",years = 2000)
 pred.2000 <- subsetGrid(analog$pred,station.id = "000234",years = 2000)
 temporalPlot(igueldo.2000, pred.2000)
 ```
+![Example of downscaling with downscaleR](http://meteo.unican.es/work/downscaler/wiki/figs/downscaling1.png)
+
 ## 3. Model prediction
 Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area used in the predictor definition used to train the downscaling method. The function `prepare_newdata` allows to preprocess the new dataset according to the indications of an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data as follow:
 ```r
