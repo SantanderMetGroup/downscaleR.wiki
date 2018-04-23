@@ -56,23 +56,31 @@ pred.2000 <- subsetGrid(analog$pred,station.id = "000234",years = 2000)
 temporalPlot(igueldo.2000, pred.2000)
 ```
 ## 3. Model prediction
+Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area used in the predictor definition used to train the downscaling method. The function `prepare_newdata` allows to preprocess the new dataset according to the indications of an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data as follow:
+```r
+newdata <- prepare_newdata(x,data)
+pred  <- downscale.predict(newdata, analog)
+```
+The result of `pred` would be identical to the predicted values already computed when training the model (`analog$pred`).
 
-We could, for instance, split the data in two subsets and separate the last year to test the results.
+As an additional example, we could test the downscaling method by splitting the data in two subsets (train and test), performing a simple cross-validation.
 ```r
 xT <- subsetGrid(x, years = 1983:1999)
 yT <- subsetGrid(y,years = 1983:1999)
-xy.simple <- prepare_predictors(xT,yT)
-model <- downscale.train(data, method = "analogs", n.analogs = 1)
-xt <- subsetGrid(x, years = 2000:2002)
-newdata <- prepare_newdata(xt,xy.simple)
+data <- prepare_predictors(xT,yT)
+analog <- downscale.train(data, method = "analogs", n.analogs = 1)
+xt <- subsetGrid(x, years = 2000)
+newdata <- prepare_newdata(xt,data)
 pred  <- downscale.predict(newdata, analog)
-yt <- subsetGrid(y,years = 2000:2002)
+# visualizing the results
+yt <- subsetGrid(y,years = 2000)
+temporalPlot(pred[[1]],yt)
 ```
 
 ## 4. Model cross-validation
-
+`downscaleR` includes a specific function to cross-validate the downscaling methods, using a number of different alternatives (from a simple `split` to random or sequential `k-fold`). The arguments of the function are the same used in `downscale.train` including also the arguments of `prepare_predictor` needed to preprocess the predictor data in order to prepare the training data.
 ```r
-analog.PCA.nn.cv <- downscale.cv(x = x, y = y, scale = TRUE, method = "analogs", n.analogs = 1, folds = 5,
-                                 PCA = list(v.exp = 0.95, which.combine = getVarNames(x)),
-                                 local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))$Data
+analog.cv <- downscale.cv(x = x, y = y, method = "analogs", n.analogs = 1, folds = 5,
+                                 spatial.predictors = list(v.exp = 0.95),
+                                 local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
 ```
