@@ -17,7 +17,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
     1. [Training and cross-validation](https://github.com/SantanderMetGroup/downscaleR/wiki/training-downscaling-models) 
     2. Downscaling climate change projections
 <!---    2. [Downscaling climate change projections](https://github.com/SantanderMetGroup/downscaleR/wiki/downscaling-projections) 
---->  
+-->  
     3. [Downscaling seasonal forecasts](http://meteo.unican.es/work/downscaler/wiki/html/PPapplycationSeasonalForecast.html) 
 <!---
     1. [Simple application of the analog method](https://github.com/SantanderMetGroup/downscaleR/wiki/analogs) 
