@@ -57,14 +57,18 @@ temporalPlot(igueldo.2000, pred.2000)
 ```
 ![Example of downscaling with downscaleR](http://meteo.unican.es/work/downscaler/wiki/figs/downscaling1.png)
 
-Similarly, `downscaleR` allows to train downscaling models using linear (and generalized linear) models (`method = "GLM"`). In this case, we can specify the family (`family = gaussian`) or both the family and the link (`family = gaussian(link = "identity")`) following the same format and options as the stats package `glm`:
+Similarly to the previous example, `downscaleR` allows to train downscaling models using alternative methods:
+
+* Linear (and generalized linear) models (`method = "GLM"`). In this case, we can specify the family (`family = gaussian`) or both the family and the link (`family = gaussian(link = "identity")`) following the same format and options as the stats package `glm`:
 ```r
 model <- downscale.train(data, method = "GLM",family = gaussian) # Linear regression
 ```
-and also neural networks
+* Neural networks
 ```r
 downscale.train(xy, method = "NN", numepochs = 500, hidden = c(10,5), learningrate = 0.001, output = "linear", 
 ```
+
+
 
 ## 3. Model prediction
 Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area as the predictor's definition used to train the downscaling method. The function `prepare_newdata` allows to preprocess the new dataset indicating the new data and an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data (`x`) as follows:
