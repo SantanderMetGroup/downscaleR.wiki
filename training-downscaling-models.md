@@ -37,25 +37,34 @@ temporalPlot(igueldo.2000)
 ```r
 data <- prepare_predictors(x = x, y = y)
 data <- prepare_predictors(x = x, y = y, 
-               local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
+               local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))  # neigh.vars -> vars
 data <- prepare_predictors(x = x, y = y,
-               spatial.predictors = list(v.exp = 0.95))
+               PCA = list(v.exp = 0.95)), # spatial.predictors
 data <- prepare_predictors(x = x, y = y, 
-               spatial.predictors = list(v.exp = 0.95),
+               PCA = list(v.exp = 0.95),
                local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
 ```
 The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`model`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. 
 
 ```r
-analog <- downscale.train(data, method = "analogs", n.analogs = 1)
+model <- downscale.train(data, method = "analogs", n.analogs = 1) # The analog method
 ```
-Note that the `analog$pred` preserves the same data structure of the predictand and, therefore, it can be transformed and visualized using the same functions. For instance, we can easily visualize the observations and predictions for the Igueldo station for a particular year (for the sake of visualization simplicity) as follows:
+Note that the `method$pred` preserves the same data structure of the predictand and, therefore, it can be transformed and visualized using the same functions. For instance, we can easily visualize the observations and predictions for the Igueldo station for a particular year (for the sake of visualization simplicity) as follows:
 ```r
 igueldo.2000 <- subsetGrid(y,station.id = "000234",years = 2000)
-pred.2000 <- subsetGrid(analog$pred,station.id = "000234",years = 2000)
+pred.2000 <- subsetGrid(model$pred,station.id = "000234",years = 2000)
 temporalPlot(igueldo.2000, pred.2000)
 ```
 ![Example of downscaling with downscaleR](http://meteo.unican.es/work/downscaler/wiki/figs/downscaling1.png)
+
+Similarly, `downscaleR` allows to train downscaling models using linear (and generalized linear) models (`method = "GLM"`). In this case, we can specify the family (`family = gaussian`) or both the family and the link (`family = gaussian(link = "identity")`) following the same format and options as the stats package `glm`:
+```r
+model <- downscale.train(data, method = "GLM",family = gaussian) # Linear regression
+```
+and also neural networks
+```r
+downscale.train(xy, method = "NN", numepochs = 500, hidden = c(10,5), learningrate = 0.001, output = "linear", 
+```
 
 ## 3. Model prediction
 Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area as the predictor's definition used to train the downscaling method. The function `prepare_newdata` allows to preprocess the new dataset indicating the new data and an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data (`x`) as follows:
@@ -76,7 +85,7 @@ newdata <- prepare_newdata(xt,data)     # preparing the new predictors
 pred  <- downscale.predict(newdata, analog)  # predicting 
 # visualizing the results
 yt <- subsetGrid(y,years = 2000)        
-temporalPlot(pred[[1]],yt)             # ploting the results
+temporalPlot(pred[[1]],yt)             # plotting predictions and observations
 ```
 
 ## 4. Model cross-validation
