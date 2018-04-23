@@ -59,13 +59,13 @@ temporalPlot(igueldo.2000, pred.2000)
 
 Similarly to the previous example, `downscaleR` allows to train models using alternative downscaling methods:
 
-* Linear (and generalized linear) models (`method = "GLM"`). The argument `family` allows specifying the family (e.g. `family = gaussian`) or both the family and the link (e.g. `family = gaussian(link = "identity")`) following the same format and options as the stats package `glm` (used to train these methods):
+* **Linear (and generalized linear) models** (`method = "GLM"`). The argument `family` allows specifying the family (e.g. `family = gaussian`) or both the family and the link (e.g. `family = gaussian(link = "identity")`) following the same format and options as the stats package `glm` (used to train these methods):
 ```r
 model <- downscale.train(data, method = "GLM",family = gaussian) # Linear regression
 ```
-* Neural network models (`method = "NN"`). The argument `hidden` allows to specify the number of hidden layers and neurons (e.g. `hidden = c(10,5)` for two hidden layers with 10 and 5 neurons, respectively) with activation function specified by `activationfun`(e.g.  `activationfun = "sigm"` for sigmoidal); the output activation function can be specified by the argument ``output`(e.g. `output = "linear"` for regression or `output = "sigm"` for classification). A number ptional parameters corresponds control the learning process: `learningrate`, `momentum`, `numepochs`, etc., as given by the `deepnet` package (used to train these methods):
+* **Neural network models** (`method = "NN"`). The argument `hidden` allows to specify the number of hidden layers and neurons (e.g. `hidden = c(10,5)` for two hidden layers with 10 and 5 neurons, respectively) with activation function specified by `activationfun`(e.g.  `activationfun = "sigm"` for sigmoidal); the output activation function can be specified by the argument ``output`(e.g. `output = "linear"` for regression or `output = "sigm"` for classification). A number ptional parameters corresponds control the learning process: `learningrate`, `momentum`, `numepochs`, etc., as given by the `deepnet` package (used to train these methods):
 ```r
-downscale.train(xy, method = "NN", numepochs = 500, hidden = c(10,5), learningrate = 0.001, output = "linear", 
+model <- downscale.train(data, method = "NN", hidden = c(10,5), output = "linear") 
 ```
 
 ## 3. Model prediction
@@ -94,6 +94,6 @@ temporalPlot(pred[[1]],yt)             # plotting predictions and observations
 `downscaleR` includes a specific function to cross-validate the downscaling methods, using a number of different alternatives (from a simple `split` to random or sequential `k-fold`). The arguments of the function are the same used in `downscale.train` including also the arguments of `prepare_predictor` needed to preprocess the predictor data in order to prepare the training data.
 ```r
 analog.cv <- downscale.cv(x = x, y = y, method = "analogs", n.analogs = 1, folds = 5,
-                 spatial.predictors = list(v.exp = 0.95),
+                 PCA = list(v.exp = 0.95),    # spatial.predictors
                  local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
 ```
