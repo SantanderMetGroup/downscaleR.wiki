@@ -58,25 +58,25 @@ temporalPlot(igueldo.2000, pred.2000)
 ![Example of downscaling with downscaleR](http://meteo.unican.es/work/downscaler/wiki/figs/downscaling1.png)
 
 ## 3. Model prediction
-Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area used in the predictor definition used to train the downscaling method. The function `prepare_newdata` allows to preprocess the new dataset according to the indications of an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data as follow:
+Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area as the predictor's definition used to train the downscaling method. The function `prepare_newdata` allows to preprocess the new dataset indicating the new data and an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data (`x`) as follows:
 ```r
 newdata <- prepare_newdata(x,data)
 pred  <- downscale.predict(newdata, analog)
 ```
 The result of `pred` would be identical to the predicted values already computed when training the model (`analog$pred`).
 
-As an additional example, we could test the downscaling method by splitting the data in two subsets (train and test), performing a simple cross-validation.
+As a more realistic application, we could split the data in two subsets (train and test) and perform a simple cross-validation as follows:
 ```r
-xT <- subsetGrid(x, years = 1983:1999)
-yT <- subsetGrid(y,years = 1983:1999)
-data <- prepare_predictors(xT,yT)
+xT <- subsetGrid(x, years = 1983:1999)  # training predictors
+yT <- subsetGrid(y,years = 1983:1999)   # training predictands
+data <- prepare_predictors(xT,yT)       # preparing the data 
 analog <- downscale.train(data, method = "analogs", n.analogs = 1)
-xt <- subsetGrid(x, years = 2000)
-newdata <- prepare_newdata(xt,data)
-pred  <- downscale.predict(newdata, analog)
+xt <- subsetGrid(x, years = 2000)       # test predictors
+newdata <- prepare_newdata(xt,data)     # preparing the new predictors
+pred  <- downscale.predict(newdata, analog)  # predicting 
 # visualizing the results
-yt <- subsetGrid(y,years = 2000)
-temporalPlot(pred[[1]],yt)
+yt <- subsetGrid(y,years = 2000)        
+temporalPlot(pred[[1]],yt)             # ploting the results
 ```
 
 ## 4. Model cross-validation
