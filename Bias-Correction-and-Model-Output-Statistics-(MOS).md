@@ -19,6 +19,10 @@ The bias correction methods implemented in downscaleR are included in the functi
 
 ### Function `biasCorrection`
 
+The bias correction methods implemented can be classified into scaling- and distributional-based methods. The former ones consist of using an additive or multiplicative scaling factors (e.g. delta and scaling) to correct the model simulations. The latter methods are the so-called quantile mapping techniques that adjust empirically (eQM) or parametrically (pQM and gpQM) some features of the probability distribution function. 
+
+Among the available options for the different methods, a frequency adaptation is implemented for precipitation to alleviate the problem that arise when the dry day frequency in the raw model output is larger than in the observations, which would lead to a strong positive bias after the correction ([Wilcke et al. 2013](http://link.springer.com/article/10.1007%2Fs10584-013-0845-x)). More often the model overestimates the light precipitation frequency (drizzling-effect), which is caught by the quantile mapping automatically. 
+
 The application of different methods in `biasCorrection` is controlled by argument `method`, and available options are:
 
 * **Delta** (`method = "delta"`)
