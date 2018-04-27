@@ -45,7 +45,7 @@ In addition to parameters `y`, `x`, `newdata` and `method`, further arguments in
 
 - `precipitation`: For considering a special treatment of precipitation data
 - `cross.val`: For applying "loo" or "k-fold" cross-validation.
-- `folds`: For defining the folds in cross.validation mode.
+- `folds`: For defining the folds in cross-validation mode.
 - `wet.threshold`: For setting the minimum value that is considered as a non-zero precipitation.
 - `window`: For applying a moving calibration time-window.
 - `scaling.type`: For choosing the "additive" or "multiplicative" type when the "scaling" method is applied.
