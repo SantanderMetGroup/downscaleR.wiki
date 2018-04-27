@@ -19,7 +19,7 @@ The bias correction methods implemented in downscaleR are included in the functi
 
 The available methods in bias correction are documented in detail in the help document of function `biasCorrection`,
 
-r```
+```r
 ?biasCorrection
 ```
 and are the following:
