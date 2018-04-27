@@ -26,6 +26,9 @@ The application of different methods in `biasCorrection` is controlled by argume
 * **Empirical Quantile Mapping (eQM)** (`method = "eqm"`)
 * **Parametric Quantile Mapping: gamma distribution (gQM)** (`method = "pqm"`)
 * **Special case of Parametric Quantile Mapping: gamma and Generalized Pareto Distribution (gpQM)** (`method = "gpqm"`)
+* **Variance scaling of temperature** (`method = "variance"`)
+* **Local intensity scaling of precipitation** (`method = "loci"`)
+* **Power transformation of precipitation** (`method = "ptr`)
 
 Each method is documented in detail (including examples of application) in the corresponding help document of the function:
 
@@ -47,7 +50,6 @@ In addition to parameters `y`, `x`, `newdata` and `method`, further arguments in
 - `extrapolation`: For setting the extrapolation method to be applied to correct values in `newdata` that are out of the range of `x`, when applying method "eqm".
 - `theta`: For setting the threshold value when applying the "gpqm" method.
 - `join.members`: For choosing the strategy to correct datasets containing multiple members (e.g. Seasonal Forecasting).
-
 
 ### Function `isimip`
 
