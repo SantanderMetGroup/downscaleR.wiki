@@ -17,26 +17,22 @@ The bias correction methods implemented in downscaleR are included in the functi
 * `x`: A grid containing the simulated climate by the model for the same variable `y` for the training period.
 * `newdata`: A grid containing the simulated climate for the variables used in `x`, but considering the test/projection period.
 
-Next the different methods are described. For worked examples of each method go to section [3.1.Simple application of the methods](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods)
+The available methods in bias correction are documented in detail in the help document of function `biasCorrection`,
+
+r```
+?biasCorrection
+```
+and are the following:
+
 
 * **Delta**
-This is the simplest bias correction method, which consists on adding the mean change signal to the observations (delta method). This method corresponds to case g=1 and f=0 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable but it is preferable not to apply it to bounded variables (e.g. precipitation, wind speed, etc.) because values out of range could be obtained.
-
-
 * **Scaling**
-This method is very similar to the delta method but, in this case, the correction consist on scaling the simulation with the difference (`scaling.type = "additive"`) or quotient (`scaling.type = "multiplicative"`) between the mean of the observations and the simulation in the train period. The *additive* version is preferably applicable to unbounded variables (e.g. temperature) and the *multiplicative* to variables with a lower bound (e.g. precipitation, because it also preserves the frequency). 
-
-See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/npg-19-623-2012.html) for a comparison with more sophisticated methods considering the scaling method as a benchmark. 
-
 * **Empirical Quantile Mapping (eQM)**
-This is the most popular bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantiles. This is equivalent to f=g=1 in [Amengual et al. 2012](http://journals.ametsoc.org/doi/abs/10.1175/JCLI-D-10-05024.1). This method is applicable to any kind of variable.
-
-
 * **Parametric Quantile Mapping: gamma distribution (gQM)**
-This method is based on the initial assumption that both observed and simulated intensity distributions are well approximated by the gamma distribution, therefore is a parametric q-q map that uses the theorical instead of the empirical distribution. It is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9). It is only applicable to precipitation.
+* **Special case of Parametric Quantile Mapping: gamma and Generalized Pareto Distribution (gpQM)**
 
-* **Parametric Quantile Mapping: gamma and Generalized Pareto Distribution (gpQM)**
-This method was proposed by [Gutjahr and Heinemann 2013](http://link.springer.com/article/10.1007/s00704-013-0834-z). It is also a parametric quantile mapping based on a gamma and Generalized Pareto Distribution (GPD). By default, the threshold above which the GPD is fitted is the 95th percentile of the observed and the predicted wet-day distribution, respectively. The user can specify a different threshold by modifying the parameter theta, by giving the observational (predicted) threshold in the first (second) row and Nnodes columns.
+For worked examples of each method go to section [3.1.](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods).
+
 
 
 * **The multi-variable ISI-MIP method**
