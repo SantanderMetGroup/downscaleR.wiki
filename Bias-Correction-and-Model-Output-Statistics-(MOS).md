@@ -44,7 +44,7 @@ In addition to parameters `y`, `x`, `newdata` and `method`, further arguments in
 - `scaling.type`: For choosing the "additive" or "multiplicative" type when the "scaling" method is applied.
 - `fitdistr.args`: For choosing the theoretical distribution when applying the "pqm" method.
 - `n.quantiles`: For setting the number of quantiles to correct when applying the "eqm" method.
-- `extrapolation`: For setting the extrapolation method to be applied to correct values in `newdata` that are out of the range of `x`.
+- `extrapolation`: For setting the extrapolation method to be applied to correct values in `newdata` that are out of the range of `x`, when applying method "eqm".
 - `theta`: For setting the threshold value when applying the "gpqm" method.
 - `join.members`: For choosing the strategy to correct datasets containing multiple members (e.g. Seasonal Forecasting).
 
