@@ -17,19 +17,57 @@ The bias correction methods implemented in downscaleR are included in the functi
 * `x`: A grid containing the simulated climate by the model for the same variable `y` for the training period.
 * `newdata`: A grid containing the simulated climate for the variables used in `x`, but considering the test/projection period.
 
-The available methods in bias correction are documented in detail in the help document of function `biasCorrection`,
+### Function `biasCorrection`
+
+The application of different methods in `biasCorrection` is controlled by argument `method`, and available options are:
+
+* **Delta** (`method = "delta"`)
+* **Scaling** (`method = "scaling"`)
+* **Empirical Quantile Mapping (eQM)** (`method = "eqm"`)
+* **Parametric Quantile Mapping: gamma distribution (gQM)** (`method = "pqm"`)
+* **Special case of Parametric Quantile Mapping: gamma and Generalized Pareto Distribution (gpQM)** (`method = "gpqm"`)
+
+Each method is documented in detail in the corresponding help document of the function:
 
 ```r
 ?biasCorrection
 ```
-and are the following:
 
+In addition to parameters `y`, `x` and `newdata`, other arguments that allow multiple configurations for bias correction are the following:
 
-* **Delta**
-* **Scaling**
-* **Empirical Quantile Mapping (eQM)**
-* **Parametric Quantile Mapping: gamma distribution (gQM)**
-* **Special case of Parametric Quantile Mapping: gamma and Generalized Pareto Distribution (gpQM)**
+method Current accepted values are \code{"eqm"}, \code{"delta"},
+#'  \code{"scaling"}, \code{"pqm"} and \code{"gpqm"} \code{"variance"},\code{"loci"} and \code{"ptr"}. See details.
+#' @param precipitation Logical indicating if the data to be corrected is precipitation data.
+#' @param cross.val Should cross-validation be performed? methods available are leave-one-out ("loo") 
+#' and k-fold ("kfold") on an annual basis. The default option ("none") does not perform cross-validation.
+#' @param folds Only requiered if cross.val = "kfold". A list of vectors, each containing the years to be grouped in 
+#' the corresponding fold.
+#' @param wet.threshold The minimum value that is considered as a non-zero precipitation. Ignored for
+#'  \code{varcode} values different from \code{"pr"}. Default to 1 (assuming mm). See details on bias correction for precipitation.
+#' @param window vector of length = 2 (or 1) specifying the time window width used to calibrate and the 
+#' target days (days that are being corrected). If the window length = 1, the window width is no larger than the 
+#' target days. The window is centered on the target day/s (window width >= target days). 
+#' Default to \code{NULL}, which considers the whole period available.
+#' 
+#' @param scaling.type Character indicating the type of the scaling method. Options are \code{"additive"} (default)
+#' or \code{"multiplicative"} (see details). This argument is ignored if \code{"scaling"} is not 
+#' selected as the bias correction method.
+#' @param  fitdistr.args Further arguments passed to function \code{\link[MASS]{fitdistr}} 
+#' (\code{densfun}, \code{start}, \code{...}). Only used when applying the "pqm" method 
+#' (parametric quantile mapping). Please, read the \code{\link[MASS]{fitdistr}} help 
+#' document  carefully before setting the parameters in \code{fitdistr.args}.
+#' @param n.quantiles Integer indicating the number of quantiles to be considered when method = "eqm". Default is NULL, 
+#' that considers all quantiles, i.e. \code{n.quantiles = length(x[i,j])} (being \code{i} and \code{j} the coordinates in a single location).
+#' @param extrapolation Character indicating the extrapolation method to be applied to correct values in  
+#' \code{newdata} that are out of the range of \code{x}. Extrapolation is applied only to the \code{"eqm"} method, 
+#' thus, this argument is ignored if other bias correction method is selected. Default is \code{"none"} (do not extrapolate).
+#' @param theta numeric indicating  upper threshold (and lower for the left tail of the distributions, if needed) 
+#' above which precipitation (temperature) values are fitted to a Generalized Pareto Distribution (GPD). 
+#' Values below this threshold are fitted to a gamma (normal) distribution. By default, 'theta' is the 95th 
+#' percentile (5th percentile for the left tail). Only for \code{"gpqm"} method.
+#' @param join.members Logical indicating whether members should be corrected independently (\code{FALSE}, the default),
+#'  or joined before performing the correction (\code{TRUE}). It applies to multimember grids only (otherwise ignored).
+
 
 For worked examples of each method go to section [3.1.](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods).
 
