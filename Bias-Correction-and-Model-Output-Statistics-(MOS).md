@@ -27,12 +27,12 @@ The application of different methods in `biasCorrection` is controlled by argume
 * **Parametric Quantile Mapping: gamma distribution (gQM)** (`method = "pqm"`)
 * **Special case of Parametric Quantile Mapping: gamma and Generalized Pareto Distribution (gpQM)** (`method = "gpqm"`)
 
-Each method is documented in detail in the corresponding help document of the function:
+Each method is documented in detail (including examples of application) in the corresponding help document of the function:
 
 ```r
 ?biasCorrection
 ```
-For worked examples of each method go to section [3.1.](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods).
+For further worked examples of each method go to section [3.1.](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods).
 
 In addition to parameters `y`, `x`, `newdata` and `method`, further arguments in `biasCorrection` allow multiple configurations:
 
