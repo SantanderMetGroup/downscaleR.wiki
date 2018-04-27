@@ -9,7 +9,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
 2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-Correction-and-Model-Output-Statistics-(MOS))
     1. [Calibration and cross validation](https://github.com/SantanderMetGroup/downscaleR/wiki/Calibration-and-cross-validation)
         1. [Working with a moving window](https://github.com/SantanderMetGroup/downscaleR/wiki/Working-with-a-moving-window-(introducing-seasonality))
-    2. [Bias correction of climate change projections]%(https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-correction-of-climate-change-projections)
+    2. [Bias correction of climate change projections](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-correction-of-climate-change-projections)
     3. [Bias correction of seasonal forecasts](https://github.com/SantanderMetGroup/downscaleR/wiki/Bias-correction-of-seasonal-forecasts)
     4. [How to contribute with new bias correction methods](https://github.com/SantanderMetGroup/downscaleR/wiki/new-bias-correction-methods)
 3. [Downscaling: Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect-prognosis)
