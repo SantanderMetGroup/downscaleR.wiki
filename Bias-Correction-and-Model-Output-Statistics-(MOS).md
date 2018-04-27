@@ -32,49 +32,26 @@ Each method is documented in detail in the corresponding help document of the fu
 ```r
 ?biasCorrection
 ```
-
-In addition to parameters `y`, `x` and `newdata`, other arguments that allow multiple configurations for bias correction are the following:
-
-method Current accepted values are \code{"eqm"}, \code{"delta"},
-#'  \code{"scaling"}, \code{"pqm"} and \code{"gpqm"} \code{"variance"},\code{"loci"} and \code{"ptr"}. See details.
-#' @param precipitation Logical indicating if the data to be corrected is precipitation data.
-#' @param cross.val Should cross-validation be performed? methods available are leave-one-out ("loo") 
-#' and k-fold ("kfold") on an annual basis. The default option ("none") does not perform cross-validation.
-#' @param folds Only requiered if cross.val = "kfold". A list of vectors, each containing the years to be grouped in 
-#' the corresponding fold.
-#' @param wet.threshold The minimum value that is considered as a non-zero precipitation. Ignored for
-#'  \code{varcode} values different from \code{"pr"}. Default to 1 (assuming mm). See details on bias correction for precipitation.
-#' @param window vector of length = 2 (or 1) specifying the time window width used to calibrate and the 
-#' target days (days that are being corrected). If the window length = 1, the window width is no larger than the 
-#' target days. The window is centered on the target day/s (window width >= target days). 
-#' Default to \code{NULL}, which considers the whole period available.
-#' 
-#' @param scaling.type Character indicating the type of the scaling method. Options are \code{"additive"} (default)
-#' or \code{"multiplicative"} (see details). This argument is ignored if \code{"scaling"} is not 
-#' selected as the bias correction method.
-#' @param  fitdistr.args Further arguments passed to function \code{\link[MASS]{fitdistr}} 
-#' (\code{densfun}, \code{start}, \code{...}). Only used when applying the "pqm" method 
-#' (parametric quantile mapping). Please, read the \code{\link[MASS]{fitdistr}} help 
-#' document  carefully before setting the parameters in \code{fitdistr.args}.
-#' @param n.quantiles Integer indicating the number of quantiles to be considered when method = "eqm". Default is NULL, 
-#' that considers all quantiles, i.e. \code{n.quantiles = length(x[i,j])} (being \code{i} and \code{j} the coordinates in a single location).
-#' @param extrapolation Character indicating the extrapolation method to be applied to correct values in  
-#' \code{newdata} that are out of the range of \code{x}. Extrapolation is applied only to the \code{"eqm"} method, 
-#' thus, this argument is ignored if other bias correction method is selected. Default is \code{"none"} (do not extrapolate).
-#' @param theta numeric indicating  upper threshold (and lower for the left tail of the distributions, if needed) 
-#' above which precipitation (temperature) values are fitted to a Generalized Pareto Distribution (GPD). 
-#' Values below this threshold are fitted to a gamma (normal) distribution. By default, 'theta' is the 95th 
-#' percentile (5th percentile for the left tail). Only for \code{"gpqm"} method.
-#' @param join.members Logical indicating whether members should be corrected independently (\code{FALSE}, the default),
-#'  or joined before performing the correction (\code{TRUE}). It applies to multimember grids only (otherwise ignored).
-
-
 For worked examples of each method go to section [3.1.](https://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods).
 
+In addition to parameters `y`, `x`, `newdata` and `method`, further arguments in `biasCorrection` allow multiple configurations:
+
+- `precipitation`: For considering a special treatment of precipitation data
+- `cross.val`: For applying "loo" or "k-fold" cross-validation.
+- `folds`: For defining the folds in cross.validation mode.
+- `wet.threshold`: For setting the minimum value that is considered as a non-zero precipitation.
+- `window`: For applying a moving calibration time-window.
+- `scaling.type`: For choosing the "additive" or "multiplicative" type when the "scaling" method is applied.
+- `fitdistr.args`: For choosing the theoretical distribution when applying the "pqm" method.
+- `n.quantiles`: For setting the number of quantiles to correct when applying the "eqm" method.
+- `extrapolation`: For setting the extrapolation method to be applied to correct values in `newdata` that are out of the range of `x`.
+- `theta`: For setting the threshold value when applying the "gpqm" method.
+- `join.members`: For choosing the strategy to correct datasets containing multiple members (e.g. Seasonal Forecasting).
 
 
-* **The multi-variable ISI-MIP method**
-Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-219-2013.pdf) proposed a new bias correction methodology within the ISI-MIP Project, the first Inter-Sectoral Impact Model Intercomparison Project, funded by the German Federal Ministry of Education and Research (BMBF). This method has been developed to preserve the change signal (trend, climate change signal, etc.) and can be applied to several variables (precipitation, mean, maximum and minimum temperature, windspeed and eastward/northward components, radiation, pressure and humidity). The main difference with the rest of bias correction methods shown previously is that the ISI-MIP method includes dependencies between some variables. That is, to correct some of the variables (maximum/minimum temperatures and eastward/northward wind components) others are needed (mean temperature and windspeed). Then, this method can not be included in the biasCorrection function and we should use the isimip function.
+### Function `isimip`
+
+This function applies * **The multi-variable ISI-MIP method**. Recently,  [Hempel et al.2013](http://www.earth-syst-dynam.net/4/219/2013/esd-4-219-2013.pdf) proposed a new bias correction methodology within the ISI-MIP Project, the first Inter-Sectoral Impact Model Intercomparison Project, funded by the German Federal Ministry of Education and Research (BMBF). This method has been developed to preserve the change signal (trend, climate change signal, etc.) and can be applied to several variables (precipitation, mean, maximum and minimum temperature, windspeed and eastward/northward components, radiation, pressure and humidity). The main difference with the rest of bias correction methods shown previously is that the ISI-MIP method includes dependencies between some variables. That is, to correct some of the variables (maximum/minimum temperatures and eastward/northward wind components) others are needed (mean temperature and windspeed). Then, this method can not be included in the biasCorrection function and we should use the isimip function.
 
 ## References
 1. R.A.I. Wilcke, T. Mendlik and A. Gobiet (2013) Multi-variable error correction of regional climate models. Climatic Change, 120, 871–887, doi:10.1007/s10584-013-0845-x
