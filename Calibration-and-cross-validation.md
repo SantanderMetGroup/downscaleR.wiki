@@ -15,7 +15,7 @@ Instead of a single station, the observations might be multiple stations or grid
 library(downscaleR)
 ```
 
-###Data
+### Data
 
 With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `loadeR` package (an R package for climate data access and manipulation) that can be installed also from its [GitHub repository](https://github.com/SantanderMetGroup/loadeR) (for more information go to the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)).
 
