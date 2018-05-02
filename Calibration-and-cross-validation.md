@@ -19,7 +19,7 @@ library(downscaleR)
 
 With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `loadeR` package (an R package for climate data access and manipulation) that can be installed also from its [GitHub repository](https://github.com/SantanderMetGroup/loadeR) (for more information go to the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)).
 
-####Observations
+#### Observations
 
 In this example we will bias correct winter precipitation and mean temperature for the Igueldo station, using as observations data from the VALUE_ECA&D dataset, considering the period 1991-2000 (type `help(VALUE_Igueldo_tp)` and `help(VALUE_Igueldo_tas)`).
 
@@ -35,7 +35,7 @@ y.t <- VALUE_Igueldo_tas
 
 ```
 
-####Predictors
+#### Predictors
 
 
 NCEP reanalysis model data will be used as predictors and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
