@@ -87,13 +87,13 @@ newdata <- prepareNewData(xt,data)     # preparing the new predictors
 pred  <- downscale.predict(newdata, analog)  # predicting 
 # visualizing the results
 yt <- subsetGrid(y,years = 2000)        
-temporalPlot(pred[[1]],yt)             # plotting predictions and observations
+temporalPlot(pred,yt)             # plotting predictions and observations
 ```
 
 ## 4. Model cross-validation
 `downscaleR` includes a specific function to cross-validate the downscaling methods, using a number of different alternatives (from a simple `split` to random or sequential `k-fold`). The arguments of the function are the same used in `downscale.train` including also the arguments of `prepare_predictor` needed to preprocess the predictor data in order to prepare the training data.
 ```r
 analog.cv <- downscale.cv(x = x, y = y, method = "analogs", n.analogs = 1, folds = 5,
-                 PCA = list(v.exp = 0.95),    # spatial.predictors
-                 local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
+                 spatial.predictors = list(v.exp = 0.95),
+                 local.predictors = list(n = 4, vars = getVarNames(x)))
 ```
