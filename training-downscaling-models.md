@@ -39,7 +39,7 @@ data <- prepareData(x = x, y = y)
 data <- prepareData(x = x, y = y, 
                local.predictors = list(n = 4, vars = getVarNames(x))) 
 data <- prepareData(x = x, y = y,
-               spatial.predictors = list(v.exp = 0.95)), # spatial.predictors
+               spatial.predictors = list(v.exp = 0.95))
 data <- prepareData(x = x, y = y, 
                spatial.predictors = list(v.exp = 0.95),
                local.predictors = list(n = 4, vars = getVarNames(x)))
