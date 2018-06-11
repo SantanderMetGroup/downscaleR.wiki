@@ -25,4 +25,4 @@ CDX.raw <- interpGrid(newdata, getGrid(VALUE.obs))
 temporalPlot(VALUE.obs, CDX.hist, CDX.cal, CDX.raw, 
              cols = c("black", "red", "green", "red"))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-30-1.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-30-01.png)
