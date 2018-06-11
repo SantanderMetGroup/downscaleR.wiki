@@ -1,35 +1,3 @@
----
-title: "Bias Correction"
-author: "Santander MetGroup"
-date: "`r Sys.Date()`"
-header-includes:
-  - \usepackage[font={small}]{caption}
-output: 
-    rmarkdown::html_document:
-        fig_caption: yes
-        toc: yes
-        pandoc_args: [
-      "--number-sections",
-      "--number-offset=0"
-    ] 
-vignette: >
-  %\VignetteIndexEntry{mopa within the climate4R ecosystem}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
-urlcolor: blue
----
-
-```r
-knitr::opts_chunk$set(echo = TRUE,
-                 message = FALSE,
-                 warning = FALSE,
-                 fig.align = "center",
-                 tidy = TRUE,
-                 cache = FALSE,
-                 fig.width = 9,
-                 fig.height = 5,
-                 fig.path = "bias_correction_figs/")
-```
 
 # Calibration and Cross-validation
 
