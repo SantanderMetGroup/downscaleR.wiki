@@ -1,114 +1,42 @@
 By default, the whole train period as defined by the user is considered to calibrate the methods. It is also interesting to correct each day of the year (doy) independently by using a moving window centered on each doy to calibrate the correction. Therefore, instead of having one correction function for the whole period , there would be one correction for each doy. The user can specify the length (in days) of the moving window by means of the property CorrectionWindow.
 
-Here, the same data as in the previous worked example is used ([3.1. Simple application of the methods](ttps://github.com/SantanderMetGroup/downscaleR/wiki/Simple-application-of-the-methods))
-
 ```r
-
-#observations: precipitation and mean temperature at the Igueldo station
 # precipitation
-data(VALUE_Igueldo_tp)
-y <- VALUE_Igueldo_tp
+data(VALUE_Iberia_pr)
+y <- VALUE_Iberia_pr
+data(NCEP_Iberia_pr)
+x <- gridArithmetics(NCEP_Iberia_pr, 86400, operator = "*")
 
-# temperature
-data(VALUE_Igueldo_tas)
-y.t <- VALUE_Igueldo_tas
+cal <- biasCorrection(y = y, x = x,
+                            precipitation = TRUE,
+                            method = "eqm",
+                            wet.threshold = 0.1)
 
-#reanalysis: NCEP reanalysis precipitation and mean temperature for 
-#the Iberian peninsula
+cal.win <- biasCorrection(y = y, x = x,
+                            precipitation = TRUE,
+                            method = "eqm",
+                            window = c(30, 15),
+                            wet.threshold = 0.1)
+```
 
+```r
 # precipitation
-data(NCEP_Iberia_tp)
-x <- NCEP_Iberia_tp
-
-# temperature
-data(NCEP_Iberia_tas)
-x.t <- NCEP_Iberia_tas
+quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
-
-
-###Bias correction
-
-#### eQM
 
 ```r
-
-#WITHOUT WINDOW:
-#For precipitation
-cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "eqm")
-#For temperature
-cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm")
-
-#WITH WINDOW:
-#For precipitation
-wcal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "eqm", window = c(30, 5))
-#For temperature
-wcal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm", window = c(30, 5))
-
+# precipitation
+quickDiagnostics(y, x, cal.win, type = "daily", location = c(-2.0392, 43.3075))
 ```
-
-
-Once we have the calibrated simulation for the test period, we can validate the result against the observational reference. Here we show the time series for the first year of the tested period (1991-2000) of the original simulation (red), the calibrated simulation (blue) and the observation (black) and the Pearson correlation r (for temperature) or Spearman correlation rho (for precipitation) and the Root Mean Square Error (RMSE) as accuracy measures for the calibrated simulation. Plots of the quantiles for the tested period are also shown, to better analyze the effect of the applied method: 
-
-
-WITHOUT WINDOW:
 
 ```r
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
+# time series plotting for Igueldo station
+Igueldo.cal <- subsetGrid(cal, station.id = "000234")
+Igueldo.cal.win <- subsetGrid(cal.win, station.id = "000234")
+Ig.coords <- getCoordinates(Igueldo.cal)
+temporalPlot(Igueldo.cal, Igueldo.cal.win, cols = c("blue", "green"), x.axis = "index")
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow1.png)
-
-```r
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow2.png)
-
-WITH WINDOW:
-
-```r
-quickDiagnostics(y, x, wcal, type = "daily", loc = y$xyCoords[1,])
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow3.1.png)
-
-
-```r
-quickDiagnostics(y.t, x.t, wcal.t, type = "daily", loc = y$xyCoords[1,])
-```
-
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow4.1.png)
-
-
-#### gQM
-
-```r
-
-#WITHOUT WINDOW:
-#For precipitation
-cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "gqm")
-
-#WITH WINDOW:
-#For precipitation
-wcal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "gqm", window = c(30, 1))
-
-```
-
-WITHOUT WINDOW:
-
-```r
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
-
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow5.png)
-
-WITH WINDOW:
-
-```r
-quickDiagnostics(y, x, wcal, type = "daily", loc = y$xyCoords[1,])
-
-```
-
-![](http://meteo.unican.es/work/downscaler/wiki/figs/WorkingWithAmovingWindow6.1.png)
-
-
+![]()
 
 ***
 
