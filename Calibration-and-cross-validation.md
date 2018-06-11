@@ -256,7 +256,7 @@ quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 
 ## Cross validation
 
-```{r}
+```r
 # precipitation
 cal <- biasCorrection(y = y, x = x,
                             precipitation = TRUE,
@@ -266,7 +266,7 @@ cal <- biasCorrection(y = y, x = x,
                             cross.val = "kfold",
                             folds = list(1983:1989, 1990:1996, 1997:2002))
 ```
-```{r}
+```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
