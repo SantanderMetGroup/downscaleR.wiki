@@ -18,4 +18,4 @@ cal <- biasCorrection(y = y, x = x,
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
-|[](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-30-1.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-30-1.png)
