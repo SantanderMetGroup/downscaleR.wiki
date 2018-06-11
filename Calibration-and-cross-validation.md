@@ -114,6 +114,7 @@ Once we have calibrated the simulation for the test period, we can validate the 
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-7-1.png)
 
 
 
@@ -121,6 +122,8 @@ quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-8-1.png)
+
 
 Package `visualizeR` also provides a function for plotting time series. In this case we will plot the time series for the Igueldo station.
 
@@ -131,6 +134,7 @@ Ig.coords <- getCoordinates(Igueldo.cal)
 Igueldo.raw <- subsetGrid(x, lonLim = Ig.coords$x, latLim = Ig.coords$y) 
 temporalPlot(Igueldo.cal, Igueldo.raw, cols = c("blue", "red"))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-9-1.png)
 
 As we can see in the graph, we are working with winter data. If we preffer to visualize these results as continuous series, we can set `x.axis = "index"`:
 
@@ -139,6 +143,7 @@ As we can see in the graph, we are working with winter data. If we preffer to vi
 # time series plotting for Igueldo station
 temporalPlot(Igueldo.cal, Igueldo.raw, cols = c("blue", "red"), x.axis = "index")
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-10-1.png)
 
 Multiple grid objects can be passed to function `temporalPlot`.
 
@@ -163,12 +168,14 @@ cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t, method = "scaling",
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-12-1.png)
 
 ```r
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-13-1.png)
 
 
 ### eQM
@@ -188,11 +195,13 @@ cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t,
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-15-1.png)
 
 ```r
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-16-1.png)
 
 
 
@@ -220,11 +229,13 @@ cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t, precipitation = TRUE,
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-19-1.png)
 
 ```r
 # precipitation
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-20-1.png)
 
 ### gpQM
 
@@ -241,6 +252,7 @@ cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE,
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-22-1.png)
 
 
 
