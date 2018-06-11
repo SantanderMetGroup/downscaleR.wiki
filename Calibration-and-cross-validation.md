@@ -60,6 +60,7 @@ spatialPlot(climatology(x), backdrop.theme = "coastline",
                                   pch = 17, col = "black", cex = 1.5)))
 ```
 
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-4-1.png)
 
 ## Application of different bias correction methods
 
