@@ -1,49 +1,79 @@
-
-This is a worked example of the application of several bias correction methods. In order to show the way in which each method operates, in the next examples the correction is applied considering the same period for the train and test data (1991-2000), however, usually RCM or GCM are used for test.
-
-The example will be done on the NCEP/NCAR Reanalysis 1 dataset, for the Igueldo station (San Sebastian - Spain) of the VALUE station dataset.
-
-Instead of a single station, the observations might be multiple stations or gridded data. 
-
+---
+title: "Bias Correction"
+author: "Santander MetGroup"
+date: "`r Sys.Date()`"
+header-includes:
+  - \usepackage[font={small}]{caption}
+output: 
+    rmarkdown::html_document:
+        fig_caption: yes
+        toc: yes
+        pandoc_args: [
+      "--number-sections",
+      "--number-offset=0"
+    ] 
+vignette: >
+  %\VignetteIndexEntry{mopa within the climate4R ecosystem}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+urlcolor: blue
+---
 
 ```r
+knitr::opts_chunk$set(echo = TRUE,
+                 message = FALSE,
+                 warning = FALSE,
+                 fig.align = "center",
+                 tidy = TRUE,
+                 cache = FALSE,
+                 fig.width = 9,
+                 fig.height = 5,
+                 fig.path = "bias_correction_figs/")
+```
+
+# Calibration and Cross-validation
+
+This is a worked example of the application of several bias correction methods. In order to show the way in which each method operates, in the next examples the correction is applied considering the same period for the train and test data (1983-2002), however, usually RCM or GCM are used for test.
+
+The example will be done on the NCEP/NCAR Reanalysis 1 dataset and the VALUE station dataset.
+
+Instead of station data, the observations might also be gridded data. 
+
+
+```{r}
 # If we have not installed the "devtools" library we should do it:
 # install.packages("devtools")
 # library(devtools)
 # Installing the downscaleR R-package
-# devtools::install_github(c("SantanderMetGroup/downscaleR.java@stable","SantanderMetGroup/downscaleR@stable"))
+# devtools::install_github("SantanderMetGroup/downscaleR")
 library(downscaleR)
 ```
 
-### Data
+## Data
 
-With the purpose of running simple examples and illustrating the functionalities of downscaleR, several R-data objects are available in the package. This data is originally loaded with the `loadeR` package (an R package for climate data access and manipulation) that can be installed also from its [GitHub repository](https://github.com/SantanderMetGroup/loadeR) (for more information go to the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki)).
+### Observations
 
-#### Observations
-
-In this example we will bias correct winter precipitation and mean temperature for the Igueldo station, using as observations data from the VALUE_ECA&D dataset, considering the period 1991-2000 (type `help(VALUE_Igueldo_tp)` and `help(VALUE_Igueldo_tas)`).
+In this example we will bias correct winter precipitation and mean temperature for the Igueldo station, using as observations data from the VALUE_ECA&D dataset, considering the period 1983-2002 (type `help(VALUE_Iberia_pr)` and `help(VALUE_Iberia_tas)`).
 
 
-```r
+```{r}
 # precipitation
-data(VALUE_Igueldo_tp)
-y <- VALUE_Igueldo_tp
-
+data(VALUE_Iberia_pr)
+y <- VALUE_Iberia_pr
 # temperature
-data(VALUE_Igueldo_tas)
-y.t <- VALUE_Igueldo_tas
-
+data(VALUE_Iberia_tas)
+y.t <- VALUE_Iberia_tas
 ```
 
-#### Predictors
+### Predictors
 
 
-NCEP reanalysis model data will be used as predictors and test data (type `help(NCEP_Iberia_tp)` and `help(NCEP_Iberia_tas)`).
+NCEP reanalysis model data will be used as predictors and test data (type `help(NCEP_Iberia_pr)` and `help(NCEP_Iberia_tas)`). In order to transform NCEP precipitation units from Kg/m2/s to mm, we use function `gridArithmetics`. 
 
-```r
+```{r}
 # precipitation
-data(NCEP_Iberia_tp)
-x <- NCEP_Iberia_tp
+data(NCEP_Iberia_pr)
+x <- gridArithmetics(NCEP_Iberia_pr, 86400, operator = "*")
 
 # temperature
 data(NCEP_Iberia_tas)
@@ -52,159 +82,197 @@ x.t <- NCEP_Iberia_tas
 ```
 
 
-Next the NCEP grid (x) and the Igueldo station (y) are plotted with `plotMeanGrid`.
+Next the climatology of NCEP precipitation (x) and the VALUE stations (y) are plotted with `spatialPlot` (from package `visualizeR`). In order to visualize the VALUE stations in the same map, we might use the functionalities of package `sp` (here function `SpatialPoints`).
 
-```r
-plotMeanGrid(x)
-points(y$xyCoords[,1], y$xyCoords[,2],  cex = 2, pch = 17)
+```{r}
+library(visualizeR)
+library(sp)
+spatialPlot(climatology(x), backdrop.theme = "coastline", 
+            sp.layout = list(list(SpatialPoints(getCoordinates(y)), 
+                                  pch = 17, col = "black", cex = 1.5)))
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods1.png)
 
+## Application of different bias correction methods
 
-
+### Methods
 The available properties to define the methods are:
 
--method: "delta", "scaling", "eqm", "gqm" and "gpqm. See the examples below for further details in each method.
+-method: "delta", "scaling", "eqm", "pqm" and "gpqm. See the examples below for further details in each method.
 
--pr.threshold: The minimum value that is considered as a non-zero precipitation. Ignored for varcode values different from "pr".
+-cross.val: For performing optional cross-validation (leave-one-year-out or k-fold).
 
--multi.member: Should members be adjusted sepparately (TRUE, default), or jointly (FALSE)?. Ignored if the dataset has no members.
-
--window: Numeric value specifying the time window width used to calibrate. The window is centered on the target day. Default to NULL, which considers the whole period available.
+-window: Numeric value specifying the time window width used to calibrate. The window is centered on the target days. Default to NULL, which considers the whole period available.
 
 -scaling.type: Character indicating the type of the scaling method. Options are "additive" or "multiplicative". This argument is ignored if "scaling" is not selected as the bias correction method.
+
+-fitdist.args: Further arguments passed to function fitdistr (densfun, start, ...). Only used when applying the "pqm" method (parametric quantile mapping).
+
+-wet.threshold: The minimum value that is considered as a non-zero precipitation. Ignored for varcode values different from "pr".
+
+-n.quantiles: Quantiles to be considered when method = "eqm".
 
 -extrapolation: Character indicating the extrapolation method to be applied to correct test values that are out of the range of train values. Extrapolation is applied only to the "eqm" method. Options are "no" (Default: do not extrapolate) and "constant".
 
 -theta (only for method 'gpqm'): upper threshold (and lower for the left tail of the distributions, if needed) above which values are fitted to a Generalized Pareto Distribution (GPD). Values below this threshold are fitted to a gamma (normal) distribution. By default, 'theta' is the 95th percentile (5th percentile for the left tail). 
 
+-join.members: To indicate whether members should be corrected independently or joined.
 
-#### Delta
+Type `help(biasCorrection)` for a detailed description.
+
+
+
+### Delta
 
 This method consists on adding to the observations the mean change signal (delta method). It is applicable to any kind of variable but it is preferable to avoid it for bounded variables
 (e.g. precipitation, wind speed, etc.) because values out of the variable range could be obtained (e.g. negative wind speeds...).
 
-```r
+```{r}
 cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "delta")
 ```
 
 
-```r
+```{r}
 cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "delta")
 ```
 
 
-Once we have calibrated the simulation for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method.
+Once we have calibrated the simulation for the test period, we can validate the result against the observational reference. This can be easily done with function `quickDiagnostics` that returns two graphs. The first shows time-series of the original simulation (red), the calibrated simulation (blue) and the observation (black). The second graph is the quantile-quantile plot, that better illustrates the effect of the applied method. Here we select the location that corresponds to the Igueldo station (`location = c(-2.0392, 43.3075)`):
 
 
 
-```r
+```{r}
 # precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
+quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods2.png)
 
 
-```r
+```{r}
 # temperature
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods3.png)
+
+Package `visualizeR` also provides a function for plotting time series. In this case we will plot the time series for the Igueldo station.
+
+```{r, message=FALSE, warning=FALSE, results= 'hide'}
+# time series plotting for Igueldo station
+Igueldo.cal <- subsetGrid(cal, station.id = "000234")
+Ig.coords <- getCoordinates(Igueldo.cal)
+Igueldo.raw <- subsetGrid(x, lonLim = Ig.coords$x, latLim = Ig.coords$y) 
+temporalPlot(Igueldo.cal, Igueldo.raw, cols = c("blue", "red"))
+```
+
+As we can see in the graph, we are working with winter data. If we preffer to visualize these results as continuous series, we can set `x.axis = "index"`:
 
 
-#### Scaling
+```{r, message=FALSE, warning=FALSE, results= 'hide'}
+# time series plotting for Igueldo station
+temporalPlot(Igueldo.cal, Igueldo.raw, cols = c("blue", "red"), x.axis = "index")
+```
+
+Multiple grid objects can be passed to function `temporalPlot`.
+
+### Scaling
 
 This method is very similar to the delta method but, in this case, the correction consist on scaling the simulation with the difference (`scaling.type = "additive"`) or quotient (`scaling.type = "multiplicative"`) between the mean of the observations and the simulation in the train period. The *additive* version is preferably applicable to unbounded variables (e.g. temperature) and the *multiplicative* to variables with a lower bound (e.g. precipitation, because it also preserves the frequency). 
 
 See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/npg-19-623-2012.html) for a comparison with more sophisticated methods considering the scaling method as a benchmark. 
 
-```r
+```{r}
 #For precipitation
-cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "scaling", 
+cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "scaling", 
                        scaling.type = "multiplicative")
 #For temperature
-cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "scaling",
+cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t, method = "scaling",
                          scaling.type = "additive")
 
 ```
 
-```r
+```{r}
 # precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
+quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods4.png)
 
 
-```r
+```{r}
 # temperature
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods5.png)
 
 
-#### eQM
+### eQM
 
 The empirical quantile mapping is a very extended bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantile.
 
 
-```r
+```{r}
 
-cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "eqm")
-cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "eqm")
+cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, 
+                       method = "eqm")
+cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t, 
+                         method = "eqm")
 ```
 
-```r
+```{r}
 # precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
+quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods6.png)
 
-```r
+```{r}
 # temperature
-quickDiagnostics(y.t, x.t, cal.t, type = "daily", loc = y$xyCoords[1,])
-```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods7.png)
-
-
-
-
-#### gQM
-
-This parametric quantile mapping is based on the initial assumption that both observed and simulated intensity distributions are well approximated by the gamma distribution, therefore it uses the theorical instead of the empirical distribution. It is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9). It is only applicable to precipitation. 
-
-```r
-
-cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "gqm")
-
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
-```r
+
+
+
+### PQM
+
+Parametric quantile mapping is based on the initial assumption that both observed and simulated intensity distributions are well approximated by a given distribution, therefore it uses the theorical instead of the empirical distribution. For instance, the use of the "gamma" distribution is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9), and here an example of application:
+
+```{r}
+
+cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, 
+                      method = "pqm", fitdistr.args = list(densfun = "gamma"))
+```
+
+For temperature we use the "normal" distribution:
+
+```{r}
+cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t, precipitation = TRUE, 
+                      method = "pqm", fitdistr.args = list(densfun = "normal"))
+
+```
+
+```{r}
 # precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
+quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods8.png)
 
 
+```{r}
+# precipitation
+quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
+```
 
-#### gpQM
+### gpQM
 
 This method was proposed by  [Gutjahr and Heinemann 2013](http://link.springer.com/article/10.1007/s00704-013-0834-z). It is also a parametric quantile mapping based on a gamma and Generalized Pareto Distribution (GPD). By default, the threshold above which the GPD is fitted is the 95th percentile of the observed and the predicted wet-day distribution, respectively. The user can specify a different threshold by modifying the parameter theta, by giving the observational (predicted) threshold in the first (second) row and Nnodes columns. 
 
 
-```r
+```{r}
 
-cal <- biasCorrection (y = y, x = x, newdata = x, precipitation = TRUE, method = "gpqm", theta = .70)
+cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, 
+                       method = "gpqm", theta = .70)
 ```
 
-```r
+```{r}
 # precipitation
-quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
+quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/simpleApplicationOfTheMethods9.png)
 
 
 ***
@@ -214,10 +282,6 @@ quickDiagnostics(y, x, cal, type = "daily", loc = y$xyCoords[1,])
 
 
 
-```r
+```{r}
 print(sessionInfo())
 ```
-
-
-
-
