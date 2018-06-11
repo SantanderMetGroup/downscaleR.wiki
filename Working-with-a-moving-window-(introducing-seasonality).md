@@ -24,12 +24,13 @@ cal.win <- biasCorrection(y = y, x = x,
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
-![](http://meteo.unican/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-26-1.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-26-1.png)
 
 ```r
 # precipitation
 quickDiagnostics(y, x, cal.win, type = "daily", location = c(-2.0392, 43.3075))
 ```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-27-1.png)
 
 ```r
 # time series plotting for Igueldo station
@@ -38,7 +39,8 @@ Igueldo.cal.win <- subsetGrid(cal.win, station.id = "000234")
 Ig.coords <- getCoordinates(Igueldo.cal)
 temporalPlot(Igueldo.cal, Igueldo.cal.win, cols = c("blue", "green"), x.axis = "index")
 ```
-![]()
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-28-1.png)
+
 
 ***
 
