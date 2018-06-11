@@ -1,6 +1,4 @@
 
-# Calibration and Cross-validation
-
 This is a worked example of the application of several bias correction methods. In order to show the way in which each method operates, in the next examples the correction is applied considering the same period for the train and test data (1983-2002), however, usually RCM or GCM are used for test.
 
 The example will be done on the NCEP/NCAR Reanalysis 1 dataset and the VALUE station dataset.
