@@ -8,7 +8,7 @@ The example will be done on the NCEP/NCAR Reanalysis 1 dataset and the VALUE sta
 Instead of station data, the observations might also be gridded data. 
 
 
-```{r}
+```r
 # If we have not installed the "devtools" library we should do it:
 # install.packages("devtools")
 # library(devtools)
@@ -24,7 +24,7 @@ library(downscaleR)
 In this example we will bias correct winter precipitation and mean temperature for the Igueldo station, using as observations data from the VALUE_ECA&D dataset, considering the period 1983-2002 (type `help(VALUE_Iberia_pr)` and `help(VALUE_Iberia_tas)`).
 
 
-```{r}
+```r
 # precipitation
 data(VALUE_Iberia_pr)
 y <- VALUE_Iberia_pr
@@ -38,7 +38,7 @@ y.t <- VALUE_Iberia_tas
 
 NCEP reanalysis model data will be used as predictors and test data (type `help(NCEP_Iberia_pr)` and `help(NCEP_Iberia_tas)`). In order to transform NCEP precipitation units from Kg/m2/s to mm, we use function `gridArithmetics`. 
 
-```{r}
+```r
 # precipitation
 data(NCEP_Iberia_pr)
 x <- gridArithmetics(NCEP_Iberia_pr, 86400, operator = "*")
@@ -52,7 +52,7 @@ x.t <- NCEP_Iberia_tas
 
 Next the climatology of NCEP precipitation (x) and the VALUE stations (y) are plotted with `spatialPlot` (from package `visualizeR`). In order to visualize the VALUE stations in the same map, we might use the functionalities of package `sp` (here function `SpatialPoints`).
 
-```{r}
+```r
 library(visualizeR)
 library(sp)
 spatialPlot(climatology(x), backdrop.theme = "coastline", 
