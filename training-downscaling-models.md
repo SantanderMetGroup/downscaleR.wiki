@@ -47,12 +47,12 @@ data <- prepareData(x = x, y = y,
 The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`model`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. In the following example we train a model using the **method of analogs** (see below for additional methods):
 
 ```r
-model <- downscale.train(data, method = "analogs", n.analogs = 1) # The analog method
+analog <- downscale.train(data, method = "analogs", n.analogs = 1) # The analog method
 ```
-Note that the `method$pred` preserves the same data structure of the predictand and, therefore, it can be transformed and visualized using the same functions. For instance, we can easily visualize the observations and predictions for the Igueldo station for a particular year (for the sake of visualization simplicity) as follows:
+Note that the `analog$pred` preserves the same data structure of the predictand and, therefore, it can be transformed and visualized using the same functions. For instance, we can easily visualize the observations and predictions for the Igueldo station for a particular year (for the sake of visualization simplicity) as follows:
 ```r
 igueldo.2000 <- subsetGrid(y,station.id = "000234",years = 2000)
-pred.2000 <- subsetGrid(model$pred,station.id = "000234",years = 2000)
+pred.2000 <- subsetGrid(analog$pred,station.id = "000234",years = 2000)
 temporalPlot(igueldo.2000, pred.2000)
 ```
 ![Example of downscaling with downscaleR](http://meteo.unican.es/work/downscaler/wiki/figs/downscaling1.png)
