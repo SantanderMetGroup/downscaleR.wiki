@@ -14,14 +14,14 @@ data("VALUE_Iberia_pr","VALUE_Iberia_tas")
 y <- VALUE_Iberia_tas 
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
 x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
-xx <- localScaling(x, scale = TRUE, spatial.frame = "field") # standardizing the predictors
+x <- scaleGrid(x, type = "standardize", spatial.frame = "field") # standardizing the predictors
 ```
 In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`). The climatology of the predictand and predictors can be easily visualized with the `spatialPlot` function (from the `visualizeR` package).
 
 ```r
 library(visualizeR)
 spatialPlot(climatology(y), backdrop.theme = "countries", colorkey=T)
-spatialPlot(climatology(xx), backdrop.theme = "countries")
+spatialPlot(climatology(x), backdrop.theme = "countries")
 ```
 We could also use the functionalities of `transformeR` to select, e.g. a single station (Igueldo) for a particular period (e.g. year 2000) and plot the results.  
 
@@ -32,17 +32,17 @@ temporalPlot(igueldo.2000)
 
 ## 2. Model Training 
 
-`downscaleR` allows to prepare the specific predictors to be used to train the statistical downscaling model using the function `prepare_predictors`, which allows to define local (from the nearest gridboxes for each station) and/o spatial (PCs from single or combined variables) predictors. Different options are illustrated below:
+`downscaleR` allows to prepare the specific predictors to be used to train the statistical downscaling model using the function `prepareData`, which allows to define local (from the nearest gridboxes for each station) and/o spatial (PCs from single or combined variables) predictors. Different options are illustrated below:
 
 ```r
-data <- prepare_predictors(x = x, y = y)
-data <- prepare_predictors(x = x, y = y, 
-               local.predictors = list(n.neighs = 4, neigh.vars = getVarNames(x)))  # neigh.vars -> vars
-data <- prepare_predictors(x = x, y = y,
-               PCA = list(v.exp = 0.95)), # spatial.predictors
-data <- prepare_predictors(x = x, y = y, 
-               PCA = list(v.exp = 0.95),
-               local.predictors = list(n.neighs = 4, vars = getVarNames(x)))
+data <- prepareData(x = x, y = y)
+data <- prepareData(x = x, y = y, 
+               local.predictors = list(n = 4, vars = getVarNames(x))) 
+data <- prepareData(x = x, y = y,
+               spatial.predictors = list(v.exp = 0.95)), # spatial.predictors
+data <- prepareData(x = x, y = y, 
+               spatial.predictors = list(v.exp = 0.95),
+               local.predictors = list(n = 4, vars = getVarNames(x)))
 ```
 The function `downscale.train` trains a specific downscaling method using the prepared data. It returns both the predicted values (`pred`) and the model (`model`), which can be used to obtained downscaled values for new data using the `downscale.predict` function. In the following example we train a model using the **method of analogs** (see below for additional methods):
 
@@ -69,9 +69,9 @@ model <- downscale.train(data, method = "NN", hidden = c(10,5), output = "linear
 ```
 
 ## 3. Model prediction
-Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area as the predictor's definition used to train the downscaling method. The function `prepare_newdata` allows to preprocess the new dataset indicating the new data and an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data (`x`) as follows:
+Once the model is trained it can be used to predict the outcomes of the predictands for new (predictor) data. To this aim, the new data should include the same variables and geographical area as the predictor's definition used to train the downscaling method. The function `prepareNewData` allows to preprocess the new dataset indicating the new data and an existing predictor dataset (e.g. `data` in the current example). We could, for instance, apply the downscaling method to the training data (`x`) as follows:
 ```r
-newdata <- prepare_newdata(x,data)
+newdata <- prepareNewData(x,data)
 pred  <- downscale.predict(newdata, analog)
 ```
 The result of `pred` would be identical to the predicted values already computed when training the model (`analog$pred`).
@@ -79,11 +79,11 @@ The result of `pred` would be identical to the predicted values already computed
 As a more realistic application, we could split the data in two subsets (train and test) and perform a simple cross-validation as follows:
 ```r
 xT <- subsetGrid(x, years = 1983:1999)  # training predictors
-yT <- subsetGrid(y,years = 1983:1999)   # training predictands
-data <- prepare_predictors(xT,yT)       # preparing the data 
+yT <- subsetGrid(y, years = 1983:1999)   # training predictands
+data <- prepareData(xT,yT)       # preparing the data 
 analog <- downscale.train(data, method = "analogs", n.analogs = 1)
 xt <- subsetGrid(x, years = 2000)       # test predictors
-newdata <- prepare_newdata(xt,data)     # preparing the new predictors
+newdata <- prepareNewData(xt,data)     # preparing the new predictors
 pred  <- downscale.predict(newdata, analog)  # predicting 
 # visualizing the results
 yt <- subsetGrid(y,years = 2000)        
