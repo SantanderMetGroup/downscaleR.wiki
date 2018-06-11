@@ -95,12 +95,12 @@ Type `help(biasCorrection)` for a detailed description.
 This method consists on adding to the observations the mean change signal (delta method). It is applicable to any kind of variable but it is preferable to avoid it for bounded variables
 (e.g. precipitation, wind speed, etc.) because values out of the variable range could be obtained (e.g. negative wind speeds...).
 
-```{r}
+```r
 cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "delta")
 ```
 
 
-```{r}
+```r
 cal.t <- biasCorrection (y = y.t, x = x.t, newdata = x.t, method = "delta")
 ```
 
@@ -109,21 +109,21 @@ Once we have calibrated the simulation for the test period, we can validate the 
 
 
 
-```{r}
+```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
 
 
-```{r}
+```r
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
 Package `visualizeR` also provides a function for plotting time series. In this case we will plot the time series for the Igueldo station.
 
-```{r, message=FALSE, warning=FALSE, results= 'hide'}
+```r
 # time series plotting for Igueldo station
 Igueldo.cal <- subsetGrid(cal, station.id = "000234")
 Ig.coords <- getCoordinates(Igueldo.cal)
@@ -134,7 +134,7 @@ temporalPlot(Igueldo.cal, Igueldo.raw, cols = c("blue", "red"))
 As we can see in the graph, we are working with winter data. If we preffer to visualize these results as continuous series, we can set `x.axis = "index"`:
 
 
-```{r, message=FALSE, warning=FALSE, results= 'hide'}
+```r
 # time series plotting for Igueldo station
 temporalPlot(Igueldo.cal, Igueldo.raw, cols = c("blue", "red"), x.axis = "index")
 ```
@@ -147,7 +147,7 @@ This method is very similar to the delta method but, in this case, the correctio
 
 See [Wetterhall et al.2012](http://www.nonlin-processes-geophys.net/19/623/2012/npg-19-623-2012.html) for a comparison with more sophisticated methods considering the scaling method as a benchmark. 
 
-```{r}
+```r
 #For precipitation
 cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, method = "scaling", 
                        scaling.type = "multiplicative")
@@ -157,13 +157,13 @@ cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t, method = "scaling",
 
 ```
 
-```{r}
+```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
 
-```{r}
+```r
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
@@ -175,7 +175,7 @@ quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075)
 The empirical quantile mapping is a very extended bias correction method which consists on calibrating the simulated Cumulative Distribution Function (CDF) by adding to the observed quantiles both the mean delta change and the individual delta changes in the corresponding quantile.
 
 
-```{r}
+```r
 
 cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, 
                        method = "eqm")
@@ -183,12 +183,12 @@ cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t,
                          method = "eqm")
 ```
 
-```{r}
+```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
-```{r}
+```r
 # temperature
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
@@ -200,7 +200,7 @@ quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075)
 
 Parametric quantile mapping is based on the initial assumption that both observed and simulated intensity distributions are well approximated by a given distribution, therefore it uses the theorical instead of the empirical distribution. For instance, the use of the "gamma" distribution is described in  [Piani et al. 2010](http://link.springer.com/article/10.1007%2Fs00704-009-0134-9), and here an example of application:
 
-```{r}
+```r
 
 cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, 
                       method = "pqm", fitdistr.args = list(densfun = "gamma"))
@@ -208,19 +208,19 @@ cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE,
 
 For temperature we use the "normal" distribution:
 
-```{r}
+```r
 cal.t <- biasCorrection(y = y.t, x = x.t, newdata = x.t, precipitation = TRUE, 
                       method = "pqm", fitdistr.args = list(densfun = "normal"))
 
 ```
 
-```{r}
+```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
 
-```{r}
+```r
 # precipitation
 quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075))
 ```
@@ -230,13 +230,13 @@ quickDiagnostics(y.t, x.t, cal.t, type = "daily", location = c(-2.0392, 43.3075)
 This method was proposed by  [Gutjahr and Heinemann 2013](http://link.springer.com/article/10.1007/s00704-013-0834-z). It is also a parametric quantile mapping based on a gamma and Generalized Pareto Distribution (GPD). By default, the threshold above which the GPD is fitted is the 95th percentile of the observed and the predicted wet-day distribution, respectively. The user can specify a different threshold by modifying the parameter theta, by giving the observational (predicted) threshold in the first (second) row and Nnodes columns. 
 
 
-```{r}
+```r
 
 cal <- biasCorrection(y = y, x = x, newdata = x, precipitation = TRUE, 
                        method = "gpqm", theta = .70)
 ```
 
-```{r}
+```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
@@ -250,6 +250,6 @@ quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 
 
 
-```{r}
+```r
 print(sessionInfo())
 ```
