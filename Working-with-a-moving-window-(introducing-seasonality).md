@@ -22,18 +22,19 @@ cal.win <- biasCorrection(y = y, x = x,
 ```
 
 ```r
-# precipitation
+# NO window
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-26-1.png)
 
 ```r
-# precipitation
+# Window
 quickDiagnostics(y, x, cal.win, type = "daily", location = c(-2.0392, 43.3075))
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-27-1.png)
 
+Compare the resulting time-seties; NO-window (blue) vs Window (green):
 ```r
 # time series plotting for Igueldo station
 Igueldo.cal <- subsetGrid(cal, station.id = "000234")
