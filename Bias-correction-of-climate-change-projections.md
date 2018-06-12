@@ -16,16 +16,18 @@ cal <- biasCorrection(y = y, x = x,
                           window = c(30, 15),
                           wet.threshold = 0.1)
 ```
-
-Plot the resulting time series for Igueldo station with function `temporalPlot`:¡
+Plot the resulting time series for Igueldo station with function `temporalPlot`:
 
 ```r
 # time series plotting for Igueldo station
-VALUE.obs <- subsetGrid(y, station.id = "000234")
-CDX.cal <- subsetGrid(cal, station.id = "000234")
-CDX.hist <- interpGrid(x, getGrid(VALUE.obs))
-CDX.raw <- interpGrid(newdata, getGrid(VALUE.obs))
+VALUE.obs <- subsetGrid(y, station.id = "000234") # observation
+CDX.cal <- subsetGrid(cal, station.id = "000234") # CORDEX RCP8.5 corrected
+CDX.hist <- interpGrid(x, getGrid(VALUE.obs)) # CORDEX historical
+CDX.raw <- interpGrid(newdata, getGrid(VALUE.obs)) # CORDEX RCP8.5
 temporalPlot(VALUE.obs, CDX.hist, CDX.cal, CDX.raw, 
              cols = c("black", "red", "green", "red"))
 ```
+
+Red series are the non-corrected CORDEX data (historical and rcp8.5), black line is the observation and the green one is the corrected CORDEX rcp8.5 data.
+
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-30-01.png)
