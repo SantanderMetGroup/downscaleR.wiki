@@ -68,7 +68,7 @@ spatialPlot(climatology(cal))
 
 ## Bias correction applied to a non-observed period
 
-This is a tercile plot (type `?tercilePlot`) that performs the mean of all stations and shows the skill of the seasonal forecasting models:
+This is a tercile plot (type `?tercilePlot`) that performs the mean of all stations and shows the skill (ROCSS) of the seasonal forecasting models:
 
 ```r
 tercilePlot(CFS_Iberia_tas, obs = EOBS_Iberia_tas, year.target = 2002, color.pal = "ypb")
@@ -92,14 +92,14 @@ cal2 <- biasCorrection(y = y,
 
 In order to show the spread of the spatial mean of the ensemble and the effect of the correction we can use function `temporalPlot`. 
 
-Next we plot the data used for calibration and also the out-of-sample series (corrected and non-corrected):
+Next we plot the data used for calibration and also the out-of-sample series (corrected with the "scaling" method and non-corrected):
 
 ```r
 temporalPlot(y, x, newdata, cal1, cols = c("black", "red", "red", "blue"))
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-40-01.png)
 
-To see the effect of the correction in detail, next we only plot year 2002 for the first method of bias correction:
+To see the effect of the correction in detail, next we only plot year 2002:
 
 ```r
 temporalPlot(newdata, cal1, cols = c("red", "blue"))
