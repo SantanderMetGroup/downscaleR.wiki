@@ -65,14 +65,15 @@ spatialPlot(climatology(cal))
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-36-1.png)
 
+
+## Bias correction applied to a non-observed period
+
 This is a tercile plot (type `?tercilePlot`) that performs the mean of all stations and shows the skill of the seasonal forecasting models:
 
 ```r
 tercilePlot(CFS_Iberia_tas, obs = EOBS_Iberia_tas, year.target = 2002, color.pal = "ypb")
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-37-1.png)
-
-## Bias correction applied to a non-observed period
 
 Next the "eqm" and "scaling" methods of bias correction are applied, to bias correct out-of-sample data (`newdata`, year 2002).
 
