@@ -1,3 +1,5 @@
+In the next example CORDEX climate change projections (period 2081-2100 and rcp8.5) are corrected using as observational reference VALUE station data (type `?VALUE_Iberia_pr`, `?CORDEX_Iberia_pr` and `CORDEX_Iberia_pr.rcp85`. 
+
 ```r
 # precipitation
 data(VALUE_Iberia_pr)
@@ -15,6 +17,7 @@ cal <- biasCorrection(y = y, x = x,
                           wet.threshold = 0.1)
 ```
 
+Plot the resulting time series for Igueldo station with function `temporalPlot`:¡
 
 ```r
 # time series plotting for Igueldo station
