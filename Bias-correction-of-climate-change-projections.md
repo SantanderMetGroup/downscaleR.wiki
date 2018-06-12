@@ -28,6 +28,6 @@ temporalPlot(VALUE.obs, CDX.hist, CDX.cal, CDX.raw,
              cols = c("black", "red", "green", "red"))
 ```
 
-Red series are the non-corrected CORDEX data (historical and rcp8.5), black line is the observation and the green one is the corrected CORDEX rcp8.5 data.
+Red series are the non-corrected CORDEX data (historical and rcp8.5), the black line is the observation and the green one is the corrected CORDEX rcp8.5 data.
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-30-01.png)
