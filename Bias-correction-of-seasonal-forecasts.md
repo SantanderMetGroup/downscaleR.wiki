@@ -65,10 +65,16 @@ spatialPlot(climatology(cal))
 
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-36-1.png)
 
+This is a tercile plot (type `?tercilePlot`) that performs the mean of all stations and shows the skill of the seasonal forecasting models:
+
+```r
+tercilePlot(CFS_Iberia_tas, obs = EOBS_Iberia_tas, year.target = 2002, color.pal = "ypb")
+```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-37-1.png)
+
 ## Bias correction applied to a non-observed period
 
-Next the "eqm" and "scaling" methods of bias correction are applied, using different periods for calibration and simulation.
-
+Next the "eqm" and "scaling" methods of bias correction are applied, to bias correct out-of-sample data (`newdata`, year 2002).
 
 ```r
 # In the case of the temperature these are two of the bias correction methods available:
@@ -81,22 +87,25 @@ cal2 <- biasCorrection(y = y,
                       x = x,
                       newdata = newdata,
                       method = "eqm")
-# This is a plot that performs the mean of all stations
-tercilePlot(CFS_Iberia_tas, obs = EOBS_Iberia_tas, year.target = 2002, color.pal = "ypb")# Raw skill
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-37-1.png)
 
-In order to show the spread of the spatial mean of the ensemble of bias correction methodologies we could use function `temporalPlot`.
+In order to show the spread of the spatial mean of the ensemble and the effect of the correction we can use function `temporalPlot`. 
+
+Next we plot the data used for calibration and also the out-of-sample series (corrected and non-corrected):
 
 ```r
 temporalPlot(y, x, newdata, cal1, cols = c("black", "red", "red", "blue"))
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-38-1.png)
 
+To see the effect of the correction in detail, next we only plot year 2002 for the first method of bias correction:
+
 ```r
 temporalPlot(newdata, cal1, cols = c("red", "blue"))
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-39-1.png)
+
+Finally, next we generate a similar plot to compare both bias correction methods. Here we can see that the "eqm" method results in less multi-member variability:
 
 ```r
 temporalPlot(cal1, cal2, cols = c("blue", "green"))
