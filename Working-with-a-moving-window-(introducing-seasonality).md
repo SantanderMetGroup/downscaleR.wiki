@@ -1,4 +1,4 @@
-By default, the whole train period as defined by the user is considered to calibrate the methods. It is also interesting to correct each day of the year (doy) independently by using a moving window centered on each doy to calibrate the correction. Therefore, instead of having one correction function for the whole period , there would be one correction for each doy. The user can specify the length (in days) of the moving window by means of the property CorrectionWindow.
+By default, the whole train period as defined by the user is considered to calibrate the methods. It is also interesting to correct each day (or group of days) of the year (doy) independently by using a moving window centered on each doy to calibrate the correction. Therefore, instead of having one correction function for the whole period, there would be one correction for each doy. The user can specify the length (in days) of the calibration moving window and the target days (doy) by means of the argument `window`.
 
 ```r
 # precipitation
@@ -7,11 +7,13 @@ y <- VALUE_Iberia_pr
 data(NCEP_Iberia_pr)
 x <- gridArithmetics(NCEP_Iberia_pr, 86400, operator = "*")
 
+# NO window
 cal <- biasCorrection(y = y, x = x,
                             precipitation = TRUE,
                             method = "eqm",
                             wet.threshold = 0.1)
 
+# Window: calibration window of 30 days to correct each 15 day time step
 cal.win <- biasCorrection(y = y, x = x,
                             precipitation = TRUE,
                             method = "eqm",
