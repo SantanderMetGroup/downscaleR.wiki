@@ -34,7 +34,7 @@ quickDiagnostics(y, x, cal.win, type = "daily", location = c(-2.0392, 43.3075))
 ```
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-27-1.png)
 
-Compare the resulting time-seties; NO-window (blue) vs Window (green):
+Compare the resulting time-series; NO-window (blue) vs Window (green):
 ```r
 # time series plotting for Igueldo station
 Igueldo.cal <- subsetGrid(cal, station.id = "000234")
