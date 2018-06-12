@@ -254,6 +254,7 @@ quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 
 ## Cross validation
 
+k-fold:
 ```r
 # precipitation
 cal <- biasCorrection(y = y, x = x,
@@ -264,11 +265,27 @@ cal <- biasCorrection(y = y, x = x,
                             cross.val = "kfold",
                             folds = list(1983:1989, 1990:1996, 1997:2002))
 ```
+
 ```r
 # precipitation
 quickDiagnostics(y, x, cal, type = "daily", location = c(-2.0392, 43.3075))
 ```
+
+
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-24-1.png)
+
+
+leave-one-year-out:
+
+```r
+# precipitation
+cal <- biasCorrection(y = y, x = x,
+                            precipitation = TRUE,
+                            method = "eqm",
+                            window = c(30, 15),
+                            wet.threshold = 0.1,
+                            cross.val = "loo")
+```
 
 
 ***
