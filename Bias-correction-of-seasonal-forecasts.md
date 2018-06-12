@@ -97,21 +97,21 @@ Next we plot the data used for calibration and also the out-of-sample series (co
 ```r
 temporalPlot(y, x, newdata, cal1, cols = c("black", "red", "red", "blue"))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-38-01.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-40-01.png)
 
 To see the effect of the correction in detail, next we only plot year 2002 for the first method of bias correction:
 
 ```r
 temporalPlot(newdata, cal1, cols = c("red", "blue"))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-39-01.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-41-01.png)
 
 Finally, next we generate a similar plot to compare both bias correction methods. Here we can see that the "eqm" method results in less multi-member variability:
 
 ```r
 temporalPlot(cal1, cal2, cols = c("blue", "green"))
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-40-01.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-42-01.png)
 
 ***
 
