@@ -57,7 +57,7 @@ quickDiagnostics(y, x, cal, location = loc)
 ![](http://meteo.unican.es/work/downscaler/wiki/figs/bias_correction_figs/unnamed-chunk-35-1.png)
 
 
-We can also plot the different grids.
+We can also plot the different CFS members.
 
 ```r
 spatialPlot(climatology(cal))
