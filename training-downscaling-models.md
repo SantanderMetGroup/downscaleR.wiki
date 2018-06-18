@@ -1,5 +1,5 @@
 ## 1. Introduction: Predictors and predictand
-As we mentioned in the [data transformation section](https://github.com/SantanderMetGroup/downscaleR/wiki/Data-manipulation), [transformeR](https://github.com/SantanderMetGroup/transformeR/wiki) is an auxiliar package implementing a number of transformation and post-processing functionalities. Moreover, it provides a number of simple datasets (observations, reanalysis, climate change projections and seasonal forecasts, all restricted to a domain covering the Iberian peninsula) which will be used in this wiki to illustrate the functionalities of `downscaleR`.
+As we mentioned in the [data transformation section](https://github.com/SantanderMetGroup/downscaleR/wiki/Data-manipulation), [transformeR](https://github.com/SantanderMetGroup/transformeR/wiki) is an auxiliar package implementing a number of transformation and post-processing functionalities. Moreover, it provides a number of illustrative datasets (observations, reanalysis, climate change projections and seasonal forecasts, all restricted to a domain covering the Iberian peninsula for DJF) which will be used in this wiki to illustrate the functionalities of `downscaleR`.
 ```r
 library(transformeR)
 data(package = "transformeR")
