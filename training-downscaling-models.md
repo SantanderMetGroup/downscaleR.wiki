@@ -13,18 +13,20 @@ library(downscaleR)
 data("VALUE_Iberia_pr","VALUE_Iberia_tas")
 y <- VALUE_Iberia_tas 
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
-x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
-x <- scaleGrid(x, type = "standardize", spatial.frame = "field") # standardizing the predictors
-```
-In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`). The climatology of the predictand and predictors can be easily visualized with the `spatialPlot` function (from the `visualizeR` package).
+```In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`). 
 
+We can use the functionalities of `transformeR` to build multigrids (combining different predictors) and apply several data transformations (e.g. spatial or temporal subsetting and scaling) in order to prepare the predictor dataset for downscaling:
+```r
+x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
+x <- scaleGrid(x, type = "standardize", spatial.frame = "field") # standardizing the predictor fields
+```
+The climatology of the predictand and predictors can be easily visualized with the `spatialPlot` function (from the `visualizeR` package).
 ```r
 library(visualizeR)
 spatialPlot(climatology(y), backdrop.theme = "countries", colorkey=T)
 spatialPlot(climatology(x), backdrop.theme = "countries")
 ```
 We could also use the functionalities of `transformeR` to select, e.g. a single station (Igueldo) for a particular period (e.g. year 2000) and plot the results.  
-
 ```r
 igueldo.2000 <- subsetGrid(y,station.id = "000234",years = 2000)
 temporalPlot(igueldo.2000)
