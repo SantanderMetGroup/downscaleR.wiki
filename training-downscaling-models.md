@@ -13,7 +13,8 @@ library(downscaleR)
 data("VALUE_Iberia_pr","VALUE_Iberia_tas")
 y <- VALUE_Iberia_tas 
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
-```In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`). 
+```
+In the case of station data, there is an additional element with station metadata (`Metadata`, including the station names and IDs: `y$Metadata`). 
 
 We can use the functionalities of `transformeR` to build multigrids (combining different predictors) and apply several data transformations (e.g. spatial or temporal subsetting and scaling) in order to prepare the predictor dataset for downscaling:
 ```r
