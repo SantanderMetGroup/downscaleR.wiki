@@ -66,3 +66,10 @@ If the new method requires importing a function from another package, please add
 ```
 
 For more examples go to [http://kbroman.org/pkg_primer/pages/docs.html](http://kbroman.org/pkg_primer/pages/docs.html)
+
+***
+
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
+
+
+
