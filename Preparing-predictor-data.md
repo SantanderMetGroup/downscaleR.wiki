@@ -26,14 +26,15 @@ Daily data from the NCEP reanalysis (Kalnay _et al._ 1996) are used as example. 
 library(transformeR)
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
 ```
-Here we use function `spatialPlot` from `visualizeR` (also part of the [climate4R bundle](https://github.com/SantanderMetGroup/)) to visualize _grids_ and/or _multigrids_.
+Here we use function `spatialPlot` from `visualizeR` (also part of the [climate4R bundle](https://github.com/SantanderMetGroup/)) to visualize _grids_ and/or _multiGrids_.
+
 ```r
 require(visualizeR)
-plotClimatology(climatology(NCEP_Iberia_psl), backdrop.theme = "coastline",
+spatialPlot(climatology(NCEP_Iberia_psl), backdrop.theme = "coastline",
                 main = "Mean DJF SLP (1983-2002)")
-plotClimatology(climatology(NCEP_Iberia_hus850), backdrop.theme = "coastline",
+spatialPlot(climatology(NCEP_Iberia_hus850), backdrop.theme = "coastline",
                 main = "Mean DJF hus850 (1983-2002)")
-plotClimatology(climatology(NCEP_Iberia_ta850), backdrop.theme = "coastline",
+spatialPlot(climatology(NCEP_Iberia_ta850), backdrop.theme = "coastline",
                 main = "Mean DJF ta850 (1983-2002)")
 ```
 
@@ -55,7 +56,7 @@ y <- VALUE_Iberia_tas
 ```
 
 ```r
-plotClimatology(climatology(y), backdrop.theme = "countries", cex = 1.5,
+spatialPlot(climatology(y), backdrop.theme = "countries", cex = 1.5,
                 main = "Mean Winter daily precip (mm/day, 1983-2002")
 ```
 
@@ -73,12 +74,19 @@ library(downscaleR)
 In this section we briefly describe the main charateristics of the output object of `prepareData`. It is in essence a named list with different components, whose content varies depending on the predictor setup:
 
  * `y`: This is the predictand object. If required, it is a subset of the original one in order to ensure the temporal consistency with the predictors (this is achieved internally through the helper function `getTemporalIntersection` in `transformeR`).
- * `x.global`: Is the global predictor data matrix. In this example, it is a matrix in which rows correspond to times (days in this case) and the columns to locations, arranged via the internal helper `transformeR::array3Dto2Dmat`. If there is more than one variable as predictor, as in the example, the matrices for each variable are just binded by columns. In other cases, fopr instance when using PCs, this matrix corresponds to the selected combined PC (rows are times, and columns are PCs, in decreasing order of explained variance according to the user specifications).
- * `x.local`: in case local predictors are used, the local information is included here. This is a list of matrices, of the same longitude as the number of locations in the predictand, each one containing the local information that will be appended to the `global` matrix. Note that for extensibility to the definition of local `newdata` information for model prediction, it is structured as a nested list of the form `sites --> members`, although in the case of predictors, there is only one single member and this dimension in this case is not needed (it is necessary however in order to make predictions with multimember models, e.g. seasonal forecasts).
- * `pca`: This element stores the whole PCA (this is the output of the `transformeR::prinComp` function). It contains metadata required in subsequent steps. 
- * In addition, several attributes are appended to the output to aid in the traceability of the predictor structure. 
+ * `global.vars`: optional character vector with the short names of the variables of the input x multigrid to be retained as global predictors (use the getVarNames helper if not sure about variable names). This argument just produces a call to subsetGrid, but it is included here for better flexibility in downscaling experiments (predictor screening...). For instance, it allows to use some specific variables contained in x as local predictors and the remaining ones, specified in `subset.vars`, as either raw global predictors or to construct the combined PC.
+ * `combined.only`: Optional, and only used if spatial.predictors parameters are passed. Should the combined PC be used as the only global predictor? Default to TRUE. Otherwise, the combined PC constructed with which.combine argument in prinComp is append to the PCs of the remaining variables within the grid.
+ * `spatial.predictors`: Optional named list of arguments in the form argument = value, with the arguments to be passed to prinComp to perform Principal Component Analysis of the predictors grid (x).  
+ * `local.predictors`:named list of arguments in the form argument = value, with the following arguments:
+  + `vars`: names of the variables in x to be used as local predictors.
+  + `fun`: Optional. Aggregation function for the selected local neighbours. The aggregation function is specified as a list, indicating the name of the aggregation function in first place (as character), and other optional arguments to be passed to the aggregation function. For instance, to compute the average skipping missing values: fun = list(FUN= "mean", na.rm = TRUE).
+  + `n`: Number of nearest neighbours to use. If a single value is introduced, and there is more than one variable in vars, the same value is used for all variables. Otherwise, this should be a vector of the same length as vars to indicate a different number of nearest neighbours for different variables.
+
+ * `extended.predictors`: This is a parameter related to the extreme learning machine and reservoir computing framework where input data is randomly projected into a new space of size n. It is a named list of arguments in the form argument = value, with the following arguments:
+  + `n`: A numeric value. Indicates the size of the random nonlinear dimension where the input data is projected.
+  + `module`: A numeric value (Optional). Indicates the size of the mask's module. Belongs to a specific type of ELM called RF-ELM.
  
-These elements will be next shown for case studies, building upon the example datasets descriibed in the previous section.
+These elements will be next shown for case studies, building upon the example datasets described in the previous section.
 
 
 ## Case studies
