@@ -9,11 +9,11 @@ Broadly speaking, there are two main configurations:
   2. Using principal components obtained from these fields. This can be either a principal component calculated upon a particular variable, and/or a _combined_ PC considering a combination of different predictor variables. 
   3. Furthermore, in addition to Principal Components or raw atmospheric fields that provide a synoptic descriptor, local information of a particular variable or set of variables can be also included as a predictor in the calibration phase (e.g. the surface temperature in the nearest grid cells around a given station). 
 
-The large number of options required for a fine-tuning of a downscaling method requires a flexible, yet easily configurable interface, enabling users to launch complex experiments for testing different predictor setups. `prepareData` has been designed to this aim. A few reproducible examples are presented in this vignette.
+The large number of options required for a fine-tuning of a downscaling method requires a **flexible, yet easily configurable interface**, enabling users to launch complex experiments for **testing different predictor setups**. `prepareData` has been designed to this aim. A few reproducible examples are presented in this vignette.
   
 ### A note on the terminology used
 
-In the `climate4R` bundle (see e.g. Cofiño _et al._ 2017), atmospheric variables are stored in the so called data _grids_. In order to efficiently handle multiple variables used as predictors in downscaling experiments, "stacks" of grids are used. These are known as _multiGrids_, and can be obtained using the constructor _makeMultiGrid_ from a set of -dimensionally consistent- grids.
+In the `climate4R` bundle (see e.g. Cofiño _et al._ 2017), atmospheric variables are stored in the so called data _grids_. In order to efficiently handle multiple variables used as predictors in downscaling experiments, "stacks" of grids are used. These are known as _multiGrids_, and can be obtained using the constructor `makeMultiGrid` from a set of -dimensionally consistent- grids.
 
 
 ## Example data
@@ -26,8 +26,9 @@ Daily data from the NCEP reanalysis (Kalnay _et al._ 1996) are used as example. 
 library(transformeR)
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
 ```
-
+Here we use function `spatialPlot` from `visualizeR` (also part of the [climate4R bundle](https://github.com/SantanderMetGroup/)) to visualize _grids_ and/or _multigrids_.
 ```r
+require(visualizeR)
 plotClimatology(climatology(NCEP_Iberia_psl), backdrop.theme = "coastline",
                 main = "Mean DJF SLP (1983-2002)")
 plotClimatology(climatology(NCEP_Iberia_hus850), backdrop.theme = "coastline",
