@@ -154,9 +154,9 @@ str(attributes(out))
 
 ### Using PCs as predictors
 
-In this example, instead of using the raw fields as predictors, we will use principal components. The tuning of the principal component analysis can be undertaken by passing the different possible arguments admitted by `transformeR::prinComp`, which are detailed in the help of the function to the argument `PCA` of `prepareData`, in the form of a named list. 
+In this example, instead of using the raw fields as predictors, we will use principal components. The tuning of the principal component analysis can be undertaken by passing the different possible arguments admitted by `transformeR::prinComp` in the form of a named list, which are detailed in the help of the function `prepareData`. 
 
-Note that here we will use the first 5 PCs of the 3 input variables contained in the multigrid, which are: 
+Note that here we will use the first 5 PCs of the 3 input variables contained in the _multiGrid_, which are: 
 
 ```r
 getVarNames(x)
@@ -174,7 +174,7 @@ out <- prepareData(x = x,
 )
 ```
 
-In this case, the output element `pca` contains the full output of `prinComp`, that will be needed in subsequent steps of the downscaling. There is also a global attribute `PCA.pars` containing metadata of the PCA options chosen. Note that now, the `x.global` element of the output contains the PC matrix of all the variables in the input grid, and thus it has $10+5+5=20$ columns corresponding to the number of PCs for each variable indicated in `n`.
+In this case, the output element `pca` contains the full output of `prinComp`, that will be needed in subsequent steps of the downscaling. Note that now, the `x.global` element of the output contains the PC matrix of all the variables in the input grid, and thus it has $10+5+5=20$ columns corresponding to the number of PCs for each variable indicated in `n`.
 
 ```r
 str(out)
