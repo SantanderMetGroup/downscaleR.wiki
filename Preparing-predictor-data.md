@@ -26,24 +26,18 @@ Daily data from the NCEP reanalysis (Kalnay _et al._ 1996) are used as example. 
 library(transformeR)
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
 ```
-Here we use function `spatialPlot` from `visualizeR` (also part of the [climate4R bundle](https://github.com/SantanderMetGroup/)) to visualize _grids_ and/or _multiGrids_.
-
-```r
-require(visualizeR)
-spatialPlot(climatology(NCEP_Iberia_psl), backdrop.theme = "coastline",
-                main = "Mean DJF SLP (1983-2002)")
-spatialPlot(climatology(NCEP_Iberia_hus850), backdrop.theme = "coastline",
-                main = "Mean DJF hus850 (1983-2002)")
-spatialPlot(climatology(NCEP_Iberia_ta850), backdrop.theme = "coastline",
-                main = "Mean DJF ta850 (1983-2002)")
-```
 
 The grids are already spatially and temporally consistent, so they can be stacked in a multiGrid structure:
 
 ```r
 x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
 ```
+Here we use function `spatialPlot` from `visualizeR` (also part of the [climate4R bundle](https://github.com/SantanderMetGroup/)) to visualize _grids_ and/or as in this case _multiGrids_:
 
+```r
+require(visualizeR)
+spatialPlot(climatology(x), backdrop.theme = "coastline")
+```
 
 ### Predictands
 
