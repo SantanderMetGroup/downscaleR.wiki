@@ -14,7 +14,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
     4. [How to contribute with new bias correction methods](https://github.com/SantanderMetGroup/downscaleR/wiki/how-to-contribute-with-new-bias-correction-methods)
 3. [Downscaling: Perfect Prognosis Approach](https://github.com/SantanderMetGroup/downscaleR/wiki/perfect-prognosis)
     1. [Preparing predictor data](https://github.com/SantanderMetGroup/downscaleR/wiki/preparing-predictor-data) 
-    2. [Training and cross-validation](https://github.com/SantanderMetGroup/downscaleR/wiki/training-downscaling-models) 
+    2. [Training and cross-validation](https://github.com/SantanderMetGroup/downscaleR/wiki/training-and-cross-validation) 
     3. Downscaling climate change projections
     4. [Downscaling seasonal forecasts](http://meteo.unican.es/work/downscaler/wiki/html/PPapplycationSeasonalForecast.html) 
 <!---
