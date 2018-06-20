@@ -69,9 +69,7 @@ Although the aim of this example is preparing only the predictors (the predictan
 library(downscaleR)
 ```
 
-## Brief description of the output predictor data structure
-
-In this section we briefly describe the main charateristics of the output object of `prepareData`. It is in essence a named list with different components, whose content varies depending on the predictor setup:
+## Brief description of the arguments in `prepareData`
 
  * `y`: This is the predictand object. If required, it is a subset of the original one in order to ensure the temporal consistency with the predictors (this is achieved internally through the helper function `getTemporalIntersection` in `transformeR`).
  * `global.vars`: optional character vector with the short names of the variables of the input x multigrid to be retained as global predictors (use the getVarNames helper if not sure about variable names). This argument just produces a call to subsetGrid, but it is included here for better flexibility in downscaling experiments (predictor screening...). For instance, it allows to use some specific variables contained in x as local predictors and the remaining ones, specified in `subset.vars`, as either raw global predictors or to construct the combined PC.
@@ -86,8 +84,6 @@ In this section we briefly describe the main charateristics of the output object
   + `n`: A numeric value. Indicates the size of the random nonlinear dimension where the input data is projected.
   + `module`: A numeric value (Optional). Indicates the size of the mask's module. Belongs to a specific type of ELM called RF-ELM.
  
-These elements will be next shown for case studies, building upon the example datasets described in the previous section.
-
 
 ## Case studies
 
