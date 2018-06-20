@@ -69,20 +69,17 @@ Although the aim of this example is preparing only the predictors (the predictan
 library(downscaleR)
 ```
 
-## Brief description of the arguments in `prepareData`
+## Brief description of the output predictor data structure
+
+In this section we briefly describe the main charateristics of the output object of `prepareData`. It is in essence a named list with different components, whose content varies depending on the predictor setup:
 
  * `y`: This is the predictand object. If required, it is a subset of the original one in order to ensure the temporal consistency with the predictors (this is achieved internally through the helper function `getTemporalIntersection` in `transformeR`).
- * `global.vars`: optional character vector with the short names of the variables of the input x multigrid to be retained as global predictors (use the getVarNames helper if not sure about variable names). This argument just produces a call to subsetGrid, but it is included here for better flexibility in downscaling experiments (predictor screening...). For instance, it allows to use some specific variables contained in x as local predictors and the remaining ones, specified in `subset.vars`, as either raw global predictors or to construct the combined PC.
- * `combined.only`: Optional, and only used if spatial.predictors parameters are passed. Should the combined PC be used as the only global predictor? Default to TRUE. Otherwise, the combined PC constructed with which.combine argument in prinComp is append to the PCs of the remaining variables within the grid.
- * `spatial.predictors`: Optional named list of arguments in the form argument = value, with the arguments to be passed to prinComp to perform Principal Component Analysis of the predictors grid (x).  
- * `local.predictors`:named list of arguments in the form argument = value, with the following arguments:
-    * `vars`: names of the variables in x to be used as local predictors.
-    * `fun`: Optional. Aggregation function for the selected local neighbours. The aggregation function is specified as a list, indicating the name of the aggregation function in first place (as character), and other optional arguments to be passed to the aggregation function. For instance, to compute the average skipping missing values: fun = list(FUN= "mean", na.rm = TRUE).
-    * `n`: Number of nearest neighbours to use. If a single value is introduced, and there is more than one variable in vars, the same value is used for all variables. Otherwise, this should be a vector of the same length as vars to indicate a different number of nearest neighbours for different variables.
-
- * `extended.predictors`: This is a parameter related to the extreme learning machine and reservoir computing framework where input data is randomly projected into a new space of size n. It is a named list of arguments in the form argument = value, with the following arguments:
-    * `n`: A numeric value. Indicates the size of the random nonlinear dimension where the input data is projected.
-    * `module`: A numeric value (Optional). Indicates the size of the mask's module. Belongs to a specific type of ELM called RF-ELM.
+ * `x.global`: Is the global predictor data matrix. In this example, it is a matrix in which rows correspond to times (days in this case) and the columns to locations, arranged via the internal helper `transformeR::array3Dto2Dmat`. If there is more than one variable as predictor, as in the example, the matrices for each variable are just binded by columns. In other cases, fopr instance when using PCs, this matrix corresponds to the selected combined PC (rows are times, and columns are PCs, in decreasing order of explained variance according to the user specifications).
+ * `x.local`: in case local predictors are used, the local information is included here. This is a list of matrices, of the same longitude as the number of locations in the predictand, each one containing the local information that will be appended to the `global` matrix. Note that for extensibility to the definition of local `newdata` information for model prediction, it is structured as a nested list of the form `sites --> members`, although in the case of predictors, there is only one single member and this dimension in this case is not needed (it is necessary however in order to make predictions with multimember models, e.g. seasonal forecasts).
+ * `pca`: This element stores the whole PCA (this is the output of the `transformeR::prinComp` function). It contains metadata required in subsequent steps. 
+ * In addition, several attributes are appended to the output to aid in the traceability of the predictor structure. 
+ 
+These elements will be next shown for case studies, building upon the example datasets descriibed in the previous section.
  
 
 ## Case studies
@@ -98,12 +95,56 @@ out <- prepareData(x = x,
                           spatial.predictors = NULL,
                           local.predictors = NULL)
 str(out)
+
+## List of 4
+##  $ y       :List of 5
+##   ..$ Variable:List of 1
+##   .. ..$ varName: chr "tmean"
+##   .. ..- attr(*, "subset")= chr "time"
+##   .. ..- attr(*, "time_subset")= chr "getTemporalIntersection"
+##   ..$ Data    : num [1:1805, 1:11] 2.9 3.4 1 0.6 4.3 8 10.1 9.4 9.8 10.4 ...
+##   .. ..- attr(*, "dimensions")= chr [1:2] "time" "loc"
+##   ..$ xyCoords:'data.frame': 11 obs. of  2 variables:
+##   .. ..$ x: num [1:11] -6.73 -9.15 -6.83 -4.49 -4.01 ...
+##   .. ..$ y: num [1:11] 41.8 38.7 38.9 36.7 40.8 ...
+##   .. ..- attr(*, "projection")= chr "+proj=longlat +init=epsg:4326 +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
+##   .. ..- attr(*, "resX")= num 0
+##   .. ..- attr(*, "resY")= num 0
+##   ..$ Dates   :List of 2
+##   .. ..$ start: chr [1:1805] "1982-12-01 00:00:00" "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" ...
+##   .. ..$ end  : chr [1:1805] "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" "1982-12-05 00:00:00" ...
+##   .. ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..$ Metadata:List of 4
+##   .. ..$ station_id: chr [1:11] "000212" "000214" "000229" "000231" ...
+##   .. ..$ name      : chr [1:11] "BRAGANCA" "LISBOA-GEOFISICA" "BADAJOZ-TALAVERALAREAL" "MALAGA" ...
+##   .. ..$ altitude  : int [1:11] 690 77 185 7 1894 251 44 151 370 8 ...
+##   .. ..$ source    : chr [1:11] "ECA&D" "ECA&D" "ECA&D" "ECA&D" ...
+##  $ x.global: num [1:1805, 1:105] 0.00183 0.00418 0.00498 0.00504 0.00383 ...
+##  $ x.local : NULL
+##  $ pca     : NULL
+##  - attr(*, "predictor.vars")= chr [1:3] "hus@850" "psl" "ta@850"
+##  - attr(*, "nature")= chr "raw"
+##  - attr(*, "globalPred.vars")= chr [1:3] "hus@850" "psl" "ta@850"
+##  - attr(*, "dates")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##  - attr(*, "xyCoords")=List of 2
+##   ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
 ```
 
 
 
 ```r
 str(attributes(out))
+
+## List of 6
+##  $ names          : chr [1:4] "y" "x.global" "x.local" "pca"
+##  $ predictor.vars : chr [1:3] "hus@850" "psl" "ta@850"
+##  $ nature         : chr "raw"
+##  $ globalPred.vars: chr [1:3] "hus@850" "psl" "ta@850"
+##  $ dates          : chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##  $ xyCoords       :List of 2
+##   ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
 ```
 
 
@@ -115,6 +156,8 @@ Note that here we will use the first 5 PCs of the 3 input variables contained in
 
 ```r
 getVarNames(x)
+
+## [1] "hus@850" "psl"     "ta@850"
 ```
 
 
@@ -131,6 +174,97 @@ In this case, the output element `pca` contains the full output of `prinComp`, t
 
 ```r
 str(out)
+
+## List of 4
+##  $ y       :List of 5
+##   ..$ Variable:List of 1
+##   .. ..$ varName: chr "tmean"
+##   .. ..- attr(*, "subset")= chr "time"
+##   .. ..- attr(*, "time_subset")= chr "getTemporalIntersection"
+##   ..$ Data    : num [1:1805, 1:11] 2.9 3.4 1 0.6 4.3 8 10.1 9.4 9.8 10.4 ...
+##   .. ..- attr(*, "dimensions")= chr [1:2] "time" "loc"
+##   ..$ xyCoords:'data.frame': 11 obs. of  2 variables:
+##   .. ..$ x: num [1:11] -6.73 -9.15 -6.83 -4.49 -4.01 ...
+##   .. ..$ y: num [1:11] 41.8 38.7 38.9 36.7 40.8 ...
+##   .. ..- attr(*, "projection")= chr "+proj=longlat +init=epsg:4326 +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
+##   .. ..- attr(*, "resX")= num 0
+##   .. ..- attr(*, "resY")= num 0
+##   ..$ Dates   :List of 2
+##   .. ..$ start: chr [1:1805] "1982-12-01 00:00:00" "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" ...
+##   .. ..$ end  : chr [1:1805] "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" "1982-12-05 00:00:00" ...
+##   .. ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..$ Metadata:List of 4
+##   .. ..$ station_id: chr [1:11] "000212" "000214" "000229" "000231" ...
+##   .. ..$ name      : chr [1:11] "BRAGANCA" "LISBOA-GEOFISICA" "BADAJOZ-TALAVERALAREAL" "MALAGA" ...
+##   .. ..$ altitude  : int [1:11] 690 77 185 7 1894 251 44 151 370 8 ...
+##   .. ..$ source    : chr [1:11] "ECA&D" "ECA&D" "ECA&D" "ECA&D" ...
+##  $ x.global: num [1:1805, 1:20] -0.148 0.679 1.757 2.195 4.994 ...
+##   ..- attr(*, "dimnames")=List of 2
+##   .. ..$ : NULL
+##   .. ..$ : chr [1:20] "PC1" "PC2" "PC3" "PC4" ...
+##  $ x.local : NULL
+##  $ pca     :List of 3
+##   ..$ hus@850:List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:10] -0.148 0.679 1.757 2.195 4.994 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:10] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ EOFs: num [1:35, 1:10] 0.129 0.156 0.168 0.151 0.103 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:10] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 0.00329 0.00323 0.00338 0.00343 0.00339 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 0.00148 0.0015 0.00154 0.00153 0.00148 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:10] 0.429 0.611 0.724 0.8 0.843 ...
+##   ..$ psl    :List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:5] 0.299 -0.809 -2.795 -6.589 -9.13 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:5] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ EOFs: num [1:35, 1:5] -0.142 -0.16 -0.169 -0.165 -0.149 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:5] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 102167 102202 102168 102069 101910 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 714 818 898 991 1119 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:5] 0.822 0.912 0.979 0.986 0.991
+##   ..$ ta@850 :List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:5] -4.54 -4.83 -4.32 -1.18 2.52 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:5] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ EOFs: num [1:35, 1:5] 0.154 0.157 0.154 0.149 0.136 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:5] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 280 279 277 277 276 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 3.4 3.27 3.21 3.33 3.53 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:5] 0.687 0.835 0.935 0.958 0.974
+##   ..- attr(*, "level")= num [1:3] 850 NA 850
+##   ..- attr(*, "dates_start")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##   ..- attr(*, "dates_end")= chr [1:1805] "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" "1982-12-05 GMT" ...
+##   ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..- attr(*, "xCoords")= num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..- attr(*, "yCoords")= num [1:5] 35 37.5 40 42.5 45
+##   ..- attr(*, "projection")= chr "LatLonProjection"
+##  - attr(*, "spatialPred.pars")=List of 1
+##   ..$ n.eofs: num [1:3] 10 5 5
+##  - attr(*, "predictor.vars")= chr [1:3] "hus@850" "psl" "ta@850"
+##  - attr(*, "nature")= chr "spatial"
+##  - attr(*, "globalPred.vars")= chr [1:3] "hus@850" "psl" "ta@850"
+##  - attr(*, "dates")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##  - attr(*, "xyCoords")=List of 2
+##   ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
 ``` 
 
 ### Introducing local predictors
@@ -146,6 +280,8 @@ Finally, it is possible to specify local predictors using the corresponding argu
 
 ```r
 getVarNames(x)
+
+## [1] "hus@850" "psl"     "ta@850"
 ```
 ****
 
@@ -163,6 +299,72 @@ out <- prepareData(x = x,
 
 ```r
 str(out)
+
+
+
+## List of 4
+##  $ y       :List of 5
+##   ..$ Variable:List of 1
+##   .. ..$ varName: chr "tmean"
+##   .. ..- attr(*, "subset")= chr "time"
+##   .. ..- attr(*, "time_subset")= chr "getTemporalIntersection"
+##   ..$ Data    : num [1:1805, 1:11] 2.9 3.4 1 0.6 4.3 8 10.1 9.4 9.8 10.4 ...
+##   .. ..- attr(*, "dimensions")= chr [1:2] "time" "loc"
+##   ..$ xyCoords:'data.frame': 11 obs. of  2 variables:
+##   .. ..$ x: num [1:11] -6.73 -9.15 -6.83 -4.49 -4.01 ...
+##   .. ..$ y: num [1:11] 41.8 38.7 38.9 36.7 40.8 ...
+##   .. ..- attr(*, "projection")= chr "+proj=longlat +init=epsg:4326 +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
+##   .. ..- attr(*, "resX")= num 0
+##   .. ..- attr(*, "resY")= num 0
+##   ..$ Dates   :List of 2
+##   .. ..$ start: chr [1:1805] "1982-12-01 00:00:00" "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" ...
+##   .. ..$ end  : chr [1:1805] "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" "1982-12-05 00:00:00" ...
+##   .. ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..$ Metadata:List of 4
+##   .. ..$ station_id: chr [1:11] "000212" "000214" "000229" "000231" ...
+##   .. ..$ name      : chr [1:11] "BRAGANCA" "LISBOA-GEOFISICA" "BADAJOZ-TALAVERALAREAL" "MALAGA" ...
+##   .. ..$ altitude  : int [1:11] 690 77 185 7 1894 251 44 151 370 8 ...
+##   .. ..$ source    : chr [1:11] "ECA&D" "ECA&D" "ECA&D" "ECA&D" ...
+##  $ x.global: num [1:1805, 1:70] 102168 102320 102595 102930 103260 ...
+##  $ x.local :List of 11
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00223 0.00293 0.00312 0.00389 0.00631 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00114 0.00337 0.00468 0.00554 0.00598 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.0019 0.00328 0.00385 0.0035 0.00416 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00287 0.00445 0.00462 0.00295 0.00245 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00264 0.00294 0.00254 0.00218 0.00408 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00401 0.00372 0.00401 0.00329 0.00464 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00378 0.00284 0.00342 0.00351 0.00349 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00391 0.00339 0.00382 0.00369 0.00337 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00262 0.00341 0.00342 0.0067 0.00797 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00378 0.00284 0.00342 0.00351 0.00349 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00264 0.00294 0.00254 0.00218 0.00408 ...
+##   ..- attr(*, "local.index.list")=List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  $ pca     : NULL
+##  - attr(*, "localPred.pars")=List of 4
+##   ..$ vars            : chr "hus@850"
+##   ..$ n               : num 4
+##   ..$ fun             : NULL
+##   ..$ local.index.list:List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  - attr(*, "predictor.vars")= chr [1:3] "ta@850" "psl" "hus@850"
+##  - attr(*, "nature")= chr "local"
+##  - attr(*, "globalPred.vars")= chr [1:2] "psl" "ta@850"
+##  - attr(*, "dates")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##  - attr(*, "xyCoords")=List of 2
+##   ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
 ```
 
 
@@ -180,6 +382,71 @@ out <- prepareData(x = x,
 
 ```r
 str(out)
+
+## List of 4
+##  $ y       :List of 5
+##   ..$ Variable:List of 1
+##   .. ..$ varName: chr "tmean"
+##   .. ..- attr(*, "subset")= chr "time"
+##   .. ..- attr(*, "time_subset")= chr "getTemporalIntersection"
+##   ..$ Data    : num [1:1805, 1:11] 2.9 3.4 1 0.6 4.3 8 10.1 9.4 9.8 10.4 ...
+##   .. ..- attr(*, "dimensions")= chr [1:2] "time" "loc"
+##   ..$ xyCoords:'data.frame': 11 obs. of  2 variables:
+##   .. ..$ x: num [1:11] -6.73 -9.15 -6.83 -4.49 -4.01 ...
+##   .. ..$ y: num [1:11] 41.8 38.7 38.9 36.7 40.8 ...
+##   .. ..- attr(*, "projection")= chr "+proj=longlat +init=epsg:4326 +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
+##   .. ..- attr(*, "resX")= num 0
+##   .. ..- attr(*, "resY")= num 0
+##   ..$ Dates   :List of 2
+##   .. ..$ start: chr [1:1805] "1982-12-01 00:00:00" "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" ...
+##   .. ..$ end  : chr [1:1805] "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" "1982-12-05 00:00:00" ...
+##   .. ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..$ Metadata:List of 4
+##   .. ..$ station_id: chr [1:11] "000212" "000214" "000229" "000231" ...
+##   .. ..$ name      : chr [1:11] "BRAGANCA" "LISBOA-GEOFISICA" "BADAJOZ-TALAVERALAREAL" "MALAGA" ...
+##   .. ..$ altitude  : int [1:11] 690 77 185 7 1894 251 44 151 370 8 ...
+##   .. ..$ source    : chr [1:11] "ECA&D" "ECA&D" "ECA&D" "ECA&D" ...
+##  $ x.global: num [1:1805, 1:70] 102168 102320 102595 102930 103260 ...
+##  $ x.local :List of 11
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00299 0.00311 0.00297 0.00353 0.00613 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00178 0.00318 0.00396 0.00478 0.00591 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00227 0.00314 0.00325 0.00298 0.00432 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00297 0.00393 0.00411 0.00295 0.00299 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00341 0.00324 0.00321 0.00288 0.00459 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00382 0.00386 0.00405 0.00332 0.00438 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00385 0.00311 0.00362 0.00386 0.00362 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00366 0.00356 0.00385 0.0037 0.00352 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00287 0.00348 0.00306 0.00572 0.00776 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00386 0.00302 0.00358 0.00382 0.00389 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1] 0.00341 0.00324 0.00321 0.00288 0.00459 ...
+##   ..- attr(*, "local.index.list")=List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  $ pca     : NULL
+##  - attr(*, "localPred.pars")=List of 4
+##   ..$ vars            : chr "hus@850"
+##   ..$ n               : num 4
+##   ..$ fun             :List of 1
+##   .. ..$ FUN: chr "mean"
+##   ..$ local.index.list:List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  - attr(*, "predictor.vars")= chr [1:3] "ta@850" "psl" "hus@850"
+##  - attr(*, "nature")= chr "local"
+##  - attr(*, "globalPred.vars")= chr [1:2] "psl" "ta@850"
+##  - attr(*, "dates")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##  - attr(*, "xyCoords")=List of 2
+##   ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
 ```
 
 
@@ -200,6 +467,112 @@ out <- prepareData(x = x,
 
 ```r
 str(out)
+
+## List of 4
+##  $ y       :List of 5
+##   ..$ Variable:List of 1
+##   .. ..$ varName: chr "tmean"
+##   .. ..- attr(*, "subset")= chr "time"
+##   .. ..- attr(*, "time_subset")= chr "getTemporalIntersection"
+##   ..$ Data    : num [1:1805, 1:11] 2.9 3.4 1 0.6 4.3 8 10.1 9.4 9.8 10.4 ...
+##   .. ..- attr(*, "dimensions")= chr [1:2] "time" "loc"
+##   ..$ xyCoords:'data.frame': 11 obs. of  2 variables:
+##   .. ..$ x: num [1:11] -6.73 -9.15 -6.83 -4.49 -4.01 ...
+##   .. ..$ y: num [1:11] 41.8 38.7 38.9 36.7 40.8 ...
+##   .. ..- attr(*, "projection")= chr "+proj=longlat +init=epsg:4326 +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
+##   .. ..- attr(*, "resX")= num 0
+##   .. ..- attr(*, "resY")= num 0
+##   ..$ Dates   :List of 2
+##   .. ..$ start: chr [1:1805] "1982-12-01 00:00:00" "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" ...
+##   .. ..$ end  : chr [1:1805] "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" "1982-12-05 00:00:00" ...
+##   .. ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..$ Metadata:List of 4
+##   .. ..$ station_id: chr [1:11] "000212" "000214" "000229" "000231" ...
+##   .. ..$ name      : chr [1:11] "BRAGANCA" "LISBOA-GEOFISICA" "BADAJOZ-TALAVERALAREAL" "MALAGA" ...
+##   .. ..$ altitude  : int [1:11] 690 77 185 7 1894 251 44 151 370 8 ...
+##   .. ..$ source    : chr [1:11] "ECA&D" "ECA&D" "ECA&D" "ECA&D" ...
+##  $ x.global: num [1:1805, 1:7] 0.299 -0.809 -2.795 -6.589 -9.13 ...
+##   ..- attr(*, "dimnames")=List of 2
+##   .. ..$ : NULL
+##   .. ..$ : chr [1:7] "PC1" "PC2" "PC3" "PC1" ...
+##  $ x.local :List of 11
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00223 0.00293 0.00312 0.00389 0.00631 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00114 0.00337 0.00468 0.00554 0.00598 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.0019 0.00328 0.00385 0.0035 0.00416 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00287 0.00445 0.00462 0.00295 0.00245 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00264 0.00294 0.00254 0.00218 0.00408 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00401 0.00372 0.00401 0.00329 0.00464 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00378 0.00284 0.00342 0.00351 0.00349 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00391 0.00339 0.00382 0.00369 0.00337 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00262 0.00341 0.00342 0.0067 0.00797 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00378 0.00284 0.00342 0.00351 0.00349 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00264 0.00294 0.00254 0.00218 0.00408 ...
+##   ..- attr(*, "local.index.list")=List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  $ pca     :List of 2
+##   ..$ psl   :List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:3] 0.299 -0.809 -2.795 -6.589 -9.13 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:3] "PC1" "PC2" "PC3"
+##   .. .. ..$ EOFs: num [1:35, 1:3] -0.142 -0.16 -0.169 -0.165 -0.149 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:3] "PC1" "PC2" "PC3"
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 102167 102202 102168 102069 101910 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 714 818 898 991 1119 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:3] 0.822 0.912 0.979
+##   ..$ ta@850:List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:4] -4.54 -4.83 -4.32 -1.18 2.52 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:4] "PC1" "PC2" "PC3" "PC4"
+##   .. .. ..$ EOFs: num [1:35, 1:4] 0.154 0.157 0.154 0.149 0.136 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:4] "PC1" "PC2" "PC3" "PC4"
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 280 279 277 277 276 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 3.4 3.27 3.21 3.33 3.53 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:4] 0.687 0.835 0.935 0.958
+##   ..- attr(*, "level")= num [1:2] NA 850
+##   ..- attr(*, "dates_start")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##   ..- attr(*, "dates_end")= chr [1:1805] "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" "1982-12-05 GMT" ...
+##   ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..- attr(*, "xCoords")= num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..- attr(*, "yCoords")= num [1:5] 35 37.5 40 42.5 45
+##   ..- attr(*, "projection")= chr "LatLonProjection"
+##  - attr(*, "spatialPred.pars")=List of 1
+##   ..$ v.exp: num [1:2] 0.95 0.95
+##  - attr(*, "localPred.pars")=List of 4
+##   ..$ vars            : chr "hus@850"
+##   ..$ n               : num 4
+##   ..$ fun             : NULL
+##   ..$ local.index.list:List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  - attr(*, "predictor.vars")= chr [1:3] "ta@850" "psl" "hus@850"
+##  - attr(*, "nature")= chr "spatial+local"
+##  - attr(*, "globalPred.vars")= chr [1:2] "psl" "ta@850"
+##  - attr(*, "dates")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##  - attr(*, "xyCoords")=List of 2
+##   ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
 ```
 
 The `x.global` matrix has now 7 columns, corresponding to 3 PCs retained for sea-level pressure plus 3 for air temperature.
@@ -218,6 +591,141 @@ out <- prepareData(x = x,
 
 ```r
 str(out)
+
+## List of 4
+##  $ y       :List of 5
+##   ..$ Variable:List of 1
+##   .. ..$ varName: chr "tmean"
+##   .. ..- attr(*, "subset")= chr "time"
+##   .. ..- attr(*, "time_subset")= chr "getTemporalIntersection"
+##   ..$ Data    : num [1:1805, 1:11] 2.9 3.4 1 0.6 4.3 8 10.1 9.4 9.8 10.4 ...
+##   .. ..- attr(*, "dimensions")= chr [1:2] "time" "loc"
+##   ..$ xyCoords:'data.frame': 11 obs. of  2 variables:
+##   .. ..$ x: num [1:11] -6.73 -9.15 -6.83 -4.49 -4.01 ...
+##   .. ..$ y: num [1:11] 41.8 38.7 38.9 36.7 40.8 ...
+##   .. ..- attr(*, "projection")= chr "+proj=longlat +init=epsg:4326 +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
+##   .. ..- attr(*, "resX")= num 0
+##   .. ..- attr(*, "resY")= num 0
+##   ..$ Dates   :List of 2
+##   .. ..$ start: chr [1:1805] "1982-12-01 00:00:00" "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" ...
+##   .. ..$ end  : chr [1:1805] "1982-12-02 00:00:00" "1982-12-03 00:00:00" "1982-12-04 00:00:00" "1982-12-05 00:00:00" ...
+##   .. ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..$ Metadata:List of 4
+##   .. ..$ station_id: chr [1:11] "000212" "000214" "000229" "000231" ...
+##   .. ..$ name      : chr [1:11] "BRAGANCA" "LISBOA-GEOFISICA" "BADAJOZ-TALAVERALAREAL" "MALAGA" ...
+##   .. ..$ altitude  : int [1:11] 690 77 185 7 1894 251 44 151 370 8 ...
+##   .. ..$ source    : chr [1:11] "ECA&D" "ECA&D" "ECA&D" "ECA&D" ...
+##  $ x.global: num [1:1805, 1:14] 1.764 1.307 -0.488 -5.388 -8.562 ...
+##   ..- attr(*, "dimnames")=List of 2
+##   .. ..$ : NULL
+##   .. ..$ : chr [1:14] "PC1" "PC2" "PC3" "PC4" ...
+##  $ x.local :List of 11
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00223 0.00293 0.00312 0.00389 0.00631 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00114 0.00337 0.00468 0.00554 0.00598 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.0019 0.00328 0.00385 0.0035 0.00416 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00287 0.00445 0.00462 0.00295 0.00245 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00264 0.00294 0.00254 0.00218 0.00408 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00401 0.00372 0.00401 0.00329 0.00464 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00378 0.00284 0.00342 0.00351 0.00349 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00391 0.00339 0.00382 0.00369 0.00337 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00262 0.00341 0.00342 0.0067 0.00797 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00378 0.00284 0.00342 0.00351 0.00349 ...
+##   ..$ :List of 1
+##   .. ..$ member_1: num [1:1805, 1:4] 0.00264 0.00294 0.00254 0.00218 0.00408 ...
+##   ..- attr(*, "local.index.list")=List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  $ pca     :List of 4
+##   ..$ hus@850 :List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:11] -0.148 0.679 1.757 2.195 4.994 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:11] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ EOFs: num [1:35, 1:11] 0.129 0.156 0.168 0.151 0.103 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:11] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 0.00329 0.00323 0.00338 0.00343 0.00339 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 0.00148 0.0015 0.00154 0.00153 0.00148 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:11] 0.429 0.611 0.724 0.8 0.843 ...
+##   ..$ psl     :List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:3] 0.299 -0.809 -2.795 -6.589 -9.13 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:3] "PC1" "PC2" "PC3"
+##   .. .. ..$ EOFs: num [1:35, 1:3] -0.142 -0.16 -0.169 -0.165 -0.149 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:3] "PC1" "PC2" "PC3"
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 102167 102202 102168 102069 101910 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 714 818 898 991 1119 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:3] 0.822 0.912 0.979
+##   ..$ ta@850  :List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:4] -4.54 -4.83 -4.32 -1.18 2.52 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:4] "PC1" "PC2" "PC3" "PC4"
+##   .. .. ..$ EOFs: num [1:35, 1:4] 0.154 0.157 0.154 0.149 0.136 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:4] "PC1" "PC2" "PC3" "PC4"
+##   .. .. ..$ orig: atomic [1:1] NA
+##   .. .. .. ..- attr(*, "scaled:center")= num [1:35] 280 279 277 277 276 ...
+##   .. .. .. ..- attr(*, "scaled:scale")= num [1:35] 3.4 3.27 3.21 3.33 3.53 ...
+##   .. .. .. ..- attr(*, "scaled:method")= chr "gridbox"
+##   .. .. ..- attr(*, "explained_variance")= num [1:4] 0.687 0.835 0.935 0.958
+##   ..$ COMBINED:List of 1
+##   .. ..$ :List of 3
+##   .. .. ..$ PCs : num [1:1805, 1:14] 1.764 1.307 -0.488 -5.388 -8.562 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:14] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ EOFs: num [1:105, 1:14] 0.0566 0.047 0.0332 0.012 -0.0113 ...
+##   .. .. .. ..- attr(*, "dimnames")=List of 2
+##   .. .. .. .. ..$ : NULL
+##   .. .. .. .. ..$ : chr [1:14] "PC1" "PC2" "PC3" "PC4" ...
+##   .. .. ..$ orig: NULL
+##   .. .. ..- attr(*, "explained_variance")= num [1:14] 0.354 0.622 0.689 0.751 0.794 ...
+##   .. ..- attr(*, "combined_variables")= chr [1:3] "hus@850" "psl" "ta@850"
+##   ..- attr(*, "level")= num [1:4] 850 NA 850 NA
+##   ..- attr(*, "dates_start")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##   ..- attr(*, "dates_end")= chr [1:1805] "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" "1982-12-05 GMT" ...
+##   ..- attr(*, "season")= int [1:3] 12 1 2
+##   ..- attr(*, "xCoords")= num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..- attr(*, "yCoords")= num [1:5] 35 37.5 40 42.5 45
+##   ..- attr(*, "projection")= chr "LatLonProjection"
+##  - attr(*, "spatialPred.pars")=List of 2
+##   ..$ v.exp        : num 0.95
+##   ..$ which.combine: chr [1:3] "hus@850" "psl" "ta@850"
+##  - attr(*, "localPred.pars")=List of 4
+##   ..$ vars            : chr "hus@850"
+##   ..$ n               : num 4
+##   ..$ fun             : NULL
+##   ..$ local.index.list:List of 1
+##   .. ..$ hus@850: num [1:4, 1:11] 8 9 13 14 2 3 7 8 7 8 ...
+##  - attr(*, "predictor.vars")= chr [1:3] "hus@850" "psl" "ta@850"
+##  - attr(*, "nature")= chr "spatial+local"
+##  - attr(*, "globalPred.vars")= chr [1:3] "hus@850" "psl" "ta@850"
+##  - attr(*, "dates")= chr [1:1805] "1982-12-01 GMT" "1982-12-02 GMT" "1982-12-03 GMT" "1982-12-04 GMT" ...
+##  - attr(*, "xyCoords")=List of 2
+##   ..$ x: num [1:7] -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
 ```
 
 
