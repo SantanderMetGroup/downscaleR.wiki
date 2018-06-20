@@ -1,5 +1,5 @@
 
-# Introduction
+## Introduction
 
 This document illustrates the preparation of different predictor configurations in perfect-prog experiments. 
 
@@ -11,14 +11,14 @@ Broadly speaking, there are two main configurations:
 
 The large number of options required for a fine-tuning of a downscaling method requires a flexible, yet easily configurable interface, enabling users to launch complex experiments for testing different predictor setups. `prepareData` has been designed to this aim. A few reproducible examples are presented in this vignette.
   
-## A note on the terminology used
+### A note on the terminology used
 
 In the `climate4R` bundle (see e.g. Cofiño _et al._ 2017), atmospheric variables are stored in the so called data _grids_. In order to efficiently handle multiple variables used as predictors in downscaling experiments, "stacks" of grids are used. These are known as _multiGrids_, and can be obtained using the constructor _makeMultiGrid_ from a set of -dimensionally consistent- grids.
 
 
-# Example data
+## Example data
 
-## Predictors
+### Predictors
 
 Daily data from the NCEP reanalysis (Kalnay _et al._ 1996) are used as example. In particular, a domain centered on the Iberian Peninsula is considered, and three variables (mean sea-level pressure `psl`, specific humidity at 850mb `hus850` and air temperature at 850mb `ta850`) will be used as predictors. These are built-in example datasets from the package `transformeR` of the `climate4R` bundle. See for instance `help("NCEP_Iberia_hus850", package = "transformeR")` for further details. 
 
@@ -43,7 +43,7 @@ x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
 ```
 
 
-## Predictands
+### Predictands
 
 The predictands correspond to the observations used for downscaling. These are typically meteorological station data or interpolated gridded datasets. In this example, we use a subset of stations used in a large intercomparison experiment of downscaling methods performed in the framework of the COST Action [VALUE](http://www.value-cost.eu/) (Maraun _et al._ 2015). The target variable is daily precipitation.
 
@@ -61,13 +61,13 @@ plotClimatology(climatology(y), backdrop.theme = "countries", cex = 1.5,
 
 Although the aim of this example is preparing only the predictors (the predictands are not manipulated), the information of the predictand is always required in order to ensure the spatio-temporal consistency of the experiment. The function handles internally non-overlapping temporal periods, ensuring that there is a perfect match between predictors and predictand prior to model calibration.
 
-## Worked examples
+### Worked examples
 
 ```r
 library(downscaleR)
 ```
 
-# Brief description of the output predictor data structure
+## Brief description of the output predictor data structure
 
 In this section we briefly describe the main charateristics of the output object of `prepareData`. It is in essence a named list with different components, whose content varies depending on the predictor setup:
 
@@ -80,9 +80,9 @@ In this section we briefly describe the main charateristics of the output object
 These elements will be next shown for case studies, building upon the example datasets descriibed in the previous section.
 
 
-# Case studies
+## Case studies
 
-## Using the raw predictor variables
+### Using the raw predictor variables
 
 In this situation, the multigrid is directly passed to `prepareData`. Note that only `x` (predictors multigrid) and `y` (predictand, stations) are passed to the function, while the rest of arguments are left with their default value `NULL` (they could be omitted):
 
@@ -102,7 +102,7 @@ str(attributes(out))
 ```
 
 
-## Using PCs as predictors
+### Using PCs as predictors
 
 In this example, instead of using the raw fields as predictors, we will use principal components. The tuning of the principal component analysis can be undertaken by passing the different possible arguments admitted by `transformeR::prinComp`, which are detailed in the help of the function to the argument `PCA` of `prepareData`, in the form of a named list. 
 
@@ -128,7 +128,7 @@ In this case, the output element `pca` contains the full output of `prinComp`, t
 str(out)
 ``` 
 
-## Introducing local predictors
+### Introducing local predictors
 
 Finally, it is possible to specify local predictors using the corresponding argument. It is passed as a named list with the following elements: 
 
@@ -178,7 +178,7 @@ str(out)
 ```
 
 
-## Combining PCs with local predictors
+### Combining PCs with local predictors
 
 This is probably the most typical configuration of predictors. The global information of the PCs is complemented with local information using an additional variable. For instance, in this example we retain temperature and sea-level pressure as global predictors, using their PCs, and include local information for specific humnifity at 850 mb. In this case, we indicate that we want to keep the PCs explaining no less than 95\% of the total variance for each global variable (`v.exp = c(0.95, 0.95)`; note that in the previous PCA example we indicated the number of PCs (argument `n.eofs`), instead of the amount of explained variance):
 
@@ -217,7 +217,7 @@ str(out)
 
 
   
-# References
+## References
 
 * Cofiño, A.S., Bedia, J., Iturbide, M., Vega, M., Herrera, S., Fernández, J., Frías, M.D., Manzanas, R., Gutiérrez, J.M., 2017. The ECOMS User Data Gateway: Towards seasonal forecast data provision and research reproducibility in the era of Climate Services. Climate Services. doi:10.1016/j.cliser.2017.07.001
 
@@ -225,7 +225,7 @@ str(out)
 
 * Maraun, D., Widmann, M., Gutiérrez, J.M., Kotlarski, S., Chandler, R.E., Hertig, E., Wibig, J., Huth, R., Wilcke, R.A.I., 2015. VALUE: A framework to validate downscaling approaches for climate change studies. Earth’s Future 3, 2014EF000259. doi:10.1002/2014EF000259
 
-# Session info
+## Session info
 
 ```r
 print(sessionInfo(package = c("transformeR", "downscaleR")))
