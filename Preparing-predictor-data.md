@@ -50,10 +50,11 @@ y <- VALUE_Iberia_tas
 ```
 
 ```r
-spatialPlot(climatology(y), backdrop.theme = "countries", cex = 1.5,
+spatialPlot(climatology(y), backdrop.theme = "countries", 
+                cex = 1.5, colorkey = TRUE,
                 main = "Mean Winter daily precip (mm/day, 1983-2002")
 ```
-
+![](http://meteo.unican.es/work/downscaler/wiki/figs/dowscaling_figs/Preparing_predictor_data_4.png)
 
 Although the aim of this example is preparing only the predictors (the predictands are not manipulated), the information of the predictand is always required in order to ensure the spatio-temporal consistency of the experiment. The function handles internally non-overlapping temporal periods, ensuring that there is a perfect match between predictors and predictand prior to model calibration.
 
