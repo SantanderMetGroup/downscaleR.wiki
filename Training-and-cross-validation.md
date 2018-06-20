@@ -100,3 +100,14 @@ analog.cv <- downscale.cv(x = x, y = y, method = "analogs", n.analogs = 1, folds
                  spatial.predictors = list(v.exp = 0.95),
                  local.predictors = list(n = 4, vars = getVarNames(x)))
 ```
+
+***
+
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
+
+
+## Session info
+
+```r
+print(sessionInfo(package = c("transformeR", "downscaleR")))
+```
