@@ -45,8 +45,8 @@ The predictands correspond to the observations used for downscaling. These are t
 
 
 ```r
-data("VALUE_Iberia_tas")
-y <- VALUE_Iberia_tas
+data("VALUE_Iberia_pr")
+y <- VALUE_Iberia_pr
 ```
 
 ```r
