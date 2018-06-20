@@ -35,7 +35,7 @@ temporalPlot(igueldo.2000)
 
 ## 2. Model Training 
 
-`downscaleR` allows to prepare the specific predictors to be used to train the statistical downscaling model using the function `prepareData`, which allows to define local (from the nearest gridboxes for each station) and/o spatial (PCs from single or combined variables) predictors. Different options are illustrated below:
+`downscaleR` allows to prepare the specific predictors to be used to train the statistical downscaling model using the function `prepareData` ([see the corresponding Wiki section](https://github.com/SantanderMetGroup/downscaleR/wiki/preparing_predictor_data), which allows to define local (from the nearest gridboxes for each station) and/o spatial (PCs from single or combined variables) predictors. Different options are illustrated below:
 
 ```r
 data <- prepareData(x = x, y = y)
