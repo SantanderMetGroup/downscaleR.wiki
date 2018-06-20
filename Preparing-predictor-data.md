@@ -77,12 +77,12 @@ library(downscaleR)
  * `spatial.predictors`: Optional named list of arguments in the form argument = value, with the arguments to be passed to prinComp to perform Principal Component Analysis of the predictors grid (x).  
  * `local.predictors`:named list of arguments in the form argument = value, with the following arguments:
     * `vars`: names of the variables in x to be used as local predictors.
-  1.2. `fun`: Optional. Aggregation function for the selected local neighbours. The aggregation function is specified as a list, indicating the name of the aggregation function in first place (as character), and other optional arguments to be passed to the aggregation function. For instance, to compute the average skipping missing values: fun = list(FUN= "mean", na.rm = TRUE).
-  1.3. `n`: Number of nearest neighbours to use. If a single value is introduced, and there is more than one variable in vars, the same value is used for all variables. Otherwise, this should be a vector of the same length as vars to indicate a different number of nearest neighbours for different variables.
+    * `fun`: Optional. Aggregation function for the selected local neighbours. The aggregation function is specified as a list, indicating the name of the aggregation function in first place (as character), and other optional arguments to be passed to the aggregation function. For instance, to compute the average skipping missing values: fun = list(FUN= "mean", na.rm = TRUE).
+    * `n`: Number of nearest neighbours to use. If a single value is introduced, and there is more than one variable in vars, the same value is used for all variables. Otherwise, this should be a vector of the same length as vars to indicate a different number of nearest neighbours for different variables.
 
  * `extended.predictors`: This is a parameter related to the extreme learning machine and reservoir computing framework where input data is randomly projected into a new space of size n. It is a named list of arguments in the form argument = value, with the following arguments:
-  + `n`: A numeric value. Indicates the size of the random nonlinear dimension where the input data is projected.
-  + `module`: A numeric value (Optional). Indicates the size of the mask's module. Belongs to a specific type of ELM called RF-ELM.
+    * `n`: A numeric value. Indicates the size of the random nonlinear dimension where the input data is projected.
+    * `module`: A numeric value (Optional). Indicates the size of the mask's module. Belongs to a specific type of ELM called RF-ELM.
  
 
 ## Case studies
