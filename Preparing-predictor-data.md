@@ -26,17 +26,26 @@ Daily data from the NCEP reanalysis (Kalnay _et al._ 1996) are used as example. 
 library(transformeR)
 data("NCEP_Iberia_hus850", "NCEP_Iberia_psl", "NCEP_Iberia_ta850")
 ```
+Here we use function `spatialPlot` from `visualizeR` (also part of the [climate4R bundle](https://github.com/SantanderMetGroup/)) to visualize _grids_ and/or as in this case _multiGrids_:
+
+```r
+require(visualizeR)
+spatialPlot(climatology(NCEP_Iberia_psl), backdrop.theme = "coastline",
+                main = "Mean DJF SLP (1983-2002)")
+spatialPlot(climatology(NCEP_Iberia_hus850), backdrop.theme = "coastline",
+                main = "Mean DJF hus850 (1983-2002)")
+spatialPlot(climatology(NCEP_Iberia_ta850), backdrop.theme = "coastline",
+                main = "Mean DJF ta850 (1983-2002)")
+```
+![](http://meteo.unican.es/work/downscaler/wiki/figs/dowscaling_figs/Preparing_predictor_data_1.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/dowscaling_figs/Preparing_predictor_data_2.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/dowscaling_figs/Preparing_predictor_data_3.png)
+
 
 The grids are already spatially and temporally consistent, so they can be stacked in a multiGrid structure:
 
 ```r
 x <- makeMultiGrid(NCEP_Iberia_hus850, NCEP_Iberia_psl, NCEP_Iberia_ta850)
-```
-Here we use function `spatialPlot` from `visualizeR` (also part of the [climate4R bundle](https://github.com/SantanderMetGroup/)) to visualize _grids_ and/or as in this case _multiGrids_:
-
-```r
-require(visualizeR)
-spatialPlot(climatology(x), backdrop.theme = "coastline")
 ```
 
 ### Predictands
@@ -54,7 +63,7 @@ spatialPlot(climatology(y), backdrop.theme = "countries",
                 cex = 1.5, colorkey = TRUE,
                 main = "Mean Winter daily precip (mm/day, 1983-2002")
 ```
-![](http://meteo.unican.es/work/downscaler/wiki/figs/dowscaling_figs/Preparing_predictor_data_4.png)
+![](http://meteo.unican.es/work/downscaler/wiki/figs/dowscaling_figs/Preparing_predictor_data_4_1.png)
 
 Although the aim of this example is preparing only the predictors (the predictands are not manipulated), the information of the predictand is always required in order to ensure the spatio-temporal consistency of the experiment. The function handles internally non-overlapping temporal periods, ensuring that there is a perfect match between predictors and predictand prior to model calibration.
 
