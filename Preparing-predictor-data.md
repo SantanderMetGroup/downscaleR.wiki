@@ -1,12 +1,12 @@
 
 ## Introduction
 
-This document illustrates the preparation of different predictor configurations in perfect-prog experiments. 
+The selection of informative and robust predictors is one of the most critical and time-consuming tasks for perfect-prog downscaling experiments. 
 
-Broadly speaking, there are two main configurations (and their combinations):
+Broadly speaking, two main configurations (and their combinations) have been used in the literature :
 
-  1. Using raw (as they are) atmospheric fields for a given spatial domain. In this case, local information from the nearest griboxes is typically used as predictor for a given station to calibrate the downscaling model. This allows to reduce the dimension of the predictor set. 
-  2. Using principal components obtained from these fields. This can be either a principal component calculated upon a particular variable, and/or a _combined_ PC considering a combination of different predictor variables. These predictors convey large-scale information to the predictor set. 
+  1. Using raw (as they are) atmospheric fields for a given spatial domain (typically continental- or national-wide for downscaling monthly and daily data, respectively). In this case, local information from the nearest griboxes is typically used as predictor for a given station in order to reduce the dimension of the predictor set. Alternatively, step-wise or regularized methods are used to automatically selected the predictors from the full domain. 
+  2. Using principal components obtained from these fields. This can be either a principal component calculated upon each particular variable, and/or a _combined_ PC considering a combination of different predictor variables. These predictors convey large-scale information to the predictor set. 
 
 The large number of options required for a fine-tuning of the predictors (spatial, local or a combination of both) for a downscaling method requires a **flexible, yet easily configurable interface**, enabling users to launch complex experiments for **testing different predictor setups**. `prepareData` has been designed to this aim. 
   
