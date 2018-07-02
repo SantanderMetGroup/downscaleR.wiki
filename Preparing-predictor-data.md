@@ -3,13 +3,12 @@
 
 This document illustrates the preparation of different predictor configurations in perfect-prog experiments. 
 
-Broadly speaking, there are two main configurations:
+Broadly speaking, there are two main configurations (and their combinations):
 
-  1. Using atmospheric fields "as they are" for a given spatial domain
-  2. Using principal components obtained from these fields. This can be either a principal component calculated upon a particular variable, and/or a _combined_ PC considering a combination of different predictor variables. 
-  3. Furthermore, in addition to Principal Components or raw atmospheric fields that provide a synoptic descriptor, local information of a particular variable or set of variables can be also included as a predictor in the calibration phase (e.g. the surface temperature in the nearest grid cells around a given station). 
+  1. Using raw (as they are) atmospheric fields for a given spatial domain. In this case, local information from the nearest griboxes is typically used as predictor for a given station to calibrate the downscaling model. This allows to reduce the dimension of the predictor set. 
+  2. Using principal components obtained from these fields. This can be either a principal component calculated upon a particular variable, and/or a _combined_ PC considering a combination of different predictor variables. These predictors convey large-scale information to the predictor set. 
 
-The large number of options required for a fine-tuning of a downscaling method requires a **flexible, yet easily configurable interface**, enabling users to launch complex experiments for **testing different predictor setups**. `prepareData` has been designed to this aim. A few reproducible examples are presented in this vignette.
+The large number of options required for a fine-tuning of the predictors (spatial, local or a combination of both) for a downscaling method requires a **flexible, yet easily configurable interface**, enabling users to launch complex experiments for **testing different predictor setups**. `prepareData` has been designed to this aim. 
   
 ### A note on the terminology used
 
@@ -792,4 +791,3 @@ print(sessionInfo(package = c("transformeR", "downscaleR")))
 ## [43] MASS_7.3-44         abind_1.4-5         stringi_1.1.5      
 ## [46] RCurl_1.95-4.10     RcppEigen_0.3.3.3.1
 ```
-
