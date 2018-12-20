@@ -6,7 +6,7 @@ This wiki provides an up-to-date description of the package functionalities, wit
 
 0. [Package Installation](https://github.com/SantanderMetGroup/downscaleR/wiki/installation)
 1. [Data manipulation with `transformeR`](https://github.com/SantanderMetGroup/downscaleR/wiki/data-manipulation)
-2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/bias-correction-and-model-output-statistics-(MOS))
+2. [Bias Correction](https://github.com/SantanderMetGroup/downscaleR/wiki/bias-correction)
     1. [Calibration and cross validation](https://github.com/SantanderMetGroup/downscaleR/wiki/calibration-and-cross-validation)
         1. [Working with a moving window](https://github.com/SantanderMetGroup/downscaleR/wiki/working-with-a-moving-window-(introducing-seasonality))
     2. [Bias correction of climate change projections](https://github.com/SantanderMetGroup/downscaleR/wiki/bias-correction-of-climate-change-projections)
