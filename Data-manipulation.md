@@ -6,10 +6,12 @@
 * Clustering and weather typing (soon available).
 * etc.
 
-It also contains several buit-in climate datasets (`data(package = "transformeR")`) and provides parallel computing support and different internal utilities for the R package [`downscaleR`](https://github.com/SantanderMetGroup/downscaleR). For details and worked examples on the use of `transformeR` go to the corresponding [wiki](https://github.com/SantanderMetGroup/transformeR/wiki).  
+It also contains several (`data(package = "climate4R.datasets")`, note that the package [climate4R.datasets](https://github.com/SantanderMetGroup/climate4R.datasets) must be installed) and provides parallel computing support and different internal utilities for the R package [`downscaleR`](https://github.com/SantanderMetGroup/downscaleR). For details and worked examples on the use of `transformeR` go to the corresponding [wiki](https://github.com/SantanderMetGroup/transformeR/wiki).  
 
 ***
-**NOTE**: The utilities in `transformeR` were formerly part of `downscaleR` (up to v1.3-4). Since `downscaleR` v2.0-0, these are in `transformeR` and `downscaleR` is strictly aimed to statistical downscaling and bias correction.
+**NOTES**:
+ 1. The utilities in `transformeR` were formerly part of `downscaleR` (up to v1.3-4). Since `downscaleR` v2.0-0, these are in `transformeR` and `downscaleR` is strictly aimed to statistical downscaling and bias correction.
+ 2. The example datasets were part of `transformeR` in former versions, but are now included in a dedicated package: [climate4R.datasets](https://github.com/SantanderMetGroup/climate4R.datasets)
 ***
 
 [<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
